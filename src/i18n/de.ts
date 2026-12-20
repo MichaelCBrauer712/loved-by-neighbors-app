@@ -72,6 +72,7 @@ export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = 
   locals: { title: 'Beliebt bei Einheimischen', subtitle: 'Wohin unsere Neighbors-Gruppen wirklich gehen' },
   shopping: { title: 'Exklusives Shopping', subtitle: 'Luxusmarken, Boutiquen und Bummeln am Wasser' },
   'day-trips': { title: 'Tagesausflüge', subtitle: 'Everglades, Sanibel, Fort Myers und das wilde Florida' },
+  nearby: { title: 'Marco, Sanibel & Everglades City', subtitle: 'Essen und Sehenswertes außerhalb von Naples' },
   fishing: { title: 'Angeln', subtitle: 'Heimische Fische, gute Stellen und die Regeln' },
   'rainy-day': { title: 'Regentag', subtitle: 'Kunst, Autos und Shopping unter Dach' },
 };
@@ -83,6 +84,9 @@ export const DE_GROUPS: Record<string, string> = {
   'Jewelry & watches': 'Schmuck & Uhren',
   Shoes: 'Schuhe',
   'Boat rentals': 'Bootsverleih',
+  'Marco Island': 'Marco Island',
+  'Sanibel & Captiva': 'Sanibel & Captiva',
+  'Everglades City': 'Everglades City',
 };
 
 export const DE_PLACES: Record<string, Text> = {
@@ -740,6 +744,132 @@ export const DE_PLACES: Record<string, Text> = {
     area: 'North Naples, am US-41',
     blurb: 'Eine der drei großen Einkaufsmeilen von Naples: Markengeschäfte am Tag und das lebhafteste Nachtleben der Stadt am Abend, mit Restaurants, Bars und dem Silverspot Cinema.',
     tip: 'Am besten an einem Wochenendabend, wenn Restaurants und Terrassen voll sind.',
+  },
+  'snook-inn': {
+    blurb: 'Altes Florida-Fischrestaurant am Marco River mit Chickee-Bar im Freien und Livemusik.',
+    tip: 'Bootsfahrer können am Steg anlegen. Zum Sonnenuntergang nach einem Tisch am Geländer fragen.',
+  },
+  'sale-e-pepe': {
+    blurb: 'Feine italienische Küche mit Terrasse und Blick auf den Golf.',
+    tip: 'Einen Terrassentisch zum Sonnenuntergang reservieren und sich etwas schick machen.',
+  },
+  'quinns-marco': {
+    blurb: 'Lockeres Open-Air-Restaurant direkt im Sand.',
+    tip: 'Ideal für ein langes Mittagessen zwischen zwei Strandrunden.',
+  },
+  'mangos-dockside': {
+    blurb: 'Bistro an der Marina der Esplanade. Hunde sind auf der Terrasse willkommen.',
+    tip: 'Nach dem Essen durch die Läden der Esplanade bummeln.',
+  },
+  'leebe-fish': {
+    blurb: 'Kleines, lässiges Fischlokal, bekannt für sein Zackenbarsch-Sandwich.',
+    tip: 'Dazu ein Spaziergang durch Olde Marco, das historische Dorf der Insel.',
+  },
+  'cafe-de-marco': {
+    blurb: 'Familiengeführtes Fischrestaurant, seit 1983 auf der Insel.',
+    tip: 'Fragen, was heute frisch hereinkam.',
+  },
+  'dolphin-tiki': {
+    blurb: 'Entspannte Tiki-Bar an der Factory Bay.',
+    tip: 'Selbst geangelt? Vorher anrufen und fragen, ob sie den Fang zubereiten.',
+  },
+  'stans-idle-hour': {
+    blurb: 'Schräge Bar mit Grill am Wasser im alten Fischerdorf Goodland, berühmt für Livemusik am Sonntag in der Saison.',
+    tip: 'An Wintersonntagen früh kommen. Es wird schnell voll.',
+  },
+  'bubble-room': {
+    blurb: 'Überbordende Nostalgie-Deko und berühmt riesige Kuchenstücke. Nach den Hurrikans im Juli 2025 wiedereröffnet.',
+    tip: 'Platz für Kuchen lassen oder ein Stück mitnehmen.',
+  },
+  'mucky-duck': {
+    blurb: 'Pub im englischen Stil direkt am Strand. Im März 2026 wiedereröffnet.',
+    tip: 'Zum Sonnenuntergang kommen. Einheimische bringen einen Stuhl mit und schauen vom Sand aus zu.',
+  },
+  'green-flash': {
+    blurb: 'Fisch und Meeresfrüchte mit weitem Blick über den Pine Island Sound.',
+    tip: 'Am Fenster sitzen und nach Delfinen Ausschau halten.',
+  },
+  'gramma-dots': {
+    blurb: 'Lockeres Mittagslokal an der Sanibel Marina. Im Februar 2026 wiedereröffnet.',
+    tip: 'Beim Essen die einlaufenden Boote beobachten.',
+  },
+  'doc-fords': {
+    blurb: 'Inselküche mit karibischen Aromen, benannt nach dem Helden der Romane von Randy Wayne White.',
+    tip: 'Einen Rum-Drink und den Fisch nach Inselart probieren.',
+  },
+  'blue-giraffe': {
+    blurb: 'Entspanntes Inselrestaurant, beliebt zum Frühstück.',
+    tip: 'Am Wochenende früh kommen, um Wartezeit zu sparen.',
+  },
+  'tutti-pazzi': {
+    blurb: 'Pizza aus dem Holzofen und italienische Gerichte.',
+    tip: 'Ein unkompliziertes Familienessen nach dem Strandtag.',
+  },
+  'over-easy': {
+    blurb: 'Helles, fröhliches Frühstückslokal.',
+    tip: 'Hier frühstücken, dann bei Ebbe Muscheln suchen.',
+  },
+  'lazy-flamingo': {
+    blurb: 'Lockere Insel-Bar mit Meeresfrüchten.',
+    tip: 'Gut für ein kaltes Getränk und einen Korb Meeresfrüchte nach dem Strand.',
+  },
+  'shell-museum': {
+    name: 'Bailey-Matthews National Shell Museum & Aquarium',
+    blurb: 'Das einzige Museum der USA, das ganz den Muscheln und ihren Tieren gewidmet ist, mit lebenden Aquarien. Montag bis Samstag 10 bis 17 Uhr geöffnet.',
+    tip: 'Vor dem Strand hingehen, dann kann man seine Funde benennen.',
+  },
+  'causeway-beaches': {
+    name: 'Strände am Sanibel Causeway',
+    blurb: 'Kleine Strandinseln entlang des Damms mit ruhigem Wasser und Blick auf die Brücke. Seit Mai 2025 wieder offen, mit kostenlosem Parken.',
+    tip: 'Für die Fahrt nach Sanibel fällt eine Maut von 6 $ an, bezahlt bei der Hinfahrt.',
+  },
+  'museum-everglades': {
+    blurb: 'Kostenloses Museum des Countys in der Everglades-Wäscherei von 1927. Es erzählt die Geschichte der Stadt, die Barron Collier gebaut hat.',
+    tip: 'Der Eintritt ist frei. Vor der Fahrt die Öffnungszeiten prüfen, an manchen Tagen ist geschlossen.',
+  },
+  'smallwood-store': {
+    blurb: 'Ted Smallwoods Handelsposten auf Stelzen von 1906, wo Seminolen und Siedler Handel trieben. Heute ein Museum, die alten Waren stehen noch in den Regalen.',
+    tip: 'Kleiner Eintritt. Die Fahrt über den Damm nach Chokoloskee gehört zum Erlebnis.',
+  },
+  'ten-thousand-islands-tour': {
+    name: 'Bootstour durch die Ten Thousand Islands',
+    blurb: 'Bootstour durch die Mangroveninseln am Rand des Everglades-Nationalparks, mit Delfinen, Seekühen und Vögeln.',
+    tip: 'Auf Delfine achten, die in der Bugwelle mitschwimmen. Im Sommer sind Touren am Morgen kühler.',
+  },
+  'ec-airboats': {
+    name: 'Airboat-Touren',
+    blurb: 'Mehrere Airboat-Anbieter fahren durch Mangroven und Sägegras rund um den Ort.',
+    tip: 'Morgens ist es kühler und die Vögel sind aktiver. Im Februar und März vorab buchen.',
+  },
+  'rod-gun-club': {
+    blurb: 'Historische Jagd- und Angellodge am Barron River mit holzvertäfelten Räumen und alten Fischtrophäen.',
+    tip: 'An der Bar etwas trinken, dann darf man sich umsehen.',
+  },
+  'camellia-street': {
+    blurb: 'Entspanntes Fischlokal am Barron River, bekannt für Tacos mit geschwärztem Fisch.',
+    tip: 'Nach einem Tisch am Fluss fragen.',
+  },
+  'city-seafood': {
+    blurb: 'Fischhaus am Wasser, bekannt für handpanierte frittierte Garnelen und in der Saison Steinkrabben.',
+    tip: 'Die Steinkrabben-Saison läuft vom 15. Oktober bis 1. Mai.',
+  },
+  'havana-cafe': {
+    blurb: 'Kubanische Sandwiches und Frühstück in einem winzigen Café am Ende der Straße.',
+    tip: 'Nur Frühstück und Mittagessen, und nur in der Saison (etwa Oktober bis Mai).',
+  },
+  'island-cafe-ec': {
+    blurb: 'Hausmannskost und frühes Frühstück, wo die Angelguides essen.',
+    tip: 'Vor einer frühen Bootstour vorbeikommen.',
+  },
+  'grimms-stone-crab': {
+    blurb: 'Fischmarkt mit frischen Steinkrabbenscheren. Nur zum Mitnehmen, kein Gastraum.',
+    tip: 'Die Saison läuft vom 15. Oktober bis 1. Mai. Fragen, ob sie die Scheren für Sie knacken.',
+  },
+  'ochopee-post-office': {
+    name: 'Postamt Ochopee',
+    area: 'Ochopee, am Tamiami Trail',
+    blurb: 'Gilt oft als kleinstes Postamt der USA, ein winziger Schuppen an der Straße.',
+    tip: 'Auf dem Weg nach oder von Everglades City eine Postkarte nach Hause schicken.',
   },
   'depot-museum': {
     area: 'Innenstadt, 1051 Fifth Ave S',
