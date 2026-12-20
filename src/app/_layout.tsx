@@ -24,6 +24,7 @@ export default function RootLayout() {
         <Stack.Screen name="guide/[section]" options={{ title: '' }} />
         <Stack.Screen name="tour/[id]" options={{ title: '' }} />
         <Stack.Screen name="history" options={{ title: '' }} />
+        <Stack.Screen name="tips" options={{ title: '' }} />
       </Stack>
       </VisitorPassProvider>
       </LanguageProvider>

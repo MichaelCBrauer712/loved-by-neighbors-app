@@ -1,9 +1,20 @@
 // Picks the visitor guide's text in the chosen language, falling back to English.
 import { FISH, FISHING_RULES } from '../data/fishing';
 import { HISTORY, HISTORY_INTRO } from '../data/history';
+import { TIPS } from '../data/tips';
 import { TOURS } from '../data/tours';
 import { GUIDE_PLACES, GUIDE_SECTIONS } from '../data/visitorGuide';
-import { DE_FISH, DE_FISHING_RULES, DE_HISTORY, DE_HISTORY_INTRO, DE_PLACES, DE_SECTIONS, DE_TOURS, DE_UI } from './de';
+import {
+  DE_FISH,
+  DE_FISHING_RULES,
+  DE_HISTORY,
+  DE_HISTORY_INTRO,
+  DE_PLACES,
+  DE_SECTIONS,
+  DE_TIPS,
+  DE_TOURS,
+  DE_UI,
+} from './de';
 import { EN_UI } from './en';
 import type { Lang } from './LanguageContext';
 
@@ -38,3 +49,5 @@ export const fish = (lang: Lang) => FISH.map((f) => (lang === 'de' && DE_FISH[f.
 
 export const fishingRules = (lang: Lang) =>
   lang === 'de' ? { ...FISHING_RULES, ...DE_FISHING_RULES } : FISHING_RULES;
+
+export const tips = (lang: Lang) => TIPS.map((t) => (lang === 'de' && DE_TIPS[t.id] ? { ...t, ...DE_TIPS[t.id] } : t));

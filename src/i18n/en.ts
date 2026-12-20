@@ -21,6 +21,8 @@ export const EN_UI: typeof DE_UI = {
     `${n} hand-picked places with insider tips`,
     'Two self-guided tours and the story of Naples, with local tales',
     'Fishing: local fish, the best spots and the rules',
+    'Golf with green fees, nightlife, spas, kids\' spots and a year of events',
+    'Know Before You Go: parking, beach safety, tipping and more',
     'Day trips to Sanibel, Fort Myers, the Everglades and more',
     'Loved by Locals picks voted by our Neighbors groups',
     'One tap for maps, calls and websites',
@@ -43,4 +45,7 @@ export const EN_UI: typeof DE_UI = {
   call: 'Call',
   whereToFish: 'Where to fish',
   onTheWater: 'On the water',
+  tipsTitle: 'Know Before You Go',
+  tipsSub: 'Seasons, parking, safety, tipping and local rules',
+  toursHeading2: 'Tours, history & tips',
 };

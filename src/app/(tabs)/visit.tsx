@@ -50,7 +50,7 @@ export default function Visit() {
         </Text>
       ) : null}
 
-      <Text style={styles.h2}>{t.toursHeading}</Text>
+      <Text style={styles.h2}>{t.toursHeading2}</Text>
       <View style={[styles.list, { paddingTop: 0, paddingBottom: space(2) }]}>
         <Pressable
           disabled={!pass.active}
@@ -65,6 +65,28 @@ export default function Visit() {
           <View style={{ flex: 1 }}>
             <Text style={styles.sectionTitle}>{t.historyTitle}</Text>
             <Text style={styles.sectionSub}>{t.historySub}</Text>
+          </View>
+          <Ionicons
+            name={pass.active ? 'chevron-forward' : 'lock-closed'}
+            size={18}
+            color={pass.active ? colors.muted : colors.sponsor}
+          />
+        </Pressable>
+      </View>
+      <View style={[styles.list, { paddingTop: 0, paddingBottom: space(2) }]}>
+        <Pressable
+          disabled={!pass.active}
+          onPress={() => router.push('/tips')}
+          style={({ pressed }) => [styles.section, pressed && { opacity: 0.85 }]}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !pass.active }}
+        >
+          <View style={styles.icon}>
+            <Ionicons name="information-circle-outline" size={22} color={colors.primary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.sectionTitle}>{t.tipsTitle}</Text>
+            <Text style={styles.sectionSub}>{t.tipsSub}</Text>
           </View>
           <Ionicons
             name={pass.active ? 'chevron-forward' : 'lock-closed'}

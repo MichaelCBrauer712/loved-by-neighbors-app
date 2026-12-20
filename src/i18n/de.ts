@@ -24,6 +24,8 @@ export const DE_UI = {
     `${n} handverlesene Orte mit Insider-Tipps`,
     'Zwei Touren zum Selbsterkunden und die Geschichte von Naples mit lokalen Anekdoten',
     'Angeln: heimische Fische, die besten Stellen und die Regeln',
+    'Golf mit Greenfees, Nachtleben, Spas, Kinderziele und Veranstaltungen im Jahr',
+    'Gut zu wissen: Parken, Sicherheit am Strand, Trinkgeld und mehr',
     'Ausflüge nach Sanibel, Fort Myers, in die Everglades und mehr',
     'Lieblingsorte, gewählt von unseren Neighbors-Gruppen',
     'Ein Tipp für Karte, Anruf und Website',
@@ -47,6 +49,9 @@ export const DE_UI = {
   call: 'Anrufen',
   whereToFish: 'Gute Stellen',
   onTheWater: 'Am Wasser',
+  tipsTitle: 'Gut zu wissen',
+  tipsSub: 'Reisezeit, Parken, Sicherheit, Trinkgeld und Regeln',
+  toursHeading2: 'Touren, Geschichte & Tipps',
 };
 
 export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = {
@@ -58,6 +63,11 @@ export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = 
   dinner: { title: 'Abendessen in der Stadt', subtitle: 'Gute Restaurants abseits des Wassers' },
   lunch: { title: 'Frühstück & Mittagessen', subtitle: 'Unkomplizierte Adressen zwischen Strand und Shopping' },
   desserts: { title: 'Desserts & Eis', subtitle: 'Gelato, Eiscreme und Schokolade' },
+  golf: { title: 'Golf & Pickleball', subtitle: 'Plätze für Gäste, mit Greenfees' },
+  nightlife: { title: 'Nachtleben & Livemusik', subtitle: 'Dachterrassen, Jazz, Weinbars und lange Nächte' },
+  kids: { title: 'Kinder & Familien', subtitle: 'Wasserrutschen, Tiere und Natur für Kinder' },
+  spas: { title: 'Spas', subtitle: 'Resort-Spas und Day Spas' },
+  events: { title: 'Veranstaltungen im Jahr', subtitle: 'Feste und große Events, für die sich die Planung lohnt' },
   'fine-dining': { title: 'Feine Küche', subtitle: 'Für den besonderen Abend' },
   locals: { title: 'Beliebt bei Einheimischen', subtitle: 'Wohin unsere Neighbors-Gruppen wirklich gehen' },
   shopping: { title: 'Exklusives Shopping', subtitle: 'Luxusmarken, Boutiquen und Bummeln am Wasser' },
@@ -67,7 +77,8 @@ export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = 
 };
 
 export const DE_GROUPS: Record<string, string> = {
-  'Where to shop': 'Einkaufsviertel',
+  'The big three': 'Die drei großen Einkaufsmeilen',
+  'More places to shop': 'Weitere Einkaufsorte',
   Clothing: 'Mode',
   'Jewelry & watches': 'Schmuck & Uhren',
   Shoes: 'Schuhe',
@@ -459,6 +470,203 @@ export const DE_PLACES: Record<string, Text> = {
     blurb: 'Das italienische Haus, berühmt für seine Schuhe, dazu Taschen und Mode.',
     tip: '',
   },
+  'shop-fifth': {
+    blurb: 'Die Hauptstraße von Naples: feine Juweliere wie Provident Jewelers, Boutiquen, Galerien und Einrichtungsläden, dazwischen Straßencafés und Restaurants.',
+    tip: 'Nachmittags bummeln und zum Abendessen bleiben. Am schönsten ist die Fifth beim Abendspaziergang.',
+    area: 'Innenstadt von Naples',
+  },
+  'shop-third': {
+    area: 'Old Naples, zwei Blocks vom Strand',
+    blurb: 'Designerboutiquen wie Marissa Collections und John Craig Clothier in einem hübschen historischen Viertel am Golf.',
+    tip: 'Einkaufen, dann zum Sonnenuntergang an den Strand. Samstagmorgens ist Bauernmarkt.',
+  },
+  'tiburon': {
+    area: 'The Ritz-Carlton Golf Resort, North Naples',
+    blurb: 'Zwei Plätze von Greg Norman, Gold und Black, ohne klassisches Rough. Jedes Jahr Austragungsort von Profiturnieren.',
+    tip: 'Spielen dürfen Hotelgäste und Mitglieder, also ein Paket mit Übernachtung buchen. Die Greenfee liegt etwa zwischen 99 Dollar in der Nebensaison und 500 Dollar in der Hochsaison.',
+  },
+  'laplaya-golf': {
+    blurb: 'Ein Par-72-Platz mit etwa 14 Seen, verbunden mit einem der besten Resorts am Vanderbilt Beach.',
+    tip: 'Bei der Zimmerbuchung nach Golfpaketen fragen.',
+  },
+  'tpc-treviso': {
+    blurb: 'Ein TPC-Meisterschaftsplatz, 6.736 Meter von den hinteren Abschlägen.',
+    tip: 'Nur von Mai bis Oktober öffentlich. Etwa sieben Tage im Voraus buchen.',
+  },
+  'lely': {
+    area: 'East Naples, am Collier Blvd',
+    blurb: 'Zwei öffentliche Par-72-Plätze: Flamingo Island von Robert Trent Jones und The Mustang von Lee Trevino.',
+    tip: 'Zwei sehr unterschiedliche Plätze an einer Adresse, also beide bei einer Reise spielen.',
+  },
+  'hibiscus': {
+    blurb: 'Ein Par-71-Platz mit breiten, verzeihenden Fairways, gut für gemischte Gruppen und höhere Handicaps.',
+    tip: 'Eine entspannte Runde, die einen Urlaubsschwung nicht bestraft.',
+  },
+  'valencia-golf': {
+    blurb: 'Ein Par-72-Platz mit 6.533 Metern, 2018 renoviert und von Golf Digest mit vier Sternen bewertet.',
+    tip: 'Gutes Preis-Leistungs-Verhältnis im Vergleich zu den Resortplätzen.',
+  },
+  'arrowhead': {
+    blurb: 'Ein Par-72-Platz von 1997 mit 16 Seen im Spiel.',
+    tip: 'Die Greenfee liegt in der Saison bei etwa 125 bis 145 Dollar.',
+  },
+  'eagle-lakes': {
+    area: 'East Naples, am US-41',
+    blurb: 'Ein Par-72-Platz rund um 21 Seen, mit Everglades-Flair.',
+    tip: 'Eine der günstigeren Runden der Stadt, unter der Woche ab etwa 49 Dollar.',
+  },
+  'links-of-naples': {
+    blurb: 'Ein kürzerer Par-61-Platz mit Flutlicht für Nachtgolf von November bis April, mittwochs bis samstags.',
+    tip: 'Ein Spaß mit Freunden nach dem Abendessen. Eine Runde kostet etwa 65 Dollar, am späten Nachmittag etwa 45 Dollar.',
+  },
+  'pickleball': {
+    blurb: 'Naples nennt sich die Pickleball-Hauptstadt der Welt. In diesem Park finden vom 17. bis 24. April 2027 die US Open Pickleball Championships statt.',
+    tip: 'Während der US Open ist der Eintritt zum Gelände und zu den 59 Außenplätzen frei. Den Rest des Jahres nach offenen Spielzeiten im Park schauen.',
+  },
+  'seventh-south': {
+    blurb: 'Livemusik, schräge Einrichtung und einer der wenigen Orte in Naples, die dienstags bis samstags bis 1 Uhr geöffnet haben.',
+    tip: 'Die Adresse, wenn alles andere schließt.',
+  },
+  'limon-rooftop': {
+    area: 'AC Hotel, Fifth Avenue South',
+    blurb: 'Eine Dachterrassenbar mit Blick auf die Naples Bay, mediterranen Kleinigkeiten und Cocktails.',
+    tip: 'Zum Sonnenuntergang kommen. Sonntags gibt es den ganzen Tag zwei Drinks zum Preis von einem.',
+  },
+  'vine-room': {
+    blurb: 'Eine gehobene Cocktail- und Weinlounge mit kleinen Gerichten. Die Plätze sind begrenzt.',
+    tip: 'Reservierungen öffnen 14 Tage vorher, also buchen, sobald die Reisedaten feststehen.',
+  },
+  'london-club': {
+    area: 'Bellasera Hotel, Fifth Avenue South',
+    blurb: 'Ein Supper Club nur mit Reservierung, mit Meeresfrüchte-Etageren und freiem Live-Jazz freitags und samstags.',
+    tip: 'Etwas schicker anziehen. Ein richtiger Abend aus.',
+  },
+  'blue-martini': {
+    blurb: 'Bars drinnen und draußen, Livebands, Themenabende und eine Tanzfläche.',
+    tip: 'Happy Hour von 16 bis 20 Uhr. Später am Abend wird daraus ein Tanzclub.',
+  },
+  'burn-lounge': {
+    blurb: 'Eine Zigarren- und Spirituosenlounge mit DJs und Musikern.',
+    tip: 'Ein guter Stopp nach dem Essen, wenn Sie gern Zigarre rauchen.',
+  },
+  'rebeccas': {
+    blurb: 'Eine Weinbar mit Verkostungen bis spät und Abendveranstaltungen.',
+    tip: 'Mit einem Abendessen im Bayshore-Viertel verbinden.',
+  },
+  'little-bar': {
+    area: 'Goodland, bei Marco Island',
+    blurb: 'Eine urige Bar im alten Fischerdorf mit Fisch und fast jeden Abend Livemusik.',
+    tip: 'Saisonal geöffnet, etwa Oktober bis Juni. Die Fahrt lohnt sich für die Atmosphäre.',
+  },
+  'cjs-on-the-bay': {
+    blurb: 'Eine Pavillon-Bar am Wasser mit Livemusik und Blick auf den Sonnenuntergang.',
+    tip: 'Mit einem Strandtag auf Marco verbinden.',
+  },
+  'sun-n-fun': {
+    blurb: 'Der Wasserpark des Countys: fünf hohe Wasserrutschen, ein Strömungskanal und Becken für jedes Alter, auch für Kleinkinder.',
+    tip: 'Er ist saisonal geöffnet, zuletzt ab den Frühjahrsferien. Vorher auf der Website der County-Parks die Termine prüfen.',
+  },
+  'conservancy': {
+    blurb: 'Ein Naturzentrum mit Tierausstellungen, Wanderwegen und einer ruhigen Elektroboot-Fahrt auf dem Fluss.',
+    tip: 'Ein guter halber Tag für tierbegeisterte Kinder und passend zur Mangroven-Geschichte im Geschichtsteil.',
+  },
+  'zoo-kids': {
+    name: 'Naples Zoo für Kinder',
+    blurb: 'Kinder können Giraffen füttern, Löwen hinter Glas aus nächster Nähe sehen und mit dem Boot an Inseln voller Affen und Lemuren vorbeifahren.',
+    tip: 'Früh am Tag hingehen, wenn die Tiere aktiv sind und es kühler ist.',
+  },
+  'gordon-river-greenway': {
+    area: 'Central Naples, beim Zoo',
+    blurb: 'Einfache, schattige Holzstege und Wege am Fluss, mitten in der Stadt.',
+    tip: 'Fahrräder oder Kinderwagen mitbringen. Der Weg verbindet Zoo und Conservancy.',
+  },
+  'childrens-garden': {
+    name: 'Kindergarten im Botanischen Garten',
+    blurb: 'Ein Garten zum Entdecken und Spielen für Kinder im Botanischen Garten.',
+    tip: 'Ein bis zwei Stunden einplanen, dann sehen die Erwachsenen den Rest des Gartens.',
+  },
+  'ritz-spa': {
+    blurb: 'Mit 4.700 m² das größte Spa der Gegend, mit Mineral-Außenpool und Dampfbädern.',
+    tip: 'Eine Behandlung buchen und den Nachmittag am Pool bleiben.',
+  },
+  'sanctuary-spa': {
+    blurb: 'Ein Spa auf drei Etagen mit großem Thermalbereich, Mineral-Körperritualen, LED-Gesichtsbehandlungen und Kryotherapie.',
+    tip: 'Auch bei einer kurzen Behandlung nach dem Thermalbereich fragen.',
+  },
+  'spaterre': {
+    blurb: 'Ein Spa am Strand mit japanischem Badebecken und privaten Infrarotsaunen.',
+    tip: 'Mit einem Abendessen zum Sonnenuntergang im BALEEN im selben Resort verbinden.',
+  },
+  'jw-marco-spa': {
+    blurb: 'Ein Spa mit rund 2.200 m² auf zwei Etagen, mit Dampfbädern, Saunen und Kaltwasserbecken.',
+    tip: 'Einen ganzen Tag daraus machen, mit Mittagessen auf Marco.',
+  },
+  'spa-on-fifth': {
+    area: 'Inn on Fifth, Innenstadt',
+    blurb: 'Ein Spa in der Innenstadt mit Zen-inspirierten Behandlungen und Ruhelounge, auch für Nicht-Hotelgäste.',
+    tip: 'Passt gut zwischen Shopping und Abendessen auf der Fifth.',
+  },
+  'spa-41': {
+    blurb: 'Ein Day Spa seit über 30 Jahren, bekannt für Gesichts- und Hautbehandlungen.',
+    tip: 'Ein lokaler Favorit abseits der Resorts.',
+  },
+  'winter-wine': {
+    area: 'Januar',
+    blurb: 'Eine der bekanntesten Wohltätigkeits-Weinauktionen der USA, mit berühmten Winzern und Köchen.',
+    tip: 'Die Karten sind teuer und schnell weg, also früh planen.',
+  },
+  'marco-art-fest': {
+    area: 'Januar, Veterans Community Park, Marco Island',
+    blurb: 'Eine Kunstmesse unter freiem Himmel auf Marco Island.',
+    tip: 'Mit einem Strandtag auf Marco verbinden.',
+  },
+  'national-art-fair': {
+    area: '19. bis 21. Februar 2027, Cambier Park',
+    blurb: 'Die große Kunstmesse des Naples Art Institute in der Innenstadt.',
+    tip: 'Am Freitagabend von 17 bis 20 Uhr ist es am wenigsten voll.',
+  },
+  'seafood-fest': {
+    area: 'Februar, Everglades City',
+    blurb: 'Steinkrabben, Livemusik und Spaß wie im alten Florida im kleinen Fischerort.',
+    tip: 'Früh kommen. Die Parkplätze sind schnell voll, und der Ort ist winzig.',
+  },
+  'swamp-buggy': {
+    area: 'Mehrmals im Jahr, Florida Sports Park',
+    blurb: 'Eine wilde, schlammige Tradition aus Naples: selbstgebaute Sumpffahrzeuge rasen durch eine Strecke voller Wasser.',
+    tip: 'Kleidung tragen, die schmutzig werden darf.',
+  },
+  'us-open-pickleball': {
+    area: '17. bis 24. April 2027, East Naples Community Park',
+    blurb: 'Das größte Pickleball-Turnier der Welt, mit freiem Eintritt zum Gelände.',
+    tip: 'Restplätze für den Hauptplatz werden täglich um 7 Uhr ausgegeben.',
+  },
+  'fourth-of-july': {
+    name: 'Unabhängigkeitstag in Naples',
+    area: '4. Juli, Innenstadt',
+    blurb: 'Eine Parade in der Innenstadt und Feuerwerk über dem Golf.',
+    tip: 'Für das Feuerwerk früh einen Platz am Strand sichern.',
+  },
+  'stone-crab-fest': {
+    area: 'Oktober, Tin City und Bayfront',
+    blurb: 'Der Auftakt der Steinkrabben-Saison mit Essen, Musik und Booten auf der Bucht.',
+    tip: 'Die Saison läuft vom 15. Oktober bis 1. Mai. Die Scheren kalt mit Senfsoße essen.',
+  },
+  'christmas-third': {
+    area: 'November',
+    blurb: 'Die Third Street läutet die Weihnachtszeit mit Lichtern, Musik und Shopping ein.',
+    tip: 'Mit einem Abendessen an der Third Street verbinden.',
+  },
+  'night-lights': {
+    name: 'Night Lights im Botanischen Garten',
+    area: 'Weihnachtszeit, Naples Botanical Garden',
+    blurb: 'Der Botanische Garten leuchtet nach Einbruch der Dunkelheit.',
+    tip: 'Zeitfenster-Tickets vorher kaufen. Die Wochenenden sind ausverkauft.',
+  },
+  'dog-beach': {
+    area: 'Bonita Springs, ca. 25 Min. nördlich',
+    blurb: 'Hunde sind an den Stränden von Collier County verboten, deshalb bringen Besucher aus Naples ihre Hunde hierher zum Toben im Wasser.',
+    tip: 'Parken ist kostenlos. Wasser und Handtücher mitbringen: Es gibt Hundeduschen, aber nur eine mobile Toilette.',
+  },
   'keewaydin-shelling': {
     name: 'Muschelfahrt nach Keewaydin Island',
     area: 'Ab Tin City oder dem Naples City Dock',
@@ -523,11 +731,6 @@ export const DE_PLACES: Record<string, Text> = {
     blurb: 'Ein Viertel zum Bummeln mit Galerien, Einrichtungshäusern, Cafés und kleinen Restaurants.',
     tip: 'Mit dem Gulfshore Playhouse verbinden, das am Rand des Viertels liegt.',
   },
-  'fifth-third-boutiques': {
-    name: 'Boutiquen an der Fifth Avenue und Third Street',
-    blurb: 'Feine Juweliere wie Provident Jewelers an der Fifth und Designerboutiquen wie Marissa Collections und John Craig Clothier an der Third Street, zwei Blocks vom Strand.',
-    tip: 'Nachmittags einkaufen, dann zum Sonnenuntergang an den Strand. Samstagmorgens ist an der Third Street Bauernmarkt.',
-  },
   'venetian-village': {
     area: 'Park Shore, am Wasser',
     blurb: 'Boutiquen, Juweliere und Restaurants am Wasser an einer hübschen Bucht, mit mediterranem Flair.',
@@ -535,7 +738,7 @@ export const DE_PLACES: Record<string, Text> = {
   },
   mercato: {
     area: 'North Naples, am US-41',
-    blurb: 'Markengeschäfte am Tag und das lebhafteste Nachtleben von Naples am Abend, mit Restaurants, Bars und dem Silverspot Cinema.',
+    blurb: 'Eine der drei großen Einkaufsmeilen von Naples: Markengeschäfte am Tag und das lebhafteste Nachtleben der Stadt am Abend, mit Restaurants, Bars und dem Silverspot Cinema.',
     tip: 'Am besten an einem Wochenendabend, wenn Restaurants und Terrassen voll sind.',
   },
   'depot-museum': {
@@ -724,3 +927,55 @@ export const DE_FISHING_RULES = {
 };
 
 export const DE_HISTORY_SOURCES_NOTE = 'Die Quellen sind auf Englisch.';
+
+/** Keyed by the ids in src/data/tips.ts */
+export const DE_TIPS: Record<string, { title: string; text: string }> = {
+  seasons: {
+    title: 'Die beste Reisezeit',
+    text: 'Januar bis April ist Hochsaison: sonnig, mild und voll, mit den höchsten Preisen. Restaurants und Startzeiten vorher buchen. Mai bis Oktober ist es heiß und schwül, im Sommer gibt es fast jeden Nachmittag kurze Gewitter, dafür ist es ruhiger und günstiger. Viele Restaurants haben Sommerangebote.',
+  },
+  hurricanes: {
+    title: 'Hurrikansaison',
+    text: 'Die Hurrikansaison dauert vom 1. Juni bis 30. November, am aktivsten ist sie von August bis Oktober. Stürme kündigen sich Tage vorher an. Das National Hurricane Center und die Warnungen von Collier County verfolgen, und für Reisen im Spätsommer eine Reiseversicherung erwägen.',
+  },
+  parking: {
+    title: 'Parken am Strand',
+    text: 'Besucher zahlen fürs Parken am Strand. Am Naples Beach kosten Parkuhren etwa 3 Dollar pro Stunde, im Lowdermilk Park etwa 2,50 Dollar pro Stunde, an County-Stränden wie Vanderbilt, Clam Pass und Barefoot Beach etwa 8 Dollar pro Tag. Der Delnor-Wiggins State Park kostet 6 Dollar pro Auto. Viele Automaten nehmen nur Karte. In der Saison vor 10 Uhr kommen.',
+  },
+  'getting-around': {
+    title: 'Anreise und Unterwegs',
+    text: 'Die meisten Besucher fliegen zum Southwest Florida International Airport (RSW) in Fort Myers, etwa 40 Minuten nördlich der Innenstadt von Naples. Ein Mietwagen ist sinnvoll, denn alles liegt weit auseinander und Busse fahren selten. Uber und Lyft funktionieren gut, und die Innenstadt mit Fifth Avenue und Third Street erkundet man leicht zu Fuß oder mit dem Rad.',
+  },
+  'beach-safety': {
+    title: 'Sicherheit am Strand',
+    text: 'Beim Hineingehen die Füße über den Boden schieben, damit Stachelrochen Sie bemerken und wegschwimmen. Auf die Strandflaggen für Strömungen und Quallen achten. Manchmal erreicht eine Rote Flut (Red Tide) die Küste und reizt zum Husten: den Red-Tide-Bericht der FWC prüfen. Winzige stechende Mücken (No-See-Ums) kommen in der Dämmerung, also Mückenspray mitnehmen. Die Sonne ist das ganze Jahr über stark.',
+  },
+  turtles: {
+    title: 'Meeresschildkröten und Muscheln',
+    text: 'Vom 1. Mai bis 31. Oktober legen Meeresschildkröten an diesen Stränden ihre Eier ab. In diesen Monaten nachts kein Licht am Strand, gegrabene Löcher wieder zuschütten und Sandburgen vor dem Gehen einebnen. Nester und Jungtiere niemals berühren. Muscheln mit lebenden Tieren darin liegen lassen.',
+  },
+  wildlife: {
+    title: 'Alligatoren und Wildtiere',
+    text: 'In jedem Süßwasserteich oder Kanal kann ein Alligator leben. Abstand halten, Haustiere und kleine Kinder vom Ufer fernhalten und niemals füttern: Das ist in Florida verboten. Seekühe und Delfine sind geschützt, also schauen, aber nicht anfassen.',
+  },
+  dogs: {
+    title: 'Mit Hund unterwegs',
+    text: 'Hunde sind an den Stränden von Collier County verboten. Stattdessen in den Dog Beach Park in Bonita Springs fahren, etwa 25 Minuten nördlich, mit kostenlosem Parkplatz. Viele Restaurantterrassen sind hundefreundlich: einfach fragen.',
+  },
+  money: {
+    title: 'Geld und Trinkgeld',
+    text: 'Preise in Geschäften und auf Speisekarten enthalten keine Umsatzsteuer, sie wird an der Kasse aufgeschlagen. Im Restaurant gibt man etwa 18 bis 20 Prozent Trinkgeld, an der Bar 1 bis 2 Dollar pro Getränk. Vorher die Rechnung prüfen, denn bei großen Gruppen ist manchmal eine Servicepauschale enthalten. Karten werden fast überall akzeptiert, manche Strandlokale nehmen nur Karte.',
+  },
+  driving: {
+    title: 'Autofahren',
+    text: 'Geschwindigkeiten werden in Meilen pro Stunde angegeben. Nach vollständigem Halt darf man bei Rot rechts abbiegen, außer ein Schild verbietet es. Bei Schulbussen mit rotem Blinklicht anhalten. Besucher aus dem Ausland sollten ihren Führerschein dabeihaben, ein Internationaler Führerschein ist empfehlenswert. Alkohol gibt es erst ab 21, also für Bars einen Ausweis mitnehmen.',
+  },
+  power: {
+    title: 'Steckdosen und Strom',
+    text: 'In den USA gibt es 120 Volt und flache Stecker mit zwei oder drei Stiften (Typ A und B). Besucher aus Europa brauchen einen Reiseadapter. Die meisten Ladegeräte für Handy und Laptop vertragen die Spannung, Föhne und andere Geräte aber vorher prüfen.',
+  },
+  emergencies: {
+    title: 'Notfälle',
+    text: 'Für Polizei, Feuerwehr und Rettungsdienst die 911 wählen. Das NCH Baker Hospital liegt in der Innenstadt von Naples, und für kleinere Beschwerden gibt es Urgent-Care-Praxen ohne Termin. Apotheken wie CVS und Walgreens gibt es überall, manche haben lange geöffnet.',
+  },
+};
