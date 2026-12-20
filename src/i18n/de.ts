@@ -46,6 +46,7 @@ export const DE_UI = {
   rulesLink: 'Regeln bei der FWC',
   call: 'Anrufen',
   whereToFish: 'Gute Stellen',
+  onTheWater: 'Am Wasser',
 };
 
 export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = {
@@ -53,12 +54,24 @@ export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = 
   'on-water': { title: 'Auf dem Wasser', subtitle: 'Delfine, Muscheln, Segeln zum Sonnenuntergang und Seekühe' },
   'must-see': { title: 'Naples-Highlights', subtitle: 'Die Klassiker, mit einem lokalen Dreh' },
   arts: { title: 'Kunst & Kultur', subtitle: 'Musik, Theater, Galerien und Kunstmessen' },
+  waterfront: { title: 'Essen am Wasser', subtitle: 'Sonnenuntergang am Golf und Blick auf die Bucht zum Abendessen' },
+  dinner: { title: 'Abendessen in der Stadt', subtitle: 'Gute Restaurants abseits des Wassers' },
+  lunch: { title: 'Frühstück & Mittagessen', subtitle: 'Unkomplizierte Adressen zwischen Strand und Shopping' },
+  desserts: { title: 'Desserts & Eis', subtitle: 'Gelato, Eiscreme und Schokolade' },
   'fine-dining': { title: 'Feine Küche', subtitle: 'Für den besonderen Abend' },
   locals: { title: 'Beliebt bei Einheimischen', subtitle: 'Wohin unsere Neighbors-Gruppen wirklich gehen' },
   shopping: { title: 'Exklusives Shopping', subtitle: 'Luxusmarken, Boutiquen und Bummeln am Wasser' },
   'day-trips': { title: 'Tagesausflüge', subtitle: 'Everglades, Sanibel, Fort Myers und das wilde Florida' },
   fishing: { title: 'Angeln', subtitle: 'Heimische Fische, gute Stellen und die Regeln' },
   'rainy-day': { title: 'Regentag', subtitle: 'Kunst, Autos und Shopping unter Dach' },
+};
+
+export const DE_GROUPS: Record<string, string> = {
+  'Where to shop': 'Einkaufsviertel',
+  Clothing: 'Mode',
+  'Jewelry & watches': 'Schmuck & Uhren',
+  Shoes: 'Schuhe',
+  'Boat rentals': 'Bootsverleih',
 };
 
 export const DE_PLACES: Record<string, Text> = {
@@ -258,6 +271,193 @@ export const DE_PLACES: Record<string, Text> = {
     area: 'Pelican Bay, North Naples',
     blurb: 'Die Luxusadresse von Naples: Saks Fifth Avenue, Louis Vuitton, Gucci, Tiffany & Co. und mehr, rund um Lagunen und Wasserfälle.',
     tip: 'Die Wege sind überdacht, also auch ein Plan für Regentage. Zum Mittagessen in eines der Restaurants am Wasser.',
+  },
+  'gumbo-limbo': {
+    area: 'Vanderbilt Beach, im Ritz-Carlton',
+    blurb: 'Offenes Fischrestaurant direkt am Strand, mit dem Golf vor Augen.',
+    tip: 'Zum Sonnenuntergang früh kommen. Die besten Tische sind zuerst weg.',
+  },
+  'turtle-club': {
+    area: 'Vanderbilt Beach',
+    blurb: 'Fisch und Steaks mit Tischen direkt im Sand. Seit 2024 nach Hurrikan Ian wieder geöffnet.',
+    tip: 'Nach einem Tisch im Sand fragen und das Essen um den Sonnenuntergang planen.',
+  },
+  'baleen': {
+    area: 'LaPlaya Resort, Vanderbilt Beach',
+    blurb: 'Elegante Fischküche auf einer Terrasse über dem Golf, mit preisgekrönter Weinkarte.',
+    tip: 'Einen Terrassentisch zum Sonnenuntergang reservieren.',
+  },
+  'boathouse': {
+    area: 'Naples City Dock, Old Naples',
+    blurb: 'Fisch aus Neuengland und vom Golf sowie Steaks, direkt an der Bucht, wo die Boote anlegen.',
+    tip: 'Happy Hour täglich von 15:30 bis 17:30 Uhr. Bootsfahrer können während des Essens kostenlos anlegen.',
+  },
+  'm-waterfront': {
+    area: 'Village Shops on Venetian Bay',
+    blurb: 'Gepflegte moderne amerikanische Küche mit floridianischer Note, mit Blick auf die Venetian Bay.',
+    tip: 'Gut für einen besonderen Abend, etwas weniger förmlich als die Michelin-Restaurants.',
+  },
+  'buzzs': {
+    area: 'Vanderbilt Beach, an der hinteren Bucht',
+    blurb: 'Seit 1980 in Familienbesitz, mit lockerer Fischküche am Wasser und entspanntem Publikum.',
+    tip: 'Günstiger als die Strandresorts und in der Dämmerung genauso schön.',
+  },
+  'bay-house': {
+    area: 'North Naples, am Cocohatchee River',
+    blurb: 'Fischküche im Südstaatenstil am Fluss, mit Feuerstelle auf der Terrasse und jeden Abend Livemusik in der Tavern.',
+    tip: 'Vor dem Essen etwas an der Feuerstelle trinken.',
+  },
+  'sea-salt': {
+    blurb: 'Eines der bekanntesten Restaurants der Third Street, bekannt für kreative Fischküche.',
+    tip: 'Draußen am Gehweg sitzen und Leute beobachten.',
+  },
+  'barbatella': {
+    blurb: 'Lebhafter Italiener mit Pizza, Pasta und eigener Gelato-Theke.',
+    tip: 'Gut für Familien. Platz für das Gelato lassen.',
+  },
+  'ocean-prime': {
+    area: 'Inn on Fifth, Fifth Avenue South',
+    blurb: 'Steak und Fisch in einem eleganten Speisesaal an der Fifth.',
+    tip: 'In der Saison vorher reservieren und mit einem Abendspaziergang über die Fifth verbinden.',
+  },
+  'trulucks': {
+    area: 'Inn on Fifth, Fifth Avenue South',
+    blurb: 'Fisch, Steak und frische Krabben, mit lebhafter Bar.',
+    tip: 'In der Saison, Mitte Oktober bis Mai, nach Steinkrabben fragen.',
+  },
+  'bha-bha': {
+    blurb: 'Seit vielen Jahren ein Favorit in Naples für persische Küche, eine schöne Abwechslung zum Fisch.',
+    tip: 'Mehrere Gerichte zum Teilen bestellen.',
+  },
+  'the-local': {
+    blurb: 'Küche vom Bauernhof auf den Tisch, direkt von Höfen in Florida.',
+    tip: 'Die Karte wechselt mit der Saison, also fragen, was diese Woche frisch kam.',
+  },
+  'rhodes-end': {
+    area: 'Clam Pass Beach, Pelican Bay',
+    blurb: 'Ein mediterranes Strandcafé am Ende des Clam-Pass-Holzstegs, mit Mittagessen im Sand.',
+    tip: 'Nur Kartenzahlung, keine Reservierungen, die Küche schließt um 17 Uhr. Über den Steg laufen oder die Bahn nehmen.',
+  },
+  'celebration-park': {
+    area: 'Bayshore, East Naples',
+    blurb: 'Ein Foodtruck-Park am Wasser mit wechselnden Trucks, einer Bar und Picknicktischen am Kanal.',
+    tip: 'Mit dem Boot oder Auto anreisen. Kinder lieben es, und auch am Wochenendabend ist viel los.',
+  },
+  'janes-cafe': {
+    blurb: 'Seit Jahren ein Favorit an der Third Street für Frühstück und Brunch.',
+    tip: 'Am Wochenende früh kommen, dann zum Strand laufen.',
+  },
+  'the-cafe-fifth': {
+    blurb: 'Unkompliziertes Frühstück oder ein lockeres Mittagessen direkt an der Fifth Avenue.',
+    tip: 'Vor dem Shopping einen Tisch draußen sichern.',
+  },
+  'ejs-bayfront': {
+    area: 'Bayfront, nahe Tin City',
+    blurb: 'Ein lockeres Lokal für Frühstück und Mittagessen nahe der Bucht.',
+    tip: 'Mit einem Spaziergang durch Tin City verbinden.',
+  },
+  'tommy-bahama': {
+    blurb: 'Mittagessen und Drinks im Inselstil an der Third Street, neben dem Laden.',
+    tip: 'Ein entspanntes Mittagessen zwischen den Geschäften. Die Kokos-Garnelen sind beliebt.',
+  },
+  'kilwins': {
+    blurb: 'Schokolade, Fudge und Eis, im Laden selbst hergestellt.',
+    tip: 'Der perfekte Stopp beim Abendspaziergang über die Fifth.',
+  },
+  'gelato-co': {
+    blurb: 'Gelato und Sorbet, auch ohne Milchprodukte.',
+    tip: 'Vorher ein paar Sorten probieren.',
+  },
+  'cesibon': {
+    area: 'Innenstadt, nahe der Fifth Avenue',
+    blurb: 'Echtes italienisches Gelato, so nah an Italien wie es hier geht.',
+    tip: 'Pistazie probieren.',
+  },
+  'naples-ice-cream-shoppe': {
+    blurb: 'Über 30 Premium-Sorten, dazu Eisbecher, Shakes und Eistorten.',
+    tip: 'Abseits der Touristenmeile, also ein guter Stopp nach dem Zoo oder dem Botanischen Garten.',
+  },
+  'royal-scoop': {
+    blurb: 'Hausgemachtes Eis aus Familienhand, mit klassischen und ausgefallenen Sorten.',
+    tip: 'Ein lokaler Favorit nach einem Tag am Vanderbilt oder Delnor-Wiggins Beach.',
+  },
+  'sub-zero': {
+    blurb: 'Eis, das vor Ihren Augen mit flüssigem Stickstoff frisch zubereitet wird.',
+    tip: 'Kinder lieben die Nebelwolke.',
+  },
+  'naples-bay-resort-rentals': {
+    name: 'Bootsverleih im Naples Bay Resort',
+    area: 'Naples Bay, bei Tin City',
+    blurb: 'Boote, um die Naples Bay selbst zu erkunden, dazu Kajaks, Paddleboards und Fahrräder.',
+    tip: 'Sich vom Personal die Langsamfahrzonen und den Weg nach Keewaydin auf der Karte zeigen lassen. In Florida brauchen alle ab Jahrgang 1988 einen Bootsführerschein, den man beim Verleih als Kurztest machen kann.',
+  },
+  'port-o-call': {
+    area: 'East Naples, an der Naples Bay',
+    blurb: 'Verleih von Ponton- und Deckbooten, Jetskis gibt es nebenan.',
+    tip: 'Pontonboote sind für Familien am einfachsten. Kühlbox packen und zu den Sandbänken fahren.',
+  },
+  'naples-outfitters': {
+    blurb: 'Verleih von Kajaks und Paddleboards für Touren in der Bucht und den Mangroven.',
+    tip: 'Morgens paddeln, wenn das Wasser ruhig und der Wind schwach ist.',
+  },
+  'saks': {
+    blurb: 'Das Herzstück von Waterside, mit Designermode, Abendgarderobe, Schuhen und Kosmetik.',
+    tip: 'Die schnelle Lösung, wenn Sie ein Outfit für eine Gala oder ein feines Abendessen brauchen.',
+  },
+  'louis-vuitton': {
+    blurb: 'Lederwaren, Mode und Accessoires.',
+    tip: 'Unter der Woche vormittags ist es am ruhigsten.',
+  },
+  'gucci': {
+    blurb: 'Italienische Mode, Taschen und Schuhe, darunter High Heels und Stiefel.',
+    tip: 'Mit Ferragamo ein paar Schritte weiter verbinden.',
+  },
+  'marissa-collections': {
+    blurb: 'Eine berühmte Boutique in Naples für Abendmode und Roben, mit Designern von Alexander McQueen bis Valentino.',
+    tip: 'Hier kaufen Einheimische für die großen Wintergalas ein.',
+  },
+  'john-craig': {
+    blurb: 'Ein klassischer Herrenausstatter für Sakkos, Hemden und Resortmode.',
+    tip: 'Nach Änderungen fragen, wenn Sie ein paar Wochen bleiben.',
+  },
+  'tiffany': {
+    blurb: 'Diamanten, Verlobungsringe und die berühmte blaue Schachtel.',
+    tip: '',
+  },
+  'van-cleef': {
+    blurb: 'Französische Haute Joaillerie, bekannt für die Alhambra-Kollektion.',
+    tip: '',
+  },
+  'waterside-watches': {
+    name: 'Rolex und OMEGA',
+    blurb: 'Feine Schweizer Uhren von zwei der bekanntesten Marken.',
+    tip: 'Für gefragte Modelle gibt es oft Wartelisten, also vorher anrufen.',
+  },
+  'provident': {
+    blurb: 'Ein feiner Juwelier an der Fifth mit Marken wie Cartier und Chopard.',
+    tip: '',
+  },
+  'william-phelps': {
+    blurb: 'Individuell entworfener Schmuck, für Sie angefertigt.',
+    tip: 'Für ein Einzelstück vor der Abreise rechtzeitig planen.',
+  },
+  'a-jaron': {
+    area: 'Bayshore Arts District',
+    blurb: 'Feiner Schmuck im künstlerischen Viertel Bayshore.',
+    tip: 'Mit einem Mittagessen im nahen Celebration Park verbinden.',
+  },
+  'pratts': {
+    blurb: 'Designerschuhe, Taschen und Mode für Damen, seit 1975 von derselben Familie geführt, viele Modelle auch in schmalen Weiten.',
+    tip: 'Eine Seltenheit, wenn Sie schmale Größen tragen.',
+  },
+  'lacquaniti': {
+    area: 'Innenstadt, gegenüber dem Cambier Park',
+    blurb: 'Ein italienischer Schuhmacher mit eigenen handgefertigten Modellen.',
+    tip: 'Nach einer individuellen Anpassung fragen.',
+  },
+  'ferragamo': {
+    blurb: 'Das italienische Haus, berühmt für seine Schuhe, dazu Taschen und Mode.',
+    tip: '',
   },
   'keewaydin-shelling': {
     name: 'Muschelfahrt nach Keewaydin Island',

@@ -42,4 +42,5 @@ export const EN_UI: typeof DE_UI = {
   rulesLink: 'FWC fishing rules',
   call: 'Call',
   whereToFish: 'Where to fish',
+  onTheWater: 'On the water',
 };

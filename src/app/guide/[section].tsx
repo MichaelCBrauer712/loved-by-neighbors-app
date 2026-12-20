@@ -5,7 +5,8 @@ import { BusinessCard } from '../../components/BusinessCard';
 import { LIST_YOUR_BUSINESS_URL } from '../../config';
 import { sortBusinesses } from '../../data/api';
 import { useDirectory } from '../../data/DirectoryContext';
-import { SECTION_ADVERTISERS, type GuidePlace } from '../../data/visitorGuide';
+import { GUIDE_GROUPS, SECTION_ADVERTISERS, type GuidePlace } from '../../data/visitorGuide';
+import { DE_GROUPS } from '../../i18n/de';
 import { fish, fishingRules, places, sections, ui } from '../../i18n/guide';
 import { useLang } from '../../i18n/LanguageContext';
 import { useVisitorPass } from '../../pass/context';
@@ -29,7 +30,13 @@ export default function GuideSection() {
   // The guide is paid content: send anyone without a pass back to the paywall.
   if (!pass.active || !meta) return <Redirect href="/visit" />;
 
-  const list = places(lang).filter((p) => p.section === meta.id);
+  // Places without a subheading first, then each subheading in order.
+  const inSection = places(lang).filter((p) => p.section === meta.id);
+  const list = [
+    ...inSection.filter((p) => !p.group),
+    ...GUIDE_GROUPS.flatMap((g) => inSection.filter((p) => p.group === g)),
+  ];
+  const groupLabel = (g: string) => (lang === 'de' ? (DE_GROUPS[g] ?? g) : g);
 
   // Paying businesses (featured or sponsor plan) from the website's directory.
   const adCategories = SECTION_ADVERTISERS[meta.id] ?? [];
@@ -59,7 +66,14 @@ export default function GuideSection() {
           ) : null}
         </>
       }
-      renderItem={({ item }) => <PlaceCard place={item} t={t} />}
+      renderItem={({ item, index }) => (
+        <>
+          {item.group && item.group !== list[index - 1]?.group ? (
+            <Text style={styles.h2}>{groupLabel(item.group)}</Text>
+          ) : null}
+          <PlaceCard place={item} t={t} />
+        </>
+      )}
       ListFooterComponent={
         adCategories.length ? (
           <Pressable
@@ -129,11 +143,19 @@ function PlaceCard({ place, t }: { place: GuidePlace; t: ReturnType<typeof ui> }
           <Text style={[styles.badgeText, { color: colors.primary }]}>{t.lovedByLocals}</Text>
         </View>
       ) : null}
+      {place.waterfront ? (
+        <View style={[styles.badge, { backgroundColor: colors.tint }]}>
+          <Ionicons name="water" size={11} color={colors.primary} />
+          <Text style={[styles.badgeText, { color: colors.primary }]}>{t.onTheWater}</Text>
+        </View>
+      ) : null}
       <Text style={styles.blurb}>{place.blurb}</Text>
-      <View style={styles.tip}>
-        <Ionicons name="bulb-outline" size={16} color={colors.primary} />
-        <Text style={styles.tipText}>{place.tip}</Text>
-      </View>
+      {place.tip ? (
+        <View style={styles.tip}>
+          <Ionicons name="bulb-outline" size={16} color={colors.primary} />
+          <Text style={styles.tipText}>{place.tip}</Text>
+        </View>
+      ) : null}
       <View style={styles.actions}>
         <Pressable style={styles.action} onPress={() => openMap(place.mapQuery)} accessibilityRole="button">
           <Ionicons name="navigate" size={16} color={colors.primary} />
