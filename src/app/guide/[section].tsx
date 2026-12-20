@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { FlatList, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { BusinessCard } from '../../components/BusinessCard';
+import { GuidePhoto } from '../../components/GuidePhoto';
 import { LIST_YOUR_BUSINESS_URL } from '../../config';
 import { sortBusinesses } from '../../data/api';
 import { useDirectory } from '../../data/DirectoryContext';
@@ -126,6 +127,7 @@ function FishingIntro({ lang }: { lang: 'en' | 'de' }) {
 function PlaceCard({ place, t }: { place: GuidePlace; t: ReturnType<typeof ui> }) {
   return (
     <View style={styles.card}>
+      <GuidePhoto id={place.id} />
       <View style={styles.head}>
         <Text style={styles.name}>{place.name}</Text>
         {place.price ? <Text style={styles.price}>{place.price}</Text> : null}

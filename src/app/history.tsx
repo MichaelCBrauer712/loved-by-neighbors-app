@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Stack } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { GuidePhoto } from '../components/GuidePhoto';
 import { HISTORY_SOURCES } from '../data/history';
 import { DE_HISTORY_SOURCES_NOTE } from '../i18n/de';
 import { history, ui } from '../i18n/guide';
@@ -21,6 +22,7 @@ export default function History() {
       <Text style={styles.intro}>{intro}</Text>
       {entries.map((h) => (
         <View key={h.id} style={[styles.item, h.story && styles.storyItem]}>
+          <GuidePhoto id={h.id} />
           <Text style={styles.when}>{h.when}</Text>
           {h.story ? (
             <View style={styles.badge}>
