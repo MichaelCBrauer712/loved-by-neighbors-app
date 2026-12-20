@@ -1,11 +1,13 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { DirectoryProvider } from '../data/DirectoryContext';
+import { VisitorPassProvider } from '../pass/VisitorPassProvider';
 import { colors } from '../theme';
 
 export default function RootLayout() {
   return (
     <DirectoryProvider>
+      <VisitorPassProvider>
       <StatusBar style="light" />
       <Stack
         screenOptions={{
@@ -17,7 +19,11 @@ export default function RootLayout() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="business/[id]" options={{ title: '' }} />
+        <Stack.Screen name="guide/[section]" options={{ title: '' }} />
+        <Stack.Screen name="tour/[id]" options={{ title: '' }} />
+        <Stack.Screen name="history" options={{ title: 'A Short History of Naples' }} />
       </Stack>
+      </VisitorPassProvider>
     </DirectoryProvider>
   );
 }

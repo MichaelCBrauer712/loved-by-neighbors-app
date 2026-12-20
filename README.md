@@ -11,7 +11,7 @@ code can ship to iPhone later.
 
 - **Home**: pick your area, see the area sponsor, browse categories, featured businesses
 - **Browse**: search, filter by area and category. Sponsors list first, then Featured, then by neighbor recommendations
-- **Visiting**: tours and charters, vacation rentals, waterfront dining, restaurants
+- **Visiting**: the paid Naples Visitor Guide (see below)
 - **Groups**: the Neighbors Facebook groups, your area first
 - **Advertise**: the $15/wk, $40/mo and $150/mo plans, with a button to the website's sign-up
 - **Business page**: call, website, share, neighbor and Google ratings, "Ask about them in <area> Neighbors", and links to the full listing on the website
@@ -41,9 +41,6 @@ read-only key the website's pages already use.
 - Featured and Sponsor come from the `plan` column on `businesses`.
 - Facebook group links for all 22 areas are in `src/data/groups.ts`. Add a
   line there when you start a new group.
-- "Visiting Naples" categories are listed in `src/data/api.ts`
-  (`VISITOR_CATEGORIES`). Add tour, charter and rental categories there as
-  they're added to the database.
 
 Where to edit things:
 
@@ -51,6 +48,22 @@ Where to edit things:
 - Plans and prices: `src/data/plans.ts`
 - Colors: `src/theme.ts`
 - Screens: `src/app/`
+
+## The Naples Visitor Guide (paid)
+
+The Visiting tab is a tourist guide that stays locked until the visitor buys
+the **Naples Visitor Pass**: $2.99 through Google Play, unlocking the guide on
+that phone for 30 days. It's a consumable product, so they can buy it again on
+their next trip (a second pass adds 30 more days).
+
+- Content: `src/data/visitorGuide.ts` (six sections), `src/data/tours.ts`
+  (two self-guided tours), `src/data/history.ts`. It's a researched starter
+  list; replace the Loved by Locals picks with the group vote results.
+- Purchase logic: `src/pass/`. Product ID: `naples_visitor_pass_30d`.
+- **Preview builds** (`--profile preview`) unlock the guide without paying, so
+  you can check it on your phone. Production builds always require the pass.
+- A pass is saved on the phone. If someone uninstalls the app, the pass is
+  lost (Google Play can't restore used-up purchases).
 
 ## Building for the Play Store
 
