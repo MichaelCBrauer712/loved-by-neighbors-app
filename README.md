@@ -39,8 +39,8 @@ read-only key the website's pages already use.
 - No signal? The app shows the last listings it loaded, or the copy built into
   the app (`src/data/snapshot.json`), and says so with a yellow bar.
 - Featured and Sponsor come from the `plan` column on `businesses`.
-- Facebook group links: paste them into `src/data/groups.ts`. Until then the
-  Join buttons open a Facebook search for the group name.
+- Facebook group links for all 22 areas are in `src/data/groups.ts`. Add a
+  line there when you start a new group.
 - "Visiting Naples" categories are listed in `src/data/api.ts`
   (`VISITOR_CATEGORIES`). Add tour, charter and rental categories there as
   they're added to the database.
