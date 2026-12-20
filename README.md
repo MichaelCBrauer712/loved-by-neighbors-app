@@ -54,15 +54,35 @@ Where to edit things:
 
 ## Building for the Play Store
 
+Builds run in the cloud on Expo's servers (EAS), so you don't need Android
+Studio. The free Expo plan is enough to start.
+
+One-time setup, in a terminal inside this folder:
+
 ```
-npx eas-cli@latest login
-npx eas-cli@latest build:configure
-npx eas-cli@latest build --platform android
+npx eas-cli@latest login      # sign in, or create a free account at expo.dev
+npx eas-cli@latest init       # links this folder to an Expo project
 ```
 
-That makes an `.aab` file to upload in Google Play Console. Android package
-name: `com.lovedbyneighbors.app` (change it in `app.json` before the first
-upload; it can't change afterwards).
+**Test build (APK you can install on your own phone):**
+
+```
+npx eas-cli@latest build --platform android --profile preview
+```
+
+When it finishes (10 to 20 minutes) it shows a link and QR code. Open it on
+your Android phone to install the app.
+
+**Play Store build (.aab):**
+
+```
+npx eas-cli@latest build --platform android --profile production
+```
+
+Upload the `.aab` in Google Play Console under Testing > Internal testing for
+the first release. The version number goes up on its own with each production
+build. Android package name: `com.lovedbyneighbors.app` (it can't change after
+the first upload).
 
 Business payments stay on the website: the Advertise screen links to the
 website's checkout. Check Google Play's payments policy before launch to
