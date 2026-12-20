@@ -1,14 +1,15 @@
-// Placeholder palette (coastal teal + warm coral). Swap for the website's brand colors.
+// Brand colors taken from lovedbyneighbors.com
 export const colors = {
-  primary: '#0E7C86',
-  primaryDark: '#0A5C63',
-  accent: '#F27059',
-  sponsor: '#C9932B',
-  bg: '#F6F8F8',
+  primary: '#1F4D3A', // forest green
+  primaryDark: '#163829',
+  accent: '#C0392B', // red
+  sponsor: '#F2B544', // gold
+  bg: '#FBF6EC', // cream
   card: '#FFFFFF',
-  text: '#1B2A2C',
-  muted: '#5E6D70',
-  border: '#DDE5E6',
+  text: '#2A1B10', // dark brown
+  muted: '#6B5640',
+  border: '#E6D9BF',
+  tint: '#EEF3EF',
   facebook: '#1877F2',
 };
 

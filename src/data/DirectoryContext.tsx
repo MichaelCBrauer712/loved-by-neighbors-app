@@ -1,8 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import { loadDirectory, type DataSource } from './api';
-import { sampleDirectory } from './sampleData';
-import type { AreaId, Directory } from './types';
+import { bundledDirectory, loadDirectory, type DataSource } from './api';
+import type { Directory } from './types';
+
+type AreaId = string;
 
 const AREA_KEY = 'lbn.area';
 
@@ -19,8 +20,8 @@ interface Value {
 const Ctx = createContext<Value | null>(null);
 
 export function DirectoryProvider({ children }: { children: ReactNode }) {
-  const [directory, setDirectory] = useState<Directory>(sampleDirectory);
-  const [source, setSource] = useState<DataSource>('sample');
+  const [directory, setDirectory] = useState<Directory>(bundledDirectory);
+  const [source, setSource] = useState<DataSource>('snapshot');
   const [loading, setLoading] = useState(true);
   const [areaId, setAreaIdState] = useState<AreaId | null>(null);
 
@@ -34,7 +35,7 @@ export function DirectoryProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     refresh();
-    AsyncStorage.getItem(AREA_KEY).then((v) => v && setAreaIdState(v));
+    AsyncStorage.getItem(AREA_KEY).then((v) => v && setAreaIdState(v)).catch(() => {});
   }, [refresh]);
 
   const setAreaId = useCallback((id: AreaId | null) => {

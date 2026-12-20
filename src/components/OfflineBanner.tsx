@@ -3,7 +3,7 @@ import { useDirectory } from '../data/DirectoryContext';
 import { space } from '../theme';
 
 /** Makes it obvious when the app is not yet showing real listings. */
-export function SampleDataBanner() {
+export function OfflineBanner() {
   const { source } = useDirectory();
   if (source === 'live') return null;
   return (
@@ -11,7 +11,7 @@ export function SampleDataBanner() {
       <Text style={styles.text}>
         {source === 'cache'
           ? 'Offline: showing the listings saved on this phone.'
-          : 'Preview: these are sample listings until the app is connected to the website.'}
+          : 'Offline: showing listings built into the app. Pull down to refresh.'}
       </Text>
     </View>
   );

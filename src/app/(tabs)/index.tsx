@@ -4,8 +4,8 @@ import { useMemo } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AreaPicker } from '../../components/AreaPicker';
 import { BusinessCard } from '../../components/BusinessCard';
-import { SampleDataBanner } from '../../components/SampleDataBanner';
-import { effectivePlacement, sortBusinesses } from '../../data/api';
+import { OfflineBanner } from '../../components/OfflineBanner';
+import { sortBusinesses } from '../../data/api';
 import { useDirectory } from '../../data/DirectoryContext';
 import { colors, radius, space } from '../../theme';
 
@@ -16,16 +16,29 @@ export default function Home() {
     () => directory.businesses.filter((b) => !areaId || b.areaIds.includes(areaId)),
     [directory, areaId],
   );
-  const sponsor = sortBusinesses(inArea.filter((b) => effectivePlacement(b) === 'sponsor'))[0];
-  const featured = sortBusinesses(inArea.filter((b) => effectivePlacement(b) === 'featured')).slice(0, 5);
+  const sponsor = sortBusinesses(inArea.filter((b) => b.placement === 'sponsor'))[0];
+  const featured = sortBusinesses(inArea.filter((b) => b.placement === 'featured')).slice(0, 5);
+  const top = sortBusinesses(inArea.filter((b) => b.placement === 'standard' && b.recommendations > 0)).slice(0, 5);
   const areaName = directory.areas.find((a) => a.id === areaId)?.name;
 
+  // One tile per category group ("Home services", "Auto"...), with its icon.
+  const groups = useMemo(() => {
+    const seen = new Map<string, string>();
+    directory.categories.forEach((c) => !seen.has(c.group) && seen.set(c.group, c.icon));
+    return [...seen.entries()].map(([name, icon]) => ({ name, icon }));
+  }, [directory]);
+
   return (
-    <ScrollView refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} />}>
-      <SampleDataBanner />
+    <ScrollView
+      refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} />}
+      contentContainerStyle={{ paddingBottom: space(6) }}
+    >
+      <OfflineBanner />
       <View style={styles.hero}>
         <Text style={styles.heroTitle}>Businesses your neighbors trust</Text>
-        <Text style={styles.heroSub}>Recommended in our Neighbors groups across Collier and Lee County.</Text>
+        <Text style={styles.heroSub}>
+          {directory.businesses.length} local businesses recommended in our Neighbors groups.
+        </Text>
       </View>
       <AreaPicker />
 
@@ -39,25 +52,32 @@ export default function Home() {
       <View style={styles.section}>
         <Text style={styles.h2}>Browse by category</Text>
         <View style={styles.grid}>
-          {directory.categories
-            .filter((c) => !c.forVisitors || c.id === 'restaurants')
-            .map((c) => (
-              <Link key={c.id} href={{ pathname: '/browse', params: { category: c.id } }} asChild>
-                <Pressable style={styles.tile}>
-                  <Ionicons name={c.icon as never} size={26} color={colors.primary} />
-                  <Text style={styles.tileText}>{c.name}</Text>
-                </Pressable>
-              </Link>
-            ))}
+          {groups.map((g) => (
+            <Link key={g.name} href={{ pathname: '/browse', params: { group: g.name } }} asChild>
+              <Pressable style={styles.tile}>
+                <Ionicons name={g.icon as never} size={26} color={colors.primary} />
+                <Text style={styles.tileText}>{g.name}</Text>
+              </Pressable>
+            </Link>
+          ))}
         </View>
       </View>
 
+      {featured.length ? (
+        <View style={styles.section}>
+          <Text style={styles.h2}>Featured{areaName ? ` in ${areaName}` : ''}</Text>
+          {featured.map((b) => (
+            <BusinessCard key={b.id} business={b} />
+          ))}
+        </View>
+      ) : null}
+
       <View style={styles.section}>
-        <Text style={styles.h2}>Featured{areaName ? ` in ${areaName}` : ''}</Text>
-        {featured.length ? (
-          featured.map((b) => <BusinessCard key={b.id} business={b} />)
+        <Text style={styles.h2}>Most recommended{areaName ? ` in ${areaName}` : ''}</Text>
+        {top.length ? (
+          top.map((b) => <BusinessCard key={b.id} business={b} />)
         ) : (
-          <Text style={styles.empty}>No featured businesses here yet.</Text>
+          <Text style={styles.empty}>No recommendations here yet.</Text>
         )}
       </View>
     </ScrollView>
@@ -67,9 +87,9 @@ export default function Home() {
 const styles = StyleSheet.create({
   hero: { backgroundColor: colors.primary, padding: space(5), paddingTop: space(4) },
   heroTitle: { color: '#fff', fontSize: 22, fontWeight: '800' },
-  heroSub: { color: '#D6EEF0', fontSize: 14, marginTop: space(1) },
+  heroSub: { color: '#E6D9BF', fontSize: 14, marginTop: space(1) },
   section: { paddingHorizontal: space(4), marginTop: space(3) },
-  label: { fontSize: 12, fontWeight: '700', color: colors.sponsor, textTransform: 'uppercase', marginBottom: space(2) },
+  label: { fontSize: 12, fontWeight: '800', color: colors.muted, textTransform: 'uppercase', marginBottom: space(2) },
   h2: { fontSize: 18, fontWeight: '800', color: colors.text, marginBottom: space(3) },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space(3) },
   tile: {
@@ -80,8 +100,9 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     alignItems: 'center',
     paddingVertical: space(4),
+    paddingHorizontal: space(1),
     gap: space(2),
   },
   tileText: { fontSize: 13, fontWeight: '600', color: colors.text, textAlign: 'center' },
-  empty: { color: colors.muted, marginBottom: space(6) },
+  empty: { color: colors.muted },
 });

@@ -1,19 +1,18 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Link } from 'expo-router';
+import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { effectivePlacement } from '../data/api';
 import { useDirectory } from '../data/DirectoryContext';
 import type { Business } from '../data/types';
 import { colors, radius, space } from '../theme';
 
 export function PlacementBadge({ business }: { business: Business }) {
-  const p = effectivePlacement(business);
+  const p = business.placement;
   if (p === 'standard') return null;
   const sponsor = p === 'sponsor';
   return (
     <View style={[styles.badge, { backgroundColor: sponsor ? colors.sponsor : colors.accent }]}>
-      <Ionicons name={sponsor ? 'ribbon' : 'star'} size={11} color="#fff" />
-      <Text style={styles.badgeText}>{sponsor ? 'Sponsor' : 'Featured'}</Text>
+      <Ionicons name={sponsor ? 'ribbon' : 'star'} size={11} color={sponsor ? colors.text : '#fff'} />
+      <Text style={[styles.badgeText, sponsor && { color: colors.text }]}>{sponsor ? 'Sponsor' : 'Featured'}</Text>
     </View>
   );
 }
@@ -27,8 +26,11 @@ export function BusinessCard({ business }: { business: Business }) {
     .join(', ');
 
   return (
-    <Link href={{ pathname: '/business/[id]', params: { id: business.id } }} asChild>
-      <Pressable style={({ pressed }) => [styles.card, pressed && { opacity: 0.85 }]}>
+    <Pressable
+      onPress={() => router.push({ pathname: '/business/[id]', params: { id: business.id } })}
+      style={({ pressed }) => [styles.card, pressed && { opacity: 0.85 }]}
+      accessibilityRole="button"
+    >
         <View style={styles.row}>
           <View style={styles.icon}>
             <Ionicons name={(category?.icon ?? 'storefront-outline') as never} size={22} color={colors.primary} />
@@ -43,19 +45,28 @@ export function BusinessCard({ business }: { business: Business }) {
             <Text style={styles.meta} numberOfLines={1}>
               {category?.name} · {areas}
             </Text>
-            <Text style={styles.desc} numberOfLines={2}>
-              {business.description}
-            </Text>
-            {business.neighborRecommendations ? (
-              <Text style={styles.recs}>
-                <Ionicons name="heart" size={12} color={colors.accent} /> Recommended by{' '}
-                {business.neighborRecommendations} neighbors
-              </Text>
-            ) : null}
+            <View style={styles.facts}>
+              {business.recommendations > 0 ? (
+                <Text style={styles.recs}>
+                  <Ionicons name="heart" size={12} color={colors.accent} /> {business.recommendations}{' '}
+                  {business.recommendations === 1 ? 'neighbor recommends' : 'neighbors recommend'}
+                </Text>
+              ) : null}
+              {business.googleRating ? (
+                <Text style={styles.recs}>
+                  <Ionicons name="star" size={12} color={colors.sponsor} /> {business.googleRating.toFixed(1)}
+                  {business.googleReviewCount ? ` (${business.googleReviewCount})` : ''}
+                </Text>
+              ) : null}
+              {business.licenseVerified ? (
+                <Text style={styles.recs}>
+                  <Ionicons name="shield-checkmark" size={12} color={colors.primary} /> Licensed
+                </Text>
+              ) : null}
+            </View>
           </View>
         </View>
-      </Pressable>
-    </Link>
+    </Pressable>
   );
 }
 
@@ -73,15 +84,15 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#E3F2F3',
+    backgroundColor: colors.tint,
     alignItems: 'center',
     justifyContent: 'center',
   },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space(2) },
   name: { fontSize: 16, fontWeight: '700', color: colors.text, flexShrink: 1 },
   meta: { fontSize: 13, color: colors.muted, marginTop: 2 },
-  desc: { fontSize: 14, color: colors.text, marginTop: space(1) },
-  recs: { fontSize: 12, color: colors.muted, marginTop: space(1) },
+  facts: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space(3), marginTop: space(1) },
+  recs: { fontSize: 12, color: colors.muted },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',

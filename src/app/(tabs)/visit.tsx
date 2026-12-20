@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LIST_YOUR_BUSINESS_URL } from '../../config';
 import { BusinessCard } from '../../components/BusinessCard';
 import { sortBusinesses } from '../../data/api';
 import { useDirectory } from '../../data/DirectoryContext';
@@ -9,7 +10,8 @@ import { colors, radius, space } from '../../theme';
 // For tourists: tours, rentals and waterfront dining, recommended by locals.
 export default function Visit() {
   const { directory } = useDirectory();
-  const visitorCats = directory.categories.filter((c) => c.forVisitors);
+  const used = new Set(directory.businesses.map((b) => b.categoryId));
+  const visitorCats = directory.categories.filter((c) => c.forVisitors && used.has(c.id));
   const [cat, setCat] = useState(visitorCats[0]?.id);
   const list = sortBusinesses(directory.businesses.filter((b) => b.categoryId === cat));
 
@@ -34,6 +36,10 @@ export default function Visit() {
         ) : (
           <Text style={styles.empty}>No listings here yet.</Text>
         )}
+        <Pressable style={styles.cta} onPress={() => Linking.openURL(LIST_YOUR_BUSINESS_URL)}>
+          <Text style={styles.ctaTitle}>Run tours, charters or rentals?</Text>
+          <Text style={styles.ctaText}>Get in front of visitors looking for a local favorite. List your business.</Text>
+        </Pressable>
       </View>
     </ScrollView>
   );
@@ -42,7 +48,7 @@ export default function Visit() {
 const styles = StyleSheet.create({
   hero: { backgroundColor: colors.primaryDark, padding: space(5), gap: space(1) },
   title: { color: '#fff', fontSize: 22, fontWeight: '800' },
-  sub: { color: '#D6EEF0', fontSize: 14 },
+  sub: { color: '#E6D9BF', fontSize: 14 },
   tabs: { flexDirection: 'row', flexWrap: 'wrap', gap: space(2), padding: space(4) },
   tab: {
     flexDirection: 'row',
@@ -58,4 +64,7 @@ const styles = StyleSheet.create({
   tabActive: { backgroundColor: colors.primary },
   tabText: { color: colors.primary, fontWeight: '700', fontSize: 13 },
   empty: { color: colors.muted, textAlign: 'center', marginTop: space(6) },
+  cta: { marginTop: space(4), padding: space(4), borderRadius: radius, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.primary },
+  ctaTitle: { fontWeight: '800', color: colors.primary, fontSize: 15 },
+  ctaText: { color: colors.text, marginTop: space(1) },
 });

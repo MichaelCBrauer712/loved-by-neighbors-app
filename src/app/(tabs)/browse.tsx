@@ -3,58 +3,91 @@ import { useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AreaPicker } from '../../components/AreaPicker';
 import { BusinessCard } from '../../components/BusinessCard';
-import { sortBusinesses } from '../../data/api';
+import { matchesQuery, sortBusinesses } from '../../data/api';
 import { useDirectory } from '../../data/DirectoryContext';
 import { colors, space } from '../../theme';
 
 export default function Browse() {
-  const params = useLocalSearchParams<{ category?: string }>();
+  const params = useLocalSearchParams<{ group?: string }>();
   const { directory, areaId } = useDirectory();
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<string | null>(params.category ?? null);
+  const [group, setGroup] = useState<string | null>(params.group ?? null);
+  const [category, setCategory] = useState<string | null>(null);
 
   useEffect(() => {
-    if (params.category) setCategory(params.category);
-  }, [params.category]);
+    if (params.group) {
+      setGroup(params.group);
+      setCategory(null);
+    }
+  }, [params.group]);
+
+  const catById = useMemo(() => new Map(directory.categories.map((c) => [c.id, c])), [directory]);
+  const groups = useMemo(() => [...new Set(directory.categories.map((c) => c.group))], [directory]);
+
+  // Only offer categories that have listings (in this group and area).
+  const cats = useMemo(() => {
+    const used = new Set(
+      directory.businesses.filter((b) => !areaId || b.areaIds.includes(areaId)).map((b) => b.categoryId),
+    );
+    return directory.categories.filter((c) => used.has(c.id) && (!group || c.group === group));
+  }, [directory, areaId, group]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sortBusinesses(
-      directory.businesses.filter(
-        (b) =>
+      directory.businesses.filter((b) => {
+        const c = catById.get(b.categoryId);
+        return (
           (!areaId || b.areaIds.includes(areaId)) &&
+          (!group || c?.group === group) &&
           (!category || b.categoryId === category) &&
-          (!q || b.name.toLowerCase().includes(q) || b.description.toLowerCase().includes(q)),
-      ),
+          matchesQuery(b, c, q)
+        );
+      }),
     );
-  }, [directory, areaId, category, query]);
+  }, [directory, catById, areaId, group, category, query]);
+
+  const chip = (label: string, active: boolean, onPress: () => void) => (
+    <Pressable key={label} onPress={onPress} style={[styles.cat, active && styles.catActive]}>
+      <Text style={[styles.catText, active && { color: colors.primary }]}>{label}</Text>
+    </Pressable>
+  );
 
   return (
     <FlatList
       data={results}
       keyExtractor={(b) => b.id}
       contentContainerStyle={{ paddingBottom: space(6) }}
+      keyboardShouldPersistTaps="handled"
       ListHeaderComponent={
         <View>
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="Search plumbers, pizza, realtors..."
+            placeholder="Search plumbers, roofers, dentists..."
             placeholderTextColor={colors.muted}
             style={styles.search}
             returnKeyType="search"
           />
           <AreaPicker />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cats}>
-            {[{ id: null as string | null, name: 'All categories' }, ...directory.categories].map((c) => {
-              const active = c.id === category;
-              return (
-                <Pressable key={c.id ?? 'all'} onPress={() => setCategory(c.id)} style={[styles.cat, active && styles.catActive]}>
-                  <Text style={[styles.catText, active && { color: colors.primary }]}>{c.name}</Text>
-                </Pressable>
-              );
+            {chip('All', !group, () => {
+              setGroup(null);
+              setCategory(null);
             })}
+            {groups.map((g) =>
+              chip(g, group === g, () => {
+                setGroup(g);
+                setCategory(null);
+              }),
+            )}
           </ScrollView>
+          {group ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cats}>
+              {chip('Any', !category, () => setCategory(null))}
+              {cats.map((c) => chip(c.name, category === c.id, () => setCategory(c.id)))}
+            </ScrollView>
+          ) : null}
           <Text style={styles.count}>
             {results.length} {results.length === 1 ? 'business' : 'businesses'}
           </Text>

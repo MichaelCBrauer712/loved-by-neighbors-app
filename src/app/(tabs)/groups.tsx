@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { FlatList, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDirectory } from '../../data/DirectoryContext';
+import { groupHref } from '../../data/groups';
 import { colors, radius, space } from '../../theme';
 
 export default function Groups() {
@@ -23,7 +24,7 @@ export default function Groups() {
       renderItem={({ item }) => (
         <Pressable
           style={({ pressed }) => [styles.row, pressed && { opacity: 0.85 }]}
-          onPress={() => Linking.openURL(item.url)}
+          onPress={() => Linking.openURL(groupHref(item))}
           accessibilityRole="link"
         >
           <View style={styles.fb}>
@@ -31,7 +32,6 @@ export default function Groups() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.name}>{item.name}</Text>
-            {item.members ? <Text style={styles.meta}>{item.members.toLocaleString()} members</Text> : null}
           </View>
           <Text style={styles.join}>Join</Text>
         </Pressable>
@@ -55,6 +55,5 @@ const styles = StyleSheet.create({
   },
   fb: { width: 40, alignItems: 'center' },
   name: { fontSize: 16, fontWeight: '700', color: colors.text },
-  meta: { fontSize: 13, color: colors.muted },
   join: { color: colors.facebook, fontWeight: '700' },
 });

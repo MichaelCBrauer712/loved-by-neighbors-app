@@ -14,7 +14,7 @@ code can ship to iPhone later.
 - **Visiting**: tours and charters, vacation rentals, waterfront dining, restaurants
 - **Groups**: the Neighbors Facebook groups, your area first
 - **Advertise**: the $15/wk, $40/mo and $150/mo plans, with a button to the website's sign-up
-- **Business page**: call, website, directions, share, and "Ask about them in <area> Neighbors"
+- **Business page**: call, website, share, neighbor and Google ratings, "Ask about them in <area> Neighbors", and links to the full listing on the website
 
 ## Run it on your Android phone (about 10 minutes)
 
@@ -29,20 +29,26 @@ code can ship to iPhone later.
 
 4. Scan the QR code with Expo Go. The app opens on your phone and reloads when files change.
 
-## Connecting it to the website's database
+## Where the listings come from
 
-The app and the website share one database. Right now the app shows sample
-listings (marked with a yellow "Preview" bar). To switch to real data:
+The app reads the same Supabase database as lovedbyneighbors.com, so a
+listing you publish or upgrade on the website shows up in the app too. It
+only reads published businesses, areas and categories, using the same public
+read-only key the website's pages already use.
 
-1. Copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL` to the endpoint that serves the listings
-2. Adjust `mapResponse` in `src/data/api.ts` to the website's format
-
-The app caches the last listings it loaded so it still works offline.
+- No signal? The app shows the last listings it loaded, or the copy built into
+  the app (`src/data/snapshot.json`), and says so with a yellow bar.
+- Featured and Sponsor come from the `plan` column on `businesses`.
+- Facebook group links: paste them into `src/data/groups.ts`. Until then the
+  Join buttons open a Facebook search for the group name.
+- "Visiting Naples" categories are listed in `src/data/api.ts`
+  (`VISITOR_CATEGORIES`). Add tour, charter and rental categories there as
+  they're added to the database.
 
 Where to edit things:
 
-- Listings, areas, groups, plans (sample): `src/data/sampleData.ts`
-- Data shapes: `src/data/types.ts`
+- Supabase settings and website links: `src/config.ts`
+- Plans and prices: `src/data/plans.ts`
 - Colors: `src/theme.ts`
 - Screens: `src/app/`
 

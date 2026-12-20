@@ -1,11 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { LIST_YOUR_BUSINESS_URL, UPGRADE_URL } from '../../config';
 import { useDirectory } from '../../data/DirectoryContext';
 import { colors, radius, space } from '../../theme';
 
 // Where businesses sign up. Payments stay on the website's existing checkout.
 // Confirm against Google Play's payments policy before launch.
-const SIGNUP_URL = 'https://lovedbyneighbors.com';
 
 export default function Advertise() {
   const { directory } = useDirectory();
@@ -13,7 +13,7 @@ export default function Advertise() {
     <ScrollView contentContainerStyle={{ padding: space(4), paddingBottom: space(8) }}>
       <Text style={styles.h1}>Get in front of your neighbors</Text>
       <Text style={styles.sub}>
-        Thousands of locals in our Neighbors groups look here for businesses they can trust.
+        Locals in our 22 Neighbors groups look here for businesses they can trust.
       </Text>
       {directory.plans.map((p, i) => (
         <View key={p.id} style={[styles.plan, i === directory.plans.length - 1 && styles.planTop]}>
@@ -32,8 +32,11 @@ export default function Advertise() {
           ))}
         </View>
       ))}
-      <Pressable style={styles.cta} onPress={() => Linking.openURL(SIGNUP_URL)}>
-        <Text style={styles.ctaText}>Get featured</Text>
+      <Pressable style={styles.cta} onPress={() => Linking.openURL(UPGRADE_URL)}>
+        <Text style={styles.ctaText}>Upgrade my listing</Text>
+      </Pressable>
+      <Pressable style={styles.secondary} onPress={() => Linking.openURL(LIST_YOUR_BUSINESS_URL)}>
+        <Text style={styles.secondaryText}>Not listed yet? Add your business free</Text>
       </Pressable>
     </ScrollView>
   );
@@ -60,4 +63,6 @@ const styles = StyleSheet.create({
   perkText: { color: colors.text },
   cta: { backgroundColor: colors.accent, borderRadius: 28, paddingVertical: space(4), alignItems: 'center', marginTop: space(2) },
   ctaText: { color: '#fff', fontSize: 17, fontWeight: '800' },
+  secondary: { alignItems: 'center', paddingVertical: space(4) },
+  secondaryText: { color: colors.primary, fontWeight: '700' },
 });
