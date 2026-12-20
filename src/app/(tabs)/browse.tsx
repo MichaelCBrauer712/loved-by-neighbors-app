@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AreaPicker } from '../../components/AreaPicker';
 import { BusinessCard } from '../../components/BusinessCard';
@@ -14,12 +14,15 @@ export default function Browse() {
   const [group, setGroup] = useState<string | null>(params.group ?? null);
   const [category, setCategory] = useState<string | null>(null);
 
-  useEffect(() => {
+  // When Home opens Browse with a group, switch to it.
+  const [lastParam, setLastParam] = useState(params.group);
+  if (params.group !== lastParam) {
+    setLastParam(params.group);
     if (params.group) {
       setGroup(params.group);
       setCategory(null);
     }
-  }, [params.group]);
+  }
 
   const catById = useMemo(() => new Map(directory.categories.map((c) => [c.id, c])), [directory]);
   const groups = useMemo(() => [...new Set(directory.categories.map((c) => c.group))], [directory]);

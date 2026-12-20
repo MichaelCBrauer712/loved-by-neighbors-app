@@ -1,8 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { TOURS } from '../../data/tours';
-import { GUIDE_PLACES, GUIDE_SECTIONS } from '../../data/visitorGuide';
+import { places, sections, tours, ui } from '../../i18n/guide';
+import { useLang, type Lang } from '../../i18n/LanguageContext';
 import { useVisitorPass } from '../../pass/context';
 import { PASS_DAYS } from '../../pass/passStore';
 import { colors, radius, space } from '../../theme';
@@ -11,31 +11,46 @@ import { colors, radius, space } from '../../theme';
 // the 30-day Naples Visitor Pass.
 export default function Visit() {
   const pass = useVisitorPass();
-  const count = (id: string) => GUIDE_PLACES.filter((p) => p.section === id).length;
+  const { lang, setLang } = useLang();
+  const t = ui(lang);
+  const allPlaces = places(lang);
+  const count = (id: string) => allPlaces.filter((p) => p.section === id).length;
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: space(8) }}>
       <View style={styles.hero}>
         <Ionicons name="sunny" size={32} color={colors.sponsor} />
-        <Text style={styles.title}>The Naples Visitor Guide</Text>
-        <Text style={styles.sub}>
-          Beaches, sunsets, fine dining and the places locals actually go, from the people who run Naples&apos; 22
-          Neighbors groups.
-        </Text>
+        <Text style={styles.title}>{t.guideTitle}</Text>
+        <Text style={styles.sub}>{t.guideSub}</Text>
+        <View style={styles.langRow} accessibilityRole="radiogroup">
+          {(['en', 'de'] as Lang[]).map((l) => (
+            <Pressable
+              key={l}
+              onPress={() => setLang(l)}
+              style={[styles.langPill, lang === l && styles.langPillOn]}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: lang === l }}
+            >
+              <Text style={[styles.langText, lang === l && styles.langTextOn]}>{l === 'en' ? 'English' : 'Deutsch'}</Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
 
       {pass.active ? (
         <Text style={styles.status}>
           {pass.preview
-            ? 'Preview build: guide unlocked for testing.'
-            : `Your pass is active until ${new Date(pass.expiresAt!).toLocaleDateString(undefined, {
-                month: 'long',
-                day: 'numeric',
-              })}.`}
+            ? t.previewActive
+            : t.passActiveUntil(
+                new Date(pass.expiresAt!).toLocaleDateString(lang === 'de' ? 'de-DE' : undefined, {
+                  month: 'long',
+                  day: 'numeric',
+                }),
+              )}
         </Text>
       ) : null}
 
-      <Text style={styles.h2}>Tours &amp; history</Text>
+      <Text style={styles.h2}>{t.toursHeading}</Text>
       <View style={[styles.list, { paddingTop: 0, paddingBottom: space(2) }]}>
         <Pressable
           disabled={!pass.active}
@@ -48,8 +63,8 @@ export default function Visit() {
             <Ionicons name="book-outline" size={22} color={colors.primary} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.sectionTitle}>A Short History of Naples</Text>
-            <Text style={styles.sectionSub}>From the Calusa to the Paradise Coast</Text>
+            <Text style={styles.sectionTitle}>{t.historyTitle}</Text>
+            <Text style={styles.sectionSub}>{t.historySub}</Text>
           </View>
           <Ionicons
             name={pass.active ? 'chevron-forward' : 'lock-closed'}
@@ -59,22 +74,22 @@ export default function Visit() {
         </Pressable>
       </View>
       <View style={[styles.list, { paddingTop: 0 }]}>
-        {TOURS.map((t) => (
+        {tours(lang).map((tour) => (
           <Pressable
-            key={t.id}
+            key={tour.id}
             disabled={!pass.active}
-            onPress={() => router.push({ pathname: '/tour/[id]', params: { id: t.id } })}
+            onPress={() => router.push({ pathname: '/tour/[id]', params: { id: tour.id } })}
             style={({ pressed }) => [styles.section, pressed && { opacity: 0.85 }]}
             accessibilityRole="button"
             accessibilityState={{ disabled: !pass.active }}
           >
             <View style={styles.icon}>
-              <Ionicons name={t.kind === 'walk' ? 'walk-outline' : 'car-outline'} size={22} color={colors.primary} />
+              <Ionicons name={tour.kind === 'walk' ? 'walk-outline' : 'car-outline'} size={22} color={colors.primary} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.sectionTitle}>{t.title}</Text>
+              <Text style={styles.sectionTitle}>{tour.title}</Text>
               <Text style={styles.sectionSub}>
-                {t.kind === 'walk' ? 'Walking tour' : 'Driving tour'} · {t.stops.length} stops · {t.length}
+                {tour.kind === 'walk' ? t.walkingTour : t.drivingTour} · {tour.stops.length} {t.stops} · {tour.length}
               </Text>
             </View>
             <Ionicons
@@ -86,9 +101,9 @@ export default function Visit() {
         ))}
       </View>
 
-      <Text style={styles.h2}>The guide</Text>
+      <Text style={styles.h2}>{t.guideHeading}</Text>
       <View style={[styles.list, { paddingTop: 0 }]}>
-        {GUIDE_SECTIONS.map((s) => (
+        {sections(lang).map((s) => (
           <Pressable
             key={s.id}
             disabled={!pass.active}
@@ -103,7 +118,7 @@ export default function Visit() {
             <View style={{ flex: 1 }}>
               <Text style={styles.sectionTitle}>{s.title}</Text>
               <Text style={styles.sectionSub}>
-                {s.subtitle} · {count(s.id)} picks
+                {s.subtitle} · {count(s.id)} {t.picks}
               </Text>
             </View>
             <Ionicons
@@ -117,21 +132,14 @@ export default function Visit() {
 
       {!pass.active ? (
         <View style={styles.paywall}>
-          <Text style={styles.payTitle}>Naples Visitor Pass</Text>
+          <Text style={styles.payTitle}>{t.passTitle}</Text>
           <Text style={styles.payPrice}>
-            {pass.price} <Text style={styles.payPeriod}>for {PASS_DAYS} days</Text>
+            {pass.price} <Text style={styles.payPeriod}>{t.forDays(PASS_DAYS)}</Text>
           </Text>
-          {[
-            `${GUIDE_PLACES.length} hand-picked places with insider tips`,
-            'Two self-guided tours and a short history of Naples',
-            'Day trips to Sanibel, Fort Myers, the Everglades and more',
-            'Loved by Locals picks voted by our Neighbors groups',
-            'One tap for maps, calls and websites',
-            'One-time purchase, no subscription. Buy again on your next trip.',
-          ].map((t) => (
-            <View key={t} style={styles.perk}>
+          {t.perks(allPlaces.length).map((perk) => (
+            <View key={perk} style={styles.perk}>
               <Ionicons name="checkmark-circle" size={18} color={colors.primary} />
-              <Text style={styles.perkText}>{t}</Text>
+              <Text style={styles.perkText}>{perk}</Text>
             </View>
           ))}
           <Pressable
@@ -143,13 +151,11 @@ export default function Visit() {
             {pass.buying ? (
               <ActivityIndicator color="#fff" />
             ) : (
-              <Text style={styles.buyText}>Unlock for {pass.price}</Text>
+              <Text style={styles.buyText}>{t.unlockFor(pass.price)}</Text>
             )}
           </Pressable>
           {pass.error ? <Text style={styles.error}>{pass.error}</Text> : null}
-          <Text style={styles.fine}>
-            Paid through Google Play. Unlocks this guide on this phone for {PASS_DAYS} days from purchase.
-          </Text>
+          <Text style={styles.fine}>{t.fine(PASS_DAYS)}</Text>
         </View>
       ) : null}
     </ScrollView>
@@ -160,6 +166,11 @@ const styles = StyleSheet.create({
   hero: { backgroundColor: colors.primary, padding: space(5), gap: space(1) },
   title: { color: '#fff', fontSize: 22, fontWeight: '800' },
   sub: { color: '#E6D9BF', fontSize: 14 },
+  langRow: { flexDirection: 'row', gap: space(2), marginTop: space(3) },
+  langPill: { borderWidth: 1, borderColor: '#E6D9BF', borderRadius: 16, paddingHorizontal: space(3), paddingVertical: 6 },
+  langPillOn: { backgroundColor: colors.sponsor, borderColor: colors.sponsor },
+  langText: { color: '#fff', fontWeight: '700', fontSize: 13 },
+  langTextOn: { color: colors.text },
   h2: { fontSize: 18, fontWeight: '800', color: colors.text, marginHorizontal: space(4), marginTop: space(4), marginBottom: space(2) },
   status: { margin: space(4), marginBottom: 0, color: colors.primary, fontWeight: '700' },
   list: { padding: space(4), gap: space(2) },

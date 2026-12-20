@@ -1,0 +1,438 @@
+// German (Deutsch) translation of the Naples Visitor Guide.
+// Keyed by the IDs in visitorGuide.ts, tours.ts and history.ts. Anything
+// missing here falls back to English. Distances are in kilometers.
+
+type Text = { blurb: string; tip: string; area?: string; name?: string };
+
+export const DE_UI = {
+  guideTitle: 'Der Naples-Reiseführer',
+  guideSub:
+    'Strände, Sonnenuntergänge, feine Restaurants und die Orte, an die Einheimische wirklich gehen, von den Machern der 22 Neighbors-Gruppen in Naples.',
+  previewActive: 'Testversion: Reiseführer zum Testen freigeschaltet.',
+  passActiveUntil: (date: string) => `Ihr Pass ist gültig bis ${date}.`,
+  toursHeading: 'Touren & Geschichte',
+  guideHeading: 'Der Reiseführer',
+  historyTitle: 'Die Geschichte von Naples',
+  historySub: 'Von den Calusa bis zum „Square Grouper“',
+  walkingTour: 'Rundgang',
+  drivingTour: 'Autotour',
+  stops: 'Stationen',
+  picks: 'Tipps',
+  passTitle: 'Naples Visitor Pass',
+  forDays: (n: number) => `für ${n} Tage`,
+  perks: (n: number) => [
+    `${n} handverlesene Orte mit Insider-Tipps`,
+    'Zwei Touren zum Selbsterkunden und die Geschichte von Naples mit lokalen Anekdoten',
+    'Angeln: heimische Fische, die besten Stellen und die Regeln',
+    'Ausflüge nach Sanibel, Fort Myers, in die Everglades und mehr',
+    'Lieblingsorte, gewählt von unseren Neighbors-Gruppen',
+    'Ein Tipp für Karte, Anruf und Website',
+    'Einmalkauf, kein Abo. Beim nächsten Besuch einfach neu kaufen.',
+  ],
+  unlockFor: (price: string) => `Freischalten für ${price}`,
+  fine: (n: number) =>
+    `Bezahlung über Google Play. Schaltet den Reiseführer auf diesem Telefon für ${n} Tage ab Kauf frei.`,
+  map: 'Karte',
+  website: 'Website',
+  directions: 'Route',
+  lovedByLocals: 'Beliebt bei Einheimischen',
+  localStory: 'Lokale Geschichte',
+  sources: 'Quellen',
+  localFish: 'Heimische Fische',
+  bookLocal: 'Bei einem lokalen Anbieter buchen',
+  bookLocalSub: 'Anbieter aus unserem Neighbors-Verzeichnis',
+  listYours: 'Sie bieten Charter, Touren oder Verleih an? Lassen Sie Ihr Unternehmen hier eintragen.',
+  listYoursCta: 'Unternehmen eintragen',
+  rulesLink: 'Regeln bei der FWC',
+  call: 'Anrufen',
+  whereToFish: 'Gute Stellen',
+};
+
+export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = {
+  beaches: { title: 'Strände & Sonnenuntergänge', subtitle: 'Den richtigen Strand finden und den Sonnenuntergang erleben' },
+  'must-see': { title: 'Naples-Highlights', subtitle: 'Die Klassiker, mit einem lokalen Dreh' },
+  'fine-dining': { title: 'Feine Küche', subtitle: 'Für den besonderen Abend' },
+  locals: { title: 'Beliebt bei Einheimischen', subtitle: 'Wohin unsere Neighbors-Gruppen wirklich gehen' },
+  'day-trips': { title: 'Tagesausflüge', subtitle: 'Everglades, Sanibel, Fort Myers und das wilde Florida' },
+  fishing: { title: 'Angeln', subtitle: 'Heimische Fische, gute Stellen und die Regeln' },
+  'rainy-day': { title: 'Regentag', subtitle: 'Kunst, Autos und Shopping unter Dach' },
+};
+
+export const DE_PLACES: Record<string, Text> = {
+  lowdermilk: {
+    blurb: 'Familienfreundlicher Strand mit Picknick-Pavillons, Volleyball, Spielplatz und Imbiss.',
+    tip: 'In der Saison vor 10 Uhr kommen. Die Parkplätze mit Parkuhr sind an Winterwochenenden schnell voll.',
+  },
+  vanderbilt: {
+    blurb: 'Breiter, weicher Sandstrand vor Resorts und einer der beliebtesten Orte für den Sonnenuntergang.',
+    tip: 'Im Parkhaus des Countys an der Vanderbilt Beach Rd parken, dann einen Sundowner an einer Strandbar trinken.',
+  },
+  'clam-pass': {
+    blurb: 'Ein gut 1 km langer Holzsteg durch die Mangroven zu einem ruhigen Strand. Auf dem Steg fährt auch eine Bahn.',
+    tip: 'Langsam gehen und nach unten schauen: Oft sieht man Krabben, Watvögel und manchmal eine Seekuh.',
+  },
+  'delnor-wiggins': {
+    blurb: 'State-Park-Strand mit natürlichen Dünen, Schatten, Duschen und Picknicktischen.',
+    tip: 'Kleine Eintrittsgebühr pro Auto. Nach Norden zur Durchfahrt laufen: gut zum Muschelsammeln und für Delfine.',
+  },
+  barefoot: {
+    blurb: 'Unbebauter Strand auf einer Barriereinsel: keine Hochhäuser, nur Strandhafer, Gopherschildkröten und Muscheln.',
+    tip: 'Die Zufahrt führt durch eine bewachte Wohnanlage. Sagen Sie am Tor, dass Sie zum County-Park wollen.',
+  },
+  'sunset-ends': {
+    name: 'Strandzugänge in Old Naples',
+    blurb: 'Jede Straße westlich des Gulf Shore Blvd endet an einem kleinen öffentlichen Strandzugang. Einheimische suchen sich einen aus und gehen zum Sonnenuntergang hin.',
+    tip: 'Der Naples Pier wird neu gebaut und soll etwa Mitte 2027 wieder öffnen. Der Strand daneben ist trotzdem ein toller Ort für den Sonnenuntergang.',
+  },
+  'fifth-ave': {
+    blurb: 'Die Hauptstraße von Naples: Boutiquen, Galerien, Straßencafés und Leute beobachten.',
+    tip: 'Nach dem Abendessen hingehen, wenn die Straße beleuchtet und belebt ist. Die städtischen Parkhäuser liegen einen Block abseits.',
+  },
+  'third-street': {
+    blurb: 'Historisches Viertel mit Läden, Galerien und Restaurants in alten Strandhäuschen, zwei Blocks vom Golf entfernt.',
+    tip: 'Der Bauernmarkt am Samstagmorgen ist ein lokales Ritual. Früh kommen für Kaffee und Gebäck.',
+  },
+  'botanical-garden': {
+    blurb: '70 Hektar tropische Gärten aus Florida, der Karibik, Asien und mehr.',
+    tip: 'Morgens ist es am kühlsten und am besten für Vögel. Mindestens 2 bis 3 Stunden einplanen.',
+  },
+  zoo: {
+    blurb: 'Ein Zoo in einem historischen tropischen Garten, mit Bootsfahrt an Primateninseln vorbei.',
+    tip: 'Die Bootsfahrt früh machen, bevor sich Schlangen bilden, dann tagsüber die Tierpfleger-Vorträge.',
+  },
+  'tin-city': {
+    blurb: 'Alte Fischverarbeitungshallen am Wasser, heute Läden und Restaurants an der Naples Bay.',
+    tip: 'Hier starten viele Delfin-, Sonnenuntergangs- und Everglades-Bootstouren. Eine buchen und vorher bummeln.',
+  },
+  bayfront: {
+    name: 'Crayton Cove und der Naples City Dock',
+    blurb: 'Kleiner Hafen, in dem die Angelboote anlegen, mit Restaurants am Wasser gleich nebenan.',
+    tip: 'Am Nachmittag über den Steg gehen, wenn die Boote zurückkommen und den Fang des Tages ausnehmen.',
+  },
+  bicyclette: {
+    blurb: 'Kreative amerikanische Küche mit verspielten Ideen.',
+    tip: 'Eines der ersten beiden Restaurants in Naples im Guide Michelin. In der Saison früh reservieren.',
+  },
+  'tong-yin': {
+    blurb: 'Thailändische Küche mit südostasiatischen Einflüssen, versteckt in einem Einkaufszentrum am Tamiami Trail.',
+    tip: 'Khao Soi bestellen. Im Guide Michelin, aber trotzdem entspannt.',
+  },
+  'osteria-tulia': {
+    blurb: 'Rustikale italienische Küche an der Fifth Avenue mit hausgemachter Pasta und gegrilltem Oktopus.',
+    tip: 'An der Bar sitzen, wenn Sie keinen Tisch bekommen haben.',
+  },
+  campiello: {
+    blurb: 'Toskanische Küche aus dem Holzofen im historischen Mercantile Building an der Third Street South.',
+    tip: 'Nach einem Platz im Innenhof fragen. Der Klassiker für einen romantischen Abend in Naples.',
+  },
+  'bleu-provence': {
+    blurb: 'Französisches Bistro mit provenzalischen Gerichten seit 1999 und einer riesigen Weinkarte.',
+    tip: 'Lassen Sie sich bei der Weinkarte beraten. Sie gehört zu den umfangreichsten der Stadt.',
+  },
+  tigress: {
+    blurb: 'Kantonesisches Steakhaus im obersten Stock des Perry Hotel, mit Blick auf den Fluss.',
+    tip: 'Zum Sonnenuntergang kommen, wegen der Aussicht von der Dachbar.',
+  },
+  'the-dock': {
+    blurb: 'Fisch und Meeresfrüchte unter freiem Himmel an der Naples Bay, seit 1976.',
+    tip: 'Keine Reservierung, also früh kommen. Einheimische bestellen den Zackenbarsch (Grouper).',
+  },
+  kellys: {
+    blurb: 'Traditionelles Fischrestaurant im Old-Florida-Stil am Wasser, seit den 1950er-Jahren.',
+    tip: 'Das älteste noch geöffnete Restaurant in Naples. Nach einem Fensterplatz über dem Fluss fragen.',
+  },
+  'pastrami-dans': {
+    blurb: 'Familiengeführtes Deli seit 1975, mit Pastrami vom selben Metzger aus der Bronx seit dem ersten Tag.',
+    tip: 'Mittags ist viel los. Das Warten lohnt sich.',
+  },
+  'real-macaw': {
+    blurb: 'Inselküche im Key-West-Stil und Livemusik.',
+    tip: 'Mit einem Spaziergang zu den Wandbildern an der Bayshore und dem nahen Botanischen Garten verbinden.',
+  },
+  riverwalk: {
+    blurb: 'Fisch und Meeresfrüchte am Gordon River, seit 1974.',
+    tip: 'Ideal vor oder nach einer Bootstour ab Tin City.',
+  },
+  'em-ons': {
+    blurb: 'Kleines, günstiges und authentisches Thai-Restaurant.',
+    tip: 'Einheimische schwören auf das Pad See Ew.',
+  },
+  'everglades-airboat': {
+    name: 'Airboat-Fahrt in den Everglades',
+    area: 'Everglades City (ca. 45 Min.)',
+    blurb: 'Über die Ten Thousand Islands und das Sägegras gleiten, auf der Suche nach Alligatoren, Delfinen und Vögeln.',
+    tip: 'Halbtagestouren ab Tin City ersparen die Fahrt. Im Februar und März vorher buchen.',
+  },
+  corkscrew: {
+    area: 'Östlich von Naples (ca. 40 Min.)',
+    blurb: 'Ein 3,6 km langer Holzsteg durch uralte Sumpfzypressen, betrieben von Audubon.',
+    tip: 'Früh morgens hingehen, wegen der Vögel und weniger Besucher. Fernglas mitnehmen.',
+  },
+  keewaydin: {
+    area: 'Südlich von Naples, nur per Boot',
+    blurb: '13 km unbebauter Strand, nur über das Wasser erreichbar. Ein Wochenend-Liebling der Einheimischen.',
+    tip: 'Keine Autos und keine Läden: Mit dem Wassertaxi ab Naples fahren und alles Nötige mitnehmen.',
+  },
+  'marco-tigertail': {
+    name: 'Marco Island und Tigertail Beach',
+    area: 'Marco Island (ca. 30 Min.)',
+    blurb: 'Muscheln, eine Lagune und breite Sandbänke auf der ruhigeren Seite von Marco.',
+    tip: 'Bei Ebbe durch die Lagune zur Sand Dollar Spit waten.',
+  },
+  'rookery-bay': {
+    area: 'Zwischen Naples und Marco',
+    blurb: 'Naturzentrum zum Anfassen über das Mangroven-Ästuar, mit Kajak- und Bootstouren.',
+    tip: 'Gut für Familien mit Kindern und ein schöner Halt auf dem Weg nach Marco.',
+  },
+  sanibel: {
+    area: 'Lee County (ca. 1 Std.)',
+    blurb: 'Weltberühmte Muschelstrände, Radwege und der historische Leuchtturm von Sanibel.',
+    tip: 'Die besten Muscheln findet man bei Ebbe direkt nach einem Sturm. Lebende Muscheln mitzunehmen ist verboten.',
+  },
+  'ding-darling': {
+    area: 'Sanibel Island',
+    blurb: 'Mangroven-Schutzgebiet mit einer Panoramastraße, bekannt für Rosalöffler und Watvögel.',
+    tip: 'Bei Ebbe hinfahren, wenn die Vögel auf den Watten fressen. Der Wildlife Drive ist freitags geschlossen.',
+  },
+  'edison-ford': {
+    name: 'Winterhäuser von Edison und Ford',
+    area: 'Fort Myers (ca. 50 Min.)',
+    blurb: 'Die Winterhäuser, Gärten und das Labor von Thomas Edison und Henry Ford am Fluss.',
+    tip: 'Mit einem Mittagessen im River District in der Innenstadt von Fort Myers verbinden.',
+  },
+  koreshan: {
+    area: 'Estero (ca. 30 Min.)',
+    blurb: 'Die erhaltene Siedlung einer utopischen Gemeinschaft aus den 1890er-Jahren am Estero River.',
+    tip: 'Nach dem Rundgang durch die alten Gebäude ein Kanu mieten und auf dem Fluss paddeln.',
+  },
+  'big-cypress': {
+    area: 'Am US-41 nach Osten (ca. 1 Std.)',
+    blurb: 'Riesiger Zypressensumpf am Tamiami Trail, mit Holzstegen, Panoramastraßen und vielen Alligatoren.',
+    tip: 'Am Kirby-Storter-Steg und am Oasis Visitor Center halten: Dort sieht man Alligatoren direkt unter sich.',
+  },
+  'seminole-casino': {
+    area: 'Immokalee (ca. 45 Min.)',
+    blurb: 'Spielautomaten, Tischspiele, Restaurants und Live-Unterhaltung, betrieben vom Stamm der Seminolen.',
+    tip: 'Zutritt ab 21 Jahren. Mit einer Fahrt durch das Farmland und dem Immokalee Pioneer Museum verbinden.',
+  },
+  'gordon-pass': {
+    name: 'Molen am Gordon Pass',
+    area: 'Südende des Naples Beach',
+    blurb: 'An den Steinmolen, wo die Naples Bay in den Golf mündet, beißen Snook, Rotbarsch (Redfish), Snapper, Stachelmakrelen und Haie.',
+    tip: 'Bei laufender Tide angeln, egal in welche Richtung. Vom nächsten Parkplatz ist es ein langer Fußweg am Strand, also leicht packen.',
+  },
+  'keewaydin-backwater': {
+    name: 'Hinterland von Keewaydin und Rookery Bay',
+    area: 'Südlich von Naples, per Boot oder Kajak',
+    blurb: 'Mangrovenufer und Austernbänke hinter Keewaydin Island, voller Snook, Redfish und Gefleckter Meerforelle.',
+    tip: 'Bei ablaufendem Wasser dicht an die Mangrovenwurzeln werfen. Ein lokaler Guide findet Fische, die man allein nie finden würde.',
+  },
+  'wiggins-pass': {
+    area: 'North Naples, im Delnor-Wiggins Pass State Park',
+    blurb: 'Ein belebter Durchlass: im Sommer Snook am Strand, in den kühleren Monaten Pompano, Whiting und Schafskopfbrassen.',
+    tip: 'Früh am Morgen am Strand Richtung Durchlass gehen und nach Snook schauen, die direkt vor den Füßen in der Rinne ziehen.',
+  },
+  'ten-thousand-islands-fishing': {
+    area: 'Everglades City und Chokoloskee (ca. 45 Min.)',
+    blurb: 'Hunderte Mangroveninseln, wo die Everglades auf den Golf treffen. Snook, Redfish, Tarpon und Meerforelle, und kaum ein anderes Boot.',
+    tip: 'Beim ersten Mal nicht allein hinausfahren. Die Kanäle sehen alle gleich aus, und die alten Schmuggler kannten sie ein Leben lang. Einen Guide buchen.',
+  },
+  'offshore-reefs': {
+    name: 'Riffe und Wracks vor der Küste',
+    area: '15 bis 50 km draußen im Golf',
+    blurb: 'Künstliche Riffe, Wracks und Felskanten mit Zackenbarsch, Snapper, Königsmakrele, Cobia und Permit.',
+    tip: 'Einen halb- oder ganztägigen Charter buchen. Morgens ist das Meer am ruhigsten. Die Saison für Zackenbarsche ist oft begrenzt, also den Kapitän fragen, was man behalten darf.',
+  },
+  baker: {
+    blurb: 'Das Kunstmuseum von Naples, renoviert und ganzjährig geöffnet.',
+    tip: 'Den Veranstaltungskalender von Artis—Naples prüfen. Nebenan spielt die Naples Philharmonic.',
+  },
+  revs: {
+    blurb: 'Eine Sammlung historischer Renn- und Sportwagen von Weltrang.',
+    tip: 'Besuch nur mit Zeitfenster-Ticket. Vorher online buchen.',
+  },
+  waterside: {
+    blurb: 'Gehobenes Open-Air-Shopping mit Lagunen und überdachten Wegen.',
+    tip: 'Mit einem Mittagessen verbinden, dann merkt man den Regen kaum.',
+  },
+  cmon: {
+    blurb: 'Kindermuseum zum Mitmachen für jüngere Kinder.',
+    tip: 'Am besten für Kinder unter 10. Es liegt im North Collier Regional Park: Wenn der Regen aufhört, geht es nach draußen.',
+  },
+};
+
+export const DE_TOURS: Record<
+  string,
+  { title: string; length: string; bestTime: string; intro: string; stops: { what: string; tip?: string; next?: string }[] }
+> = {
+  'old-naples-stroll': {
+    title: 'Spaziergang durch Old Naples',
+    length: 'Ca. 2 Stunden, 3 km',
+    bestTime: 'Am Nachmittag starten und zum Sonnenuntergang enden',
+    intro:
+      'Naples begann in den 1880er-Jahren als winziger Badeort am Golf. Dieser Rundgang führt von der Hauptstraße zum Strand und zur Bucht, vorbei an den alten Häuschen, mit denen alles anfing.',
+    stops: [
+      { what: 'Mit einem Kaffee auf der Hauptstraße von Naples starten und ein paar Blocks Galerien und Boutiquen erkunden.', tip: 'Im städtischen Parkhaus einen Block abseits parken.', next: '5 Min. zu Fuß Richtung Süden auf der 8th St' },
+      { what: 'Schattiger Park in der Innenstadt mit Musikpavillon, Konzerten und Kunstmärkten in der Saison.', next: '5 Min. zu Fuß zur Third Street' },
+      { what: 'Das historische Einkaufsviertel in alten Strandhäuschen, zwei Blocks vom Golf entfernt.', tip: 'Samstagmorgens ist hier Bauernmarkt.', next: '10 Min. zu Fuß Richtung Golf auf der 12th Ave S' },
+      { what: 'Erbaut 1895, eines der ältesten Häuser in Naples, heute betrieben von der Naples Historical Society.', tip: 'Öffnungszeiten vorher prüfen, wenn Sie es von innen sehen möchten.', next: '2 Min. zu Fuß zum Strand' },
+      { what: 'Der historische Pier wird nach Hurrikan Ian neu gebaut und soll etwa Mitte 2027 zurück sein. Der Strand daneben ist weiterhin der klassische Ort für den Sonnenuntergang.', tip: 'Achten Sie an klaren Abenden auf den grünen Blitz in der Sekunde, in der die Sonne verschwindet.', next: '15 Min. zu Fuß nach Osten auf der 12th Ave S zur Bucht' },
+      { what: 'Enden Sie an der Buchtseite der Stadt, wo die Angelboote anlegen. Ein Abendessen im The Dock at Crayton Cove ist in Naples Tradition.', tip: 'The Dock nimmt keine Reservierungen an, zum Sonnenuntergang in der Saison mit Wartezeit rechnen.' },
+    ],
+  },
+  'real-naples-drive': {
+    title: 'Das echte Naples',
+    length: 'Halber Tag, ca. 145 km hin und zurück',
+    bestTime: 'Um 9 Uhr losfahren, am Nachmittag zurück',
+    intro:
+      'Die meisten Besucher verlassen den Strand nie. Diese Fahrt zeigt das Naples, das langjährige Einheimische kennen: den alten Hafen, die weiten Estates und den Rand der Everglades.',
+    stops: [
+      { what: 'Ein lange vergessener Teil von East Naples, heute voller Wandbilder, kleiner Galerien und lokaler Treffpunkte.', tip: 'In der Nähe frühstücken und ein paar Blocks an den Wandbildern entlanggehen.', next: '5 Min. Fahrt' },
+      { what: 'Alte Fischverarbeitungshallen aus der Zeit, als Naples noch ein Fischerort war, heute Läden an der Bucht.', next: '3 Min. Fahrt' },
+      { what: 'Der Bahnhof von 1927, der die ersten Züge nach Naples brachte, heute ein kostenloses Geschichtsmuseum.', next: '25 Min. Fahrt nach Osten über Golden Gate Pkwy und Golden Gate Blvd' },
+      { what: 'Große bewaldete Grundstücke, Pferde und Schotterstraßen. Hier wohnen viele Mitglieder unserer Neighbors-Gruppen, und es ist ganz anders als die Strandseite der Stadt.', tip: 'Auf den Nebenstraßen langsam fahren. Rehe, Truthähne und Panther-Warnschilder gehören zur Landschaft.', next: '45 Min. Fahrt nach Süden zum US-41, dann nach Osten' },
+      { what: 'Der US-41 führt schnurgerade durch Zypressensumpf und Sägegras. In den Kanälen neben der Straße nach Alligatoren und Watvögeln Ausschau halten.', tip: 'Nur an markierten Stellen anhalten. Die Seitenstreifen sind schmal.', next: '15 Min. Fahrt nach Süden auf der SR-29' },
+      { what: 'Ein winziger Fischerort am Rand der Ten Thousand Islands und der historische Handelsposten Smallwood Store auf Chokoloskee.', tip: 'Die Steinkrabben-Saison läuft von Mitte Oktober bis Mai, und hier gibt es sie frisch.' },
+    ],
+  },
+};
+
+
+export const DE_HISTORY_INTRO =
+  'Naples entwickelte sich in rund hundert Jahren von einer Mangrovenwildnis, die nur per Boot erreichbar war, zu einer der wohlhabendsten Städte Amerikas. So ist es passiert, mit den Geschichten, die alteingesessene Einwohner bis heute erzählen.';
+
+/** Keyed by the ids in src/data/history.ts */
+export const DE_HISTORY: Record<string, { when: string; title: string; text: string }> = {
+  calusa: {
+    when: 'Vor 1700',
+    title: 'Die Calusa, das „Muschelvolk“',
+    text: 'An dieser Küste leben seit Jahrtausenden Menschen. Als die Spanier kamen, beherrschten die Calusa Südwestflorida. Sie betrieben keinen Ackerbau, sondern lebten von Fisch und Muscheln der Flussmündungen und bauten ihre Siedlungen auf riesigen Muschelhügeln. Juan Ponce de León gilt als der Europäer, der diese Küste 1513 erreichte, und die Calusa wehrten die Spanier über Generationen ab. Ihre Muschelhügel ragen noch heute aus den Ten Thousand Islands.',
+  },
+  seminole: {
+    when: '18. und 19. Jh.',
+    title: 'Seminolen und Miccosukee',
+    text: 'Als die Calusa verschwanden, zogen Seminolen nach Florida. In den Seminolenkriegen des 19. Jahrhunderts zogen sich viele tief in den Big Cypress und die Everglades zurück, wohin die US-Armee ihnen nicht folgen konnte. Ihre Nachfahren, der Stamm der Seminolen und der Stamm der Miccosukee, leben bis heute hier. Auf dem Tamiami Trail fahren Sie an Land der Miccosukee vorbei.',
+  },
+  founding: {
+    when: '1885 bis 1890',
+    title: 'Ein Kurort, benannt nach Italien',
+    text: '1885 erkundeten der Senator aus Kentucky und ehemalige Südstaatengeneral John Stuart Williams und der Zeitungsverleger Walter Haldeman aus Louisville diese Küste auf der Suche nach einem Winterkurort. Werber schrieben, die Bucht übertreffe sogar den Golf von Neapel, und der Name blieb. Die Naples Town Improvement Company kaufte 1886 rund 1.500 Hektar für etwa 3 Dollar pro Acre. Straßen gab es nicht, also kamen die Gäste per Dampfschiff an einen 1888 gebauten Pier. 1889 eröffnete das Naples Hotel mit 16 Zimmern, erster Gast war Rose Cleveland, die Schwester des Präsidenten. 1890 kaufte Haldeman die gesamte Gesellschaft samt Hotel, Pier und Dampfschiff bei einer Versteigerung für 50.000 Dollar.',
+  },
+  watson: {
+    when: '1906 bis 1910',
+    title: 'Der Smallwood Store und Mr. Watson',
+    text: '1906 eröffnete Ted Smallwood auf Chokoloskee Island einen Handelsposten, an dem Seminolenfamilien, Jäger und Fischer Häute, Felle und Gemüse gegen Vorräte tauschten. Der Laden steht noch heute und ist ein Museum. Seine berühmteste Geschichte ist der Tod von Edgar „Ed“ Watson, einem Zuckerrohrfarmer am Chatham River, dem man mehrere Morde nachsagte. Im Oktober 1910 erschoss ihn eine Gruppe von Männern aus Chokoloskee an der Anlegestelle beim Laden. Der Schriftsteller Peter Matthiessen machte aus der Legende den Roman „Killing Mister Watson“.',
+  },
+  collier: {
+    when: '1911 bis 1920er',
+    title: 'Barron Collier kauft eine Wildnis',
+    text: 'Barron Gift Collier wurde 1873 in Memphis geboren, verließ die Schule mit 16 und wurde mit Werbung in Straßenbahnen in New York und anderen Städten reich. 1911 besuchte er diese Küste zum ersten Mal im Urlaub und kaufte Useppa Island für 100.000 Dollar. Im folgenden Jahrzehnt kaufte er mehr als 1,3 Millionen Acres (über 5.000 km²) in Südwestflorida und wurde damit der größte private Landbesitzer des Bundesstaats. 1907 hatte er Juliet Carnes geheiratet, sie hatten drei Söhne: Barron Jr., Samuel und Miles. Das Familienunternehmen Barron Collier Companies gehört bis heute zu den größten Landbesitzern und Bauträgern im County.',
+  },
+  county: {
+    when: '1923',
+    title: 'Wie Collier County entstand',
+    text: 'Collier bot einen Handel an: Er würde die Fertigstellung des ins Stocken geratenen Tamiami Trail durch den Sumpf bezahlen, wenn der Staat ein neues County bildet und es nach ihm benennt. Am 8. Mai 1923 schuf das Parlament von Florida Collier County aus dem südlichen Teil von Lee County. Kreisstadt wurde Everglades, das heutige Everglades City, das Collier fast wie eine Firmenstadt führte. Sein altes Wäschereigebäude ist heute das Museum of the Everglades. Naples selbst wurde am 1. Dezember 1923 zur Gemeinde.',
+  },
+  trail: {
+    when: '1915 bis 1928',
+    title: 'Der Bau des Tamiami Trail',
+    text: 'Der Name verbindet TAMpa und MIAMI. Die Arbeiten begannen 1915, doch 1922 ging dem Staat das Geld aus. Um zu beweisen, dass die Route machbar war, brachen im April 1923 29 „Trail Blazers“ in Ford Model T und anderen Fahrzeugen von Fort Myers auf. Man hielt sie im Sumpf für verschollen, die ersten erreichten Miami nach 19 Tagen. Danach trieb Colliers Geld die Straße voran. Die Arbeiter lebten auf schwimmenden Kähnen und in Lagern im Sumpf und kämpften mit Mücken, Schlangen und Hitze. Sie sprengten den Kalkstein mit geschätzt 2,6 Millionen Stangen Dynamit, und Maschinen wie der Bay City Walking Dredge schaufelten das Gestein zu einem Straßendamm auf. Der Trail wurde am 26. April 1928 eröffnet, nach 13 Jahren und rund 8 Millionen Dollar. Die Eisenbahn hatte Naples schon ein Jahr früher, 1927, erreicht.',
+  },
+  dredge: {
+    when: 'Heute',
+    title: 'Den „laufenden Bagger“ ansehen',
+    text: 'Der Bay City Walking Dredge „lief“ auf vier großen Füßen über den nassen Boden, während seine Schaufel den Kanal aushob und die Straße aufschüttete. Zwei Maschinisten bedienten ihn in 10-Stunden-Schichten an sechs Tagen pro Woche. Er ist der letzte seiner Art, ein nationales Technikdenkmal, und steht im Collier-Seminole State Park am US-41, etwa 20 Minuten südlich von Naples.',
+  },
+  park: {
+    when: '1940er',
+    title: 'Krieg, ein Nationalpark und eine Stadt',
+    text: '1943 eröffnete in Naples ein Flugplatz der Armee, aus dem später der Naples Airport wurde. 1947 weihte Präsident Truman den Everglades-Nationalpark ein, der die Wildnis südlich und östlich von Everglades City schützt. 1949 wurde Naples zur Stadt, noch so klein, dass jeder jeden kannte.',
+  },
+  donna: {
+    when: '1960 bis 1962',
+    title: 'Hurrikan Donna verlegt die Kreisstadt',
+    text: 'Im September 1960 traf Hurrikan Donna Naples direkt und überflutete Everglades City. Nach dem Sturm verließ die Kreisverwaltung Everglades City und zog 1962 in ein neues Verwaltungszentrum in East Naples. Everglades City wurde wieder ein ruhiges Fischerdorf. In den 1960er-Jahren begann die Deltona Corporation, Marco Island zu dem Ferienort zu machen, der es heute ist.',
+  },
+  'square-grouper': {
+    when: '1970er bis 1980er',
+    title: 'Die Jahre des „Square Grouper“',
+    text: 'Die Fischerei in Everglades City und Chokoloskee wurde immer schwieriger, und der National Park Service hatte ein Verbot der Berufsfischerei im Nationalpark angekündigt. Männer, die jeden Kanal der Ten Thousand Islands kannten, fanden einen lukrativeren Fang. Nachts fuhren sie mit ihren Fischerbooten zu „Mutterschiffen“ vor der Küste und brachten Ballen mit Marihuana zurück, bis zu 10.000 Dollar pro Nacht. Ballen, die über Bord geworfen und später im Golf treibend gefunden wurden, nannte man scherzhaft „Square Grouper“, also „eckiger Zackenbarsch“. Am 7. Juli 1983 sperrten Bundes- und Ortspolizei die State Road 29, die einzige Straße in den Ort, und nahmen in der „Operation Everglades“ Dutzende Männer fest. Am Ende waren über 250 Menschen festgenommen oder angeklagt, ein großer Teil der erwachsenen Männer des Ortes. Der Dokumentarfilm „Square Grouper“ von 2011 erzählt die Geschichte, und manche Einheimische erzählen sie Ihnen noch heute bei Steinkrabben.',
+  },
+  mangroves: {
+    when: 'Schon immer',
+    title: 'Die Mangroven, die diese Küste formten',
+    text: 'Die Ten Thousand Islands sind zum größten Teil Mangroveninseln. Hier wachsen drei Arten: Rote Mangroven auf gebogenen Stelzwurzeln direkt am Wasser, Schwarze Mangroven mit fingerartigen Atemwurzeln, die aus dem Schlamm ragen, und Weiße Mangroven auf höherem Grund. Ihre Wurzeln schützen junge Snooks, Redfish, Tarpone, Garnelen und Krabben, sodass die Mangroven den Großteil der berühmten Fischerei hier ernähren. Außerdem bremsen sie Sturmfluten und halten die Küste zusammen. Florida stellt sie unter gesetzlichen Schutz, und das Rookery Bay National Estuarine Research Reserve zwischen Naples und Marco Island schützt rund 45.000 Hektar davon. Am schönsten erlebt man sie im Kajak oder auf dem Holzsteg am Clam Pass.',
+  },
+  today: {
+    when: 'Heute',
+    title: 'Paradise Coast',
+    text: 'Hurrikan Ian beschädigte 2022 den Pier und große Teile der Uferzone, und Naples baute wieder auf, wie immer. Heute ist die Stadt für Strände, Golf, feine Küche und Kultur bekannt, während Golden Gate Estates, Immokalee und Everglades City das ältere, arbeitende Florida lebendig halten. Viele Mitglieder unserer Neighbors-Gruppen haben diesen Wandel über 30 Jahre und mehr miterlebt, und sie kennen die Geschichten, die nie in einem Geschichtsbuch standen.',
+  },
+};
+
+/** Keyed by the ids in src/data/fishing.ts */
+export const DE_FISH: Record<string, { name: string; season: string; text: string }> = {
+  snook: {
+    name: 'Snook (Gemeiner Snook)',
+    season: 'Am besten März bis Oktober',
+    text: 'Der Fisch, mit dem Angler in Naples prahlen. Kampfstark, mit einem schwarzen Streifen an der Seite, zu finden an Mangroven, Stegen, Durchlässen und im Sommer direkt in der Brandung am Strand.',
+  },
+  redfish: {
+    name: 'Redfish (Roter Trommler)',
+    season: 'Frühling und Herbst',
+    text: 'Kupferfarben mit einem schwarzen Fleck nahe der Schwanzflosse. Zeigt im flachen Wasser über Austernbänken oft die Schwanzspitze.',
+  },
+  tarpon: {
+    name: 'Tarpon',
+    season: 'April bis Juli',
+    text: 'Der „Silberkönig“. Kann über 45 kg wiegen und springt am Haken komplett aus dem Wasser. Wird fast immer wieder freigelassen.',
+  },
+  trout: {
+    name: 'Gefleckte Meerforelle',
+    season: 'Ganzjährig, am besten in den kühleren Monaten',
+    text: 'Ein guter Speisefisch über den Seegraswiesen in den Buchten. Ideal für Familien und Anfänger.',
+  },
+  sheepshead: {
+    name: 'Schafskopfbrasse (Sheepshead)',
+    season: 'Winter und Vorfrühling',
+    text: 'Schwarz-weiß gestreift, mit menschenähnlichen Zähnen zum Knacken von Seepocken. Lebt an Stegen, Brücken und Molen.',
+  },
+  pompano: {
+    name: 'Pompano',
+    season: 'Winter und Frühling',
+    text: 'Ein kleiner, silbriger Brandungsfisch und einer der schmackhaftesten Fische Floridas. Wird vom Strand aus mit Sandflöhen gefangen.',
+  },
+  snapper: {
+    name: 'Mangroven-Snapper',
+    season: 'Am besten im Sommer',
+    text: 'Schlau, schnell und köstlich. Zu finden von den Mangroven bis zu den Wracks vor der Küste.',
+  },
+  grouper: {
+    name: 'Zackenbarsch (Grouper)',
+    season: 'Kühlere Monate, auf offener See',
+    text: 'Gag- und Roter Zackenbarsch leben an den Riffen und Felskanten vor der Küste. Das Grouper-Sandwich ist ein Klassiker der Golfküste.',
+  },
+  mackerel: {
+    name: 'Spanische Makrele und Königsmakrele',
+    season: 'Züge im Frühling und Herbst',
+    text: 'Schnelle Fische mit scharfen Zähnen, die den Köderfischschwärmen entlang der Küste folgen. Achten Sie auf tauchende Vögel.',
+  },
+  goliath: {
+    name: 'Goliath-Zackenbarsch',
+    season: 'Ganzjährig',
+    text: 'Ein Riese, der über 180 kg wiegen kann und an Wracks und Pfählen lebt. Geschützt: Wenn einer anbeißt, lassen Sie ihn frei.',
+  },
+};
+
+export const DE_FISHING_RULES = {
+  title: 'Vor dem Angeln',
+  points: [
+    'Auf einem lizenzierten Angelcharter deckt die Lizenz des Bootes Sie mit ab.',
+    'Wer selbst angelt, braucht als Besucher eine Salzwasser-Angellizenz für Florida: 17 Dollar für 3 Tage, 30 Dollar für 7 Tage oder 47 Dollar für ein Jahr (FWC, 2026).',
+    'Snook dürfen an der Golfküste vom 1. Dezember bis Ende Februar nur gefangen und wieder freigelassen werden.',
+    'Tarpone werden freigelassen, außer man kauft eine spezielle Marke. Goliath-Zackenbarsche müssen freigelassen werden.',
+    'Mindestmaße, Fangmengen und Schonzeiten ändern sich oft. Vor dem Mitnehmen in der kostenlosen App „Fish Rules“ oder auf myfwc.com nachsehen.',
+  ],
+};
+
+export const DE_HISTORY_SOURCES_NOTE = 'Die Quellen sind auf Englisch.';

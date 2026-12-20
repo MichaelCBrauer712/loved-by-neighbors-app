@@ -43,11 +43,18 @@ const GROUP_ICONS: Record<string, string> = {
   'Personal care': 'heart-outline',
   'Food and shopping': 'restaurant-outline',
   Community: 'people-outline',
+  'Tours and activities': 'boat-outline',
 };
 
-// Categories shown in "Visiting Naples". Add tour, charter and rental
-// categories in the database and list them here as they come in.
-const VISITOR_CATEGORIES = new Set(['Restaurants and food', 'Bakery and desserts', 'Engraving and gifts', 'Clothing and shopping']);
+// Categories visitors care about. The guide shows paying businesses from the
+// tour, charter and rental categories (see SECTION_ADVERTISERS).
+const VISITOR_CATEGORIES = new Set([
+  'Restaurants and food',
+  'Bakery and desserts',
+  'Fishing charters',
+  'Boat and eco tours',
+  'Boat and water rentals',
+]);
 
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {

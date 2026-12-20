@@ -34,9 +34,18 @@ export function DirectoryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refresh();
+    let live = true;
+    loadDirectory().then((r) => {
+      if (!live) return;
+      setDirectory(r.data);
+      setSource(r.source);
+      setLoading(false);
+    });
     AsyncStorage.getItem(AREA_KEY).then((v) => v && setAreaIdState(v)).catch(() => {});
-  }, [refresh]);
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const setAreaId = useCallback((id: AreaId | null) => {
     setAreaIdState(id);

@@ -4,7 +4,7 @@
 // prices and openings change. "Loved by Locals" picks will be replaced by
 // the answers from the Neighbors groups vote.
 
-export type GuideSectionId = 'beaches' | 'must-see' | 'fine-dining' | 'locals' | 'day-trips' | 'rainy-day';
+export type GuideSectionId = 'beaches' | 'must-see' | 'fine-dining' | 'locals' | 'day-trips' | 'fishing' | 'rainy-day';
 
 export interface GuideSection {
   id: GuideSectionId;
@@ -34,6 +34,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   { id: 'fine-dining', title: 'Fine Dining', subtitle: 'For the big night out', icon: 'wine-outline' },
   { id: 'locals', title: 'Loved by Locals', subtitle: 'Where our Neighbors groups actually go', icon: 'heart-outline' },
   { id: 'day-trips', title: 'Day Trips', subtitle: 'Everglades, Sanibel, Fort Myers and wild Florida', icon: 'boat-outline' },
+  { id: 'fishing', title: 'Fishing', subtitle: 'Local fish, where to find them and the rules', icon: 'fish-outline' },
   { id: 'rainy-day', title: 'Rainy Day', subtitle: 'Art, cars and shopping under a roof', icon: 'umbrella-outline' },
 ];
 
@@ -386,6 +387,52 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
 
   // Rainy Day
+  // Fishing spots. The fish themselves are in src/data/fishing.ts.
+  {
+    id: 'gordon-pass',
+    section: 'fishing',
+    name: 'Gordon Pass jetties',
+    area: 'South end of Naples Beach',
+    blurb: 'The rock jetties where Naples Bay meets the Gulf hold snook, redfish, snapper, jacks and sharks.',
+    tip: 'Fish a moving tide, either way. It is a long walk down the beach from the nearest parking, so pack light.',
+    mapQuery: 'Gordon Pass Naples FL',
+  },
+  {
+    id: 'keewaydin-backwater',
+    section: 'fishing',
+    name: 'Keewaydin and Rookery Bay backwater',
+    area: 'South of Naples, by boat or kayak',
+    blurb: 'Mangrove shorelines and oyster bars behind Keewaydin Island, full of snook, redfish and spotted seatrout.',
+    tip: 'Cast tight to the mangrove roots on a falling tide. A local guide can pole you onto fish you would never find alone.',
+    mapQuery: 'Rookery Bay National Estuarine Research Reserve',
+  },
+  {
+    id: 'wiggins-pass',
+    section: 'fishing',
+    name: 'Wiggins Pass',
+    area: 'North Naples, at Delnor-Wiggins Pass State Park',
+    blurb: 'A busy pass with snook along the beach in summer and pompano, whiting and sheepshead in the cooler months.',
+    tip: 'Walk the beach toward the pass early in the morning and look for snook cruising in the trough right at your feet.',
+    mapQuery: 'Wiggins Pass Naples FL',
+  },
+  {
+    id: 'ten-thousand-islands-fishing',
+    section: 'fishing',
+    name: 'Ten Thousand Islands',
+    area: 'Everglades City and Chokoloskee (about 45 min)',
+    blurb: 'Hundreds of mangrove islands where the Everglades meet the Gulf. Snook, redfish, tarpon and trout, with hardly another boat in sight.',
+    tip: 'Do not try it on your own the first time. The channels all look alike, and the old smugglers learned them over a lifetime. Hire a guide.',
+    mapQuery: 'Chokoloskee Island FL',
+  },
+  {
+    id: 'offshore-reefs',
+    section: 'fishing',
+    name: 'Offshore reefs and wrecks',
+    area: '10 to 30 miles out in the Gulf',
+    blurb: 'Artificial reefs, wrecks and ledges hold grouper, snapper, kingfish, cobia and permit.',
+    tip: 'Book a half-day or full-day charter. Seas are calmest in the morning, and many grouper seasons are limited, so ask the captain what you can keep.',
+    mapQuery: 'Naples FL fishing charters',
+  },
   {
     id: 'baker',
     section: 'rainy-day',
@@ -425,3 +472,14 @@ export const GUIDE_PLACES: GuidePlace[] = [
     mapQuery: 'Golisano Childrens Museum of Naples',
   },
 ];
+
+/**
+ * Paid listings from the website's database that appear inside a guide
+ * section. Only businesses on a featured or sponsor plan are shown.
+ * Category names must match the categories table exactly.
+ */
+export const SECTION_ADVERTISERS: Partial<Record<GuideSectionId, string[]>> = {
+  fishing: ['Fishing charters'],
+  'day-trips': ['Boat and eco tours', 'Fishing charters'],
+  beaches: ['Boat and water rentals', 'Boat and eco tours'],
+};

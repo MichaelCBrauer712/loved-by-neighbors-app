@@ -8,7 +8,7 @@ export function VisitorPassProvider({ children }: { children: ReactNode }) {
   const [expiresAt, setExpiresAt] = useState<number | null>(null);
   const [buying, setBuying] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
   const handled = useRef(new Set<string>());
 
   const finishRef = useRef<((p: Purchase) => Promise<void>) | null>(null);
@@ -38,7 +38,9 @@ export function VisitorPassProvider({ children }: { children: ReactNode }) {
       },
     });
 
-  finishRef.current = (p) => finishTransaction({ purchase: p, isConsumable: true });
+  useEffect(() => {
+    finishRef.current = (p) => finishTransaction({ purchase: p, isConsumable: true });
+  }, [finishTransaction]);
 
   useEffect(() => {
     getPassExpiry().then(setExpiresAt);

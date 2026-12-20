@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { TOURS } from '../../data/tours';
+import { tours, ui } from '../../i18n/guide';
+import { useLang } from '../../i18n/LanguageContext';
 import { useVisitorPass } from '../../pass/context';
 import { colors, radius, space } from '../../theme';
 
@@ -15,7 +16,9 @@ const openMap = (q: string) =>
 export default function TourScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const pass = useVisitorPass();
-  const tour = TOURS.find((t) => t.id === id);
+  const { lang } = useLang();
+  const t = ui(lang);
+  const tour = tours(lang).find((x) => x.id === id);
   if (!pass.active || !tour) return <Redirect href="/visit" />;
 
   return (
@@ -32,7 +35,7 @@ export default function TourScreen() {
       <Text style={styles.intro}>{tour.intro}</Text>
 
       {tour.stops.map((s, i) => (
-        <View key={s.name}>
+        <View key={s.mapQuery}>
           <View style={styles.stop}>
             <View style={styles.num}>
               <Text style={styles.numText}>{i + 1}</Text>
@@ -48,7 +51,7 @@ export default function TourScreen() {
               ) : null}
               <Pressable style={styles.map} onPress={() => openMap(s.mapQuery)} accessibilityRole="button">
                 <Ionicons name="navigate" size={16} color={colors.primary} />
-                <Text style={styles.mapText}>Directions</Text>
+                <Text style={styles.mapText}>{t.directions}</Text>
               </Pressable>
             </View>
           </View>
