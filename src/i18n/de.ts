@@ -50,9 +50,12 @@ export const DE_UI = {
 
 export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = {
   beaches: { title: 'Strände & Sonnenuntergänge', subtitle: 'Den richtigen Strand finden und den Sonnenuntergang erleben' },
+  'on-water': { title: 'Auf dem Wasser', subtitle: 'Delfine, Muscheln, Segeln zum Sonnenuntergang und Seekühe' },
   'must-see': { title: 'Naples-Highlights', subtitle: 'Die Klassiker, mit einem lokalen Dreh' },
+  arts: { title: 'Kunst & Kultur', subtitle: 'Musik, Theater, Galerien und Kunstmessen' },
   'fine-dining': { title: 'Feine Küche', subtitle: 'Für den besonderen Abend' },
   locals: { title: 'Beliebt bei Einheimischen', subtitle: 'Wohin unsere Neighbors-Gruppen wirklich gehen' },
+  shopping: { title: 'Exklusives Shopping', subtitle: 'Luxusmarken, Boutiquen und Bummeln am Wasser' },
   'day-trips': { title: 'Tagesausflüge', subtitle: 'Everglades, Sanibel, Fort Myers und das wilde Florida' },
   fishing: { title: 'Angeln', subtitle: 'Heimische Fische, gute Stellen und die Regeln' },
   'rainy-day': { title: 'Regentag', subtitle: 'Kunst, Autos und Shopping unter Dach' },
@@ -252,8 +255,93 @@ export const DE_PLACES: Record<string, Text> = {
     tip: 'Besuch nur mit Zeitfenster-Ticket. Vorher online buchen.',
   },
   waterside: {
-    blurb: 'Gehobenes Open-Air-Shopping mit Lagunen und überdachten Wegen.',
-    tip: 'Mit einem Mittagessen verbinden, dann merkt man den Regen kaum.',
+    area: 'Pelican Bay, North Naples',
+    blurb: 'Die Luxusadresse von Naples: Saks Fifth Avenue, Louis Vuitton, Gucci, Tiffany & Co. und mehr, rund um Lagunen und Wasserfälle.',
+    tip: 'Die Wege sind überdacht, also auch ein Plan für Regentage. Zum Mittagessen in eines der Restaurants am Wasser.',
+  },
+  'keewaydin-shelling': {
+    name: 'Muschelfahrt nach Keewaydin Island',
+    area: 'Ab Tin City oder dem Naples City Dock',
+    blurb: 'Eine Bootsfahrt durch die Naples Bay, meist mit Delfinen an der Seite, zu einem Inselstrand ohne Straßen und Gebäude. Dort bleiben ein paar Stunden zum Muschelsuchen.',
+    tip: 'Am besten morgens bei Niedrigwasser, besonders nach einer winterlichen Kaltfront. Einen Netzbeutel mitbringen und lebende Muscheln liegen lassen.',
+  },
+  'sunset-sail': {
+    name: 'Segeln zum Sonnenuntergang auf der Sweet Liberty',
+    blurb: 'Ein 16 Meter langer Segelkatamaran, der jeden Abend zum Sonnenuntergang in den Golf hinausfährt. Morgens gibt es auch eine Muscheltour und nachmittags eine Naturfahrt.',
+    tip: 'In der Saison ein bis zwei Tage vorher buchen. Für die beste Aussicht einen Platz auf den Netzen vorne sichern.',
+  },
+  'naples-princess': {
+    name: 'Dinner-Kreuzfahrt mit der Naples Princess',
+    blurb: 'Eine gemütliche Rundfahrt mit Mittag- oder Abendessen durch die Naples Bay, vorbei an Villen am Wasser.',
+    tip: 'Gut für Großeltern und alle, die eine ruhige Fahrt mögen. Im Kielwasser nach Delfinen Ausschau halten.',
+  },
+  'dolphin-explorer': {
+    area: 'Marco Island (ca. 30 Min.)',
+    blurb: 'Eine Öko-Bootsfahrt, bei der Sie dem 10,000 Islands Dolphin Project helfen, wilde Große Tümmler anhand ihrer Rückenflossen zu erkennen.',
+    tip: 'Ideal für Kinder, die sich wie echte Forscher fühlen. Mit einem Mittagessen auf Marco verbinden.',
+  },
+  manatees: {
+    name: 'Seekühe in Port of the Islands',
+    area: 'Am US-41, ca. 30 Min. südöstlich',
+    blurb: 'In den kühleren Monaten sammeln sich Seekühe im ruhigen, wärmeren Wasser dieses Jachthafens. Kleine Boote fahren hinaus, um sie zu finden.',
+    tip: 'Am besten etwa von November bis März an den kältesten Morgen. Langsam fahren und nicht anfassen: Seekühe sind geschützt.',
+  },
+  'paddle-mangroves': {
+    name: 'Paddeln durch die Mangroven',
+    area: 'Collier-Seminole State Park und Rookery Bay',
+    blurb: 'Im Kajak oder Kanu durch Mangroventunnel gleiten, mit Reihern, springenden Meeräschen und vielleicht einem Alligator.',
+    tip: 'Früh losfahren, bevor der Wind auffrischt. Im Collier-Seminole State Park steht auch der Bay City Walking Dredge aus dem Geschichtsteil.',
+  },
+  'artis-naples': {
+    area: 'North Naples, bei Pelican Bay',
+    blurb: 'Heimat der Naples Philharmonic, der Hayes Hall und des Baker Museum. Konzerte, Broadway-Tourneen, Jazz und internationale Stars die ganze Saison.',
+    tip: 'Die Saison läuft etwa von Oktober bis Mai, große Abende sind schnell ausverkauft. Vor der Reise den Spielplan prüfen.',
+  },
+  'art-district': {
+    area: 'Shirley Street, North Naples',
+    blurb: 'Über 100 Künstler in Ateliers und Galerien in alten Lagerhallen, abseits der Touristenpfade. Man kann beim Malen, Glasblasen und Bildhauen zusehen.',
+    tip: 'Die Open Studios sind donnerstags und samstags von 13 bis 17 Uhr kostenlos. Den Atelierplan gibt es in der 5450 Shirley Street.',
+  },
+  'gulfshore-playhouse': {
+    area: 'Innenstadt, 1st Ave S Ecke Goodlette-Frank Rd',
+    blurb: 'Professionelles Theater in einem neuen Haus, dem Baker Theater and Education Center, eröffnet Ende 2024 mit 368 Plätzen und einer Dachterrasse.',
+    tip: 'Früh kommen und vor Vorstellungsbeginn etwas auf der Dachterrasse trinken.',
+  },
+  'naples-players': {
+    area: 'Sugden Community Theatre, Fifth Ave S',
+    blurb: 'Das beliebte Gemeinschaftstheater von Naples, mit Musicals und Theaterstücken in einem frisch renovierten Haus direkt an der Fifth Avenue.',
+    tip: 'Ein ganzer Abend: Essen auf der Fifth, dann die Vorstellung ein paar Schritte weiter.',
+  },
+  'art-fairs': {
+    name: 'Naples Art Institute und die Kunstmessen',
+    area: 'Cambier Park, Innenstadt',
+    blurb: 'Das Naples Art Institute zeigt Ausstellungen und veranstaltet die großen Kunstmessen unter freiem Himmel im Cambier Park. Die Naples National Art Fair findet vom 19. bis 21. Februar 2027 statt.',
+    tip: 'An Messetagen ist die Innenstadt voll. Früh in einem Parkhaus parken und zu Fuß gehen.',
+  },
+  'design-district': {
+    area: 'Direkt nördlich der Fifth Avenue',
+    blurb: 'Ein Viertel zum Bummeln mit Galerien, Einrichtungshäusern, Cafés und kleinen Restaurants.',
+    tip: 'Mit dem Gulfshore Playhouse verbinden, das am Rand des Viertels liegt.',
+  },
+  'fifth-third-boutiques': {
+    name: 'Boutiquen an der Fifth Avenue und Third Street',
+    blurb: 'Feine Juweliere wie Provident Jewelers an der Fifth und Designerboutiquen wie Marissa Collections und John Craig Clothier an der Third Street, zwei Blocks vom Strand.',
+    tip: 'Nachmittags einkaufen, dann zum Sonnenuntergang an den Strand. Samstagmorgens ist an der Third Street Bauernmarkt.',
+  },
+  'venetian-village': {
+    area: 'Park Shore, am Wasser',
+    blurb: 'Boutiquen, Juweliere und Restaurants am Wasser an einer hübschen Bucht, mit mediterranem Flair.',
+    tip: 'Ein spätes Mittagessen am Wasser, dann durch die Läden bummeln. Der Strand von Park Shore ist nur ein paar Minuten entfernt.',
+  },
+  mercato: {
+    area: 'North Naples, am US-41',
+    blurb: 'Markengeschäfte am Tag und das lebhafteste Nachtleben von Naples am Abend, mit Restaurants, Bars und dem Silverspot Cinema.',
+    tip: 'Am besten an einem Wochenendabend, wenn Restaurants und Terrassen voll sind.',
+  },
+  'depot-museum': {
+    area: 'Innenstadt, 1051 Fifth Ave S',
+    blurb: 'Der Bahnhof von 1927, an dem die Eisenbahn Naples erreichte, heute ein kleines Geschichtsmuseum.',
+    tip: 'Vorher den Geschichtsteil lesen. Ein kurzer, einfacher Stopp in der Innenstadt.',
   },
   cmon: {
     blurb: 'Kindermuseum zum Mitmachen für jüngere Kinder.',

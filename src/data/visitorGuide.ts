@@ -4,7 +4,17 @@
 // prices and openings change. "Loved by Locals" picks will be replaced by
 // the answers from the Neighbors groups vote.
 
-export type GuideSectionId = 'beaches' | 'must-see' | 'fine-dining' | 'locals' | 'day-trips' | 'fishing' | 'rainy-day';
+export type GuideSectionId =
+  | 'beaches'
+  | 'on-water'
+  | 'must-see'
+  | 'arts'
+  | 'fine-dining'
+  | 'locals'
+  | 'shopping'
+  | 'day-trips'
+  | 'fishing'
+  | 'rainy-day';
 
 export interface GuideSection {
   id: GuideSectionId;
@@ -30,9 +40,12 @@ export interface GuidePlace {
 
 export const GUIDE_SECTIONS: GuideSection[] = [
   { id: 'beaches', title: 'Beaches & Sunsets', subtitle: 'Pick the right beach and catch the sunset', icon: 'sunny-outline' },
+  { id: 'on-water', title: 'On the Water', subtitle: 'Dolphins, shelling, sunset sails and manatees', icon: 'water-outline' },
   { id: 'must-see', title: 'Must-See Naples', subtitle: 'The classics, with a local twist', icon: 'camera-outline' },
+  { id: 'arts', title: 'Arts & Culture', subtitle: 'Music, theater, galleries and art fairs', icon: 'color-palette-outline' },
   { id: 'fine-dining', title: 'Fine Dining', subtitle: 'For the big night out', icon: 'wine-outline' },
   { id: 'locals', title: 'Loved by Locals', subtitle: 'Where our Neighbors groups actually go', icon: 'heart-outline' },
+  { id: 'shopping', title: 'High-End Shopping', subtitle: 'Luxury brands, boutiques and waterfront strolls', icon: 'bag-handle-outline' },
   { id: 'day-trips', title: 'Day Trips', subtitle: 'Everglades, Sanibel, Fort Myers and wild Florida', icon: 'boat-outline' },
   { id: 'fishing', title: 'Fishing', subtitle: 'Local fish, where to find them and the rules', icon: 'fish-outline' },
   { id: 'rainy-day', title: 'Rainy Day', subtitle: 'Art, cars and shopping under a roof', icon: 'umbrella-outline' },
@@ -433,6 +446,154 @@ export const GUIDE_PLACES: GuidePlace[] = [
     tip: 'Book a half-day or full-day charter. Seas are calmest in the morning, and many grouper seasons are limited, so ask the captain what you can keep.',
     mapQuery: 'Naples FL fishing charters',
   },
+  // On the Water
+  {
+    id: 'keewaydin-shelling',
+    section: 'on-water',
+    name: 'Shelling cruise to Keewaydin Island',
+    area: 'Leaves from Tin City or the Naples City Dock',
+    blurb: 'A boat ride down Naples Bay, usually with dolphins alongside, to an island beach with no roads and no buildings. You get a couple of hours to hunt for shells.',
+    tip: 'Shelling is best in the morning at low tide, especially after a winter cold front. Bring a mesh bag and leave live shells where you find them.',
+    mapQuery: 'Tin City Naples FL',
+  },
+  {
+    id: 'sunset-sail',
+    section: 'on-water',
+    name: 'Sunset sail on Sweet Liberty',
+    area: 'Naples City Dock',
+    blurb: 'A 53-foot sailing catamaran that sails out into the Gulf every evening for the sunset. It also runs a morning shelling trip and an afternoon nature cruise.',
+    tip: 'In season, book a day or two ahead. Grab a spot on the front nets for the best view.',
+    mapQuery: 'Sweet Liberty Naples City Dock',
+  },
+  {
+    id: 'naples-princess',
+    section: 'on-water',
+    name: 'Naples Princess dinner cruise',
+    area: 'Naples Bay',
+    blurb: 'A relaxed sightseeing, lunch or sunset dinner cruise along Naples Bay, past waterfront mansions.',
+    tip: 'Good for grandparents and anyone who wants a smooth ride. Watch the wake for dolphins.',
+    mapQuery: 'Naples Princess Cruises',
+  },
+  {
+    id: 'dolphin-explorer',
+    section: 'on-water',
+    name: 'Dolphin Explorer',
+    area: 'Marco Island (about 30 min)',
+    blurb: 'An eco-cruise where you help the 10,000 Islands Dolphin Project spot and identify wild bottlenose dolphins by the shape of their fins.',
+    tip: 'A great pick for kids, who get to feel like real researchers. Combine it with lunch on Marco.',
+    mapQuery: 'Dolphin Explorer Marco Island',
+  },
+  {
+    id: 'manatees',
+    section: 'on-water',
+    name: 'Manatee watching at Port of the Islands',
+    area: 'Off US-41, about 30 min southeast',
+    blurb: 'In cooler months, manatees gather in the calm, warmer water of this marina basin. Small boat tours go out to find them.',
+    tip: 'Best from about November to March, on the coldest mornings. Go slow and keep your hands to yourself: manatees are protected.',
+    mapQuery: 'Port of the Islands Marina',
+  },
+  {
+    id: 'paddle-mangroves',
+    section: 'on-water',
+    name: 'Paddle the mangroves',
+    area: 'Collier-Seminole State Park and Rookery Bay',
+    blurb: 'Glide by kayak or canoe through mangrove tunnels where you might see herons, mullet jumping and the odd alligator.',
+    tip: 'Go early before the wind picks up. At Collier-Seminole you can also see the Bay City Walking Dredge from the history section.',
+    mapQuery: 'Collier-Seminole State Park',
+  },
+  // Arts & Culture
+  {
+    id: 'artis-naples',
+    section: 'arts',
+    name: 'Artis\u2014Naples',
+    area: 'North Naples, near Pelican Bay',
+    blurb: 'Home of the Naples Philharmonic, Hayes Hall and The Baker Museum. Concerts, Broadway tours, jazz and visiting stars all season.',
+    tip: 'The season runs roughly October to May and the big shows sell out, so check the calendar before your trip.',
+    mapQuery: 'Artis Naples',
+    website: 'https://artisnaples.org',
+  },
+  {
+    id: 'art-district',
+    section: 'arts',
+    name: 'Naples Art District',
+    area: 'Shirley Street, North Naples',
+    blurb: 'More than 100 working artists in warehouse studios and galleries, off the tourist path. You can watch them paint, blow glass and sculpt.',
+    tip: 'Open Studios are free on Thursdays and Saturdays, 1 to 5 pm. Pick up a studio map at 5450 Shirley Street.',
+    mapQuery: '5450 Shirley Street Naples FL',
+  },
+  {
+    id: 'gulfshore-playhouse',
+    section: 'arts',
+    name: 'Gulfshore Playhouse',
+    area: 'Downtown, 1st Ave S at Goodlette-Frank Rd',
+    blurb: 'Professional theater in a brand-new home, the Baker Theater and Education Center, opened in late 2024 with a 368-seat main stage and a rooftop terrace.',
+    tip: 'Arrive early and have a drink on the rooftop terrace before the curtain.',
+    mapQuery: 'Gulfshore Playhouse Baker Theater Naples',
+  },
+  {
+    id: 'naples-players',
+    section: 'arts',
+    name: 'The Naples Players',
+    area: 'Sugden Community Theatre, Fifth Ave S',
+    blurb: 'Naples\u2019 much-loved community theater, with musicals and plays in a freshly renovated theater right on Fifth Avenue.',
+    tip: 'Make a night of it: dinner on Fifth, then the show a few steps away.',
+    mapQuery: 'Sugden Community Theatre Naples',
+  },
+  {
+    id: 'art-fairs',
+    section: 'arts',
+    name: 'Naples Art Institute and the art fairs',
+    area: 'Cambier Park, downtown',
+    blurb: 'The Naples Art Institute runs exhibitions and the big outdoor art fairs in Cambier Park. The Naples National Art Fair is February 19 to 21, 2027.',
+    tip: 'Fair days are busy downtown. Park in a garage early and walk over.',
+    mapQuery: 'Naples Art Institute 585 Park Street',
+  },
+  {
+    id: 'design-district',
+    section: 'arts',
+    name: 'Naples Design District',
+    area: 'Just north of Fifth Avenue',
+    blurb: 'A walkable neighborhood of galleries, interior design showrooms, coffee and small restaurants.',
+    tip: 'Pair it with Gulfshore Playhouse, which sits at the edge of the district.',
+    mapQuery: 'Naples Design District',
+  },
+  // High-End Shopping (Waterside Shops is further down)
+  {
+    id: 'fifth-third-boutiques',
+    section: 'shopping',
+    name: 'Fifth Avenue and Third Street boutiques',
+    area: 'Old Naples',
+    blurb: 'Fine jewelers like Provident Jewelers on Fifth, and designer boutiques like Marissa Collections and John Craig Clothier on Third Street, two blocks from the beach.',
+    tip: 'Shop in the afternoon, then walk to the beach for sunset. Third Street has a farmers market on Saturday mornings.',
+    mapQuery: 'Third Street South Naples FL',
+  },
+  {
+    id: 'venetian-village',
+    section: 'shopping',
+    name: 'The Village Shops on Venetian Bay',
+    area: 'Park Shore, on the water',
+    blurb: 'Boutiques, jewelers and waterfront restaurants along a pretty bay, with a Mediterranean feel.',
+    tip: 'Time a late lunch on the water, then stroll the shops. Park Shore beach is a few minutes away.',
+    mapQuery: 'Village Shops on Venetian Bay',
+  },
+  {
+    id: 'mercato',
+    section: 'shopping',
+    name: 'Mercato',
+    area: 'North Naples, off US-41',
+    blurb: 'Brand-name shops by day and Naples\u2019 liveliest nightlife after dark, with restaurants, bars and the Silverspot Cinema.',
+    tip: 'Best on a weekend evening, when the restaurants and patios fill up.',
+    mapQuery: 'Mercato Naples FL',
+  },
+  {
+    id: 'depot-museum',
+    section: 'rainy-day',
+    name: 'Naples Depot Museum',
+    area: 'Downtown, 1051 Fifth Ave S',
+    blurb: 'The 1927 train station where the railroad first reached Naples, now a small history museum.',
+    tip: 'Read the history section first. It makes a quick, easy stop downtown.',
+    mapQuery: 'Naples Depot Museum 1051 5th Ave S',
+  },
   {
     id: 'baker',
     section: 'rainy-day',
@@ -455,11 +616,11 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'waterside',
-    section: 'rainy-day',
+    section: 'shopping',
     name: 'Waterside Shops',
-    area: 'Pelican Bay',
-    blurb: 'Upscale open-air shopping with lagoons and covered walkways.',
-    tip: 'Pair it with lunch and you\u2019ll barely notice the rain.',
+    area: 'Pelican Bay, North Naples',
+    blurb: 'Naples\u2019 luxury address: Saks Fifth Avenue, Louis Vuitton, Gucci, Tiffany & Co. and more, set around lagoons and waterfalls.',
+    tip: 'The walkways are covered, so it doubles as a rainy-day plan. Have lunch at one of the restaurants by the water.',
     mapQuery: 'Waterside Shops Naples',
   },
   {
@@ -480,6 +641,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
  */
 export const SECTION_ADVERTISERS: Partial<Record<GuideSectionId, string[]>> = {
   fishing: ['Fishing charters'],
+  'on-water': ['Boat and eco tours', 'Boat and water rentals'],
   'day-trips': ['Boat and eco tours', 'Fishing charters'],
   beaches: ['Boat and water rentals', 'Boat and eco tours'],
 };
