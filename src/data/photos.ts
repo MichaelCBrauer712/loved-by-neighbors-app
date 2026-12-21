@@ -33,7 +33,7 @@ export const PHOTOS: Record<string, Photo> = {
   'fish-trout': { source: require('../../assets/photos/fish-trout.jpg'), credit: 'Drawing: Duane Raver, U.S. Fish and Wildlife Service', fit: 'contain' },
   'fish-sheepshead': { source: require('../../assets/photos/fish-sheepshead.jpg'), credit: 'Photo: David J. Stang, CC BY-SA 4.0', fit: 'contain' },
   'fish-pompano': { source: require('../../assets/photos/fish-pompano.jpg'), credit: 'Drawing: H. L. Todd, 1892', fit: 'contain' },
-  'fish-snapper': { source: require('../../assets/photos/fish-snapper.jpg'), credit: 'Photo: Everglades National Park', fit: 'contain' },
+  'fish-snapper': { source: require('../../assets/photos/fish-snapper.jpg'), credit: 'Photo: Brian F. Call, Everglades National Park', fit: 'contain' },
   'fish-grouper': { source: require('../../assets/photos/fish-grouper.jpg'), credit: 'Photo: T. Potts, NOAA', fit: 'contain' },
   'fish-mackerel': { source: require('../../assets/photos/fish-mackerel.jpg'), credit: 'Photo: NOAA Photo Library', fit: 'contain' },
   'fish-goliath': { source: require('../../assets/photos/fish-goliath.jpg'), credit: 'A diver beside a goliath grouper. Photo: Brett Seymour, National Park Service' },
