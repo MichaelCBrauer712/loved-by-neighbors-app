@@ -47,6 +47,13 @@
     "scheme": "lovedbyneighbors",
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "mbrauer727",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "ef0bb7f2-02db-479d-94ee-a6cca71b1709"
+      }
     }
   }
 }
