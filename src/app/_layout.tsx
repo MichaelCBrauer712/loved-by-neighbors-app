@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { DirectoryProvider } from '../data/DirectoryContext';
 import { LanguageProvider } from '../i18n/LanguageContext';
+import { ModeProvider } from '../mode/ModeContext';
 import { VisitorPassProvider } from '../pass/VisitorPassProvider';
 import { colors } from '../theme';
 
@@ -9,6 +10,7 @@ export default function RootLayout() {
   return (
     <DirectoryProvider>
       <LanguageProvider>
+      <ModeProvider>
       <VisitorPassProvider>
       <StatusBar style="light" />
       <Stack
@@ -26,8 +28,10 @@ export default function RootLayout() {
         <Stack.Screen name="history" options={{ title: '' }} />
         <Stack.Screen name="tips" options={{ title: '' }} />
         <Stack.Screen name="map" options={{ title: '' }} />
+        <Stack.Screen name="welcome" options={{ headerShown: false }} />
       </Stack>
       </VisitorPassProvider>
+      </ModeProvider>
       </LanguageProvider>
     </DirectoryProvider>
   );

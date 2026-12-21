@@ -1,6 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import type { ColorValue } from 'react-native';
+import { useMode } from '../../mode/ModeContext';
 import { colors } from '../../theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -12,6 +14,30 @@ function icon(name: IconName) {
 }
 
 export default function TabsLayout() {
+  const { mode, loaded } = useMode();
+  if (!loaded) return null;
+  if (!mode) return <Redirect href="/welcome" />;
+  const visitor = mode === 'visitor';
+
+  // Visitors see the guide first and no Advertise tab; locals see the directory first.
+  const home = (
+    <Tabs.Screen
+      key="index"
+      name="index"
+      options={{
+        title: 'Loved by Neighbors',
+        tabBarLabel: visitor ? 'Local finds' : 'Home',
+        tabBarIcon: icon(visitor ? 'storefront' : 'home'),
+      }}
+    />
+  );
+  const visit = (
+    <Tabs.Screen
+      key="visit"
+      name="visit"
+      options={{ title: 'Visiting Naples', tabBarLabel: visitor ? 'Guide' : 'Visiting', tabBarIcon: icon('sunny') }}
+    />
+  );
   return (
     <Tabs
       screenOptions={{
@@ -22,11 +48,20 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: colors.muted,
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Loved by Neighbors', tabBarLabel: 'Home', tabBarIcon: icon('home') }} />
+      {visitor ? visit : home}
+      {visitor ? home : null}
       <Tabs.Screen name="browse" options={{ title: 'Find a Business', tabBarLabel: 'Browse', tabBarIcon: icon('search') }} />
-      <Tabs.Screen name="visit" options={{ title: 'Visiting Naples', tabBarLabel: 'Visiting', tabBarIcon: icon('sunny') }} />
+      {visitor ? null : visit}
       <Tabs.Screen name="groups" options={{ title: 'Neighbors Groups', tabBarLabel: 'Groups', tabBarIcon: icon('people') }} />
-      <Tabs.Screen name="advertise" options={{ title: 'Get Featured', tabBarLabel: 'Advertise', tabBarIcon: icon('megaphone') }} />
+      <Tabs.Screen
+        name="advertise"
+        options={{
+          title: 'Get Featured',
+          tabBarLabel: 'Advertise',
+          tabBarIcon: icon('megaphone'),
+          href: visitor ? null : undefined,
+        }}
+      />
     </Tabs>
   );
 }

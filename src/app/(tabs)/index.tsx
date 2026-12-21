@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Link } from 'expo-router';
-import { useMemo } from 'react';
+import { Link, router } from 'expo-router';
+import { useEffect, useMemo } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AreaPicker } from '../../components/AreaPicker';
 import { BusinessCard } from '../../components/BusinessCard';
@@ -8,8 +8,18 @@ import { OfflineBanner } from '../../components/OfflineBanner';
 import { sortBusinesses } from '../../data/api';
 import { useDirectory } from '../../data/DirectoryContext';
 import { colors, radius, space } from '../../theme';
+import { ModeSwitch } from '../../components/ModeSwitch';
+import { startup, useMode } from '../../mode/ModeContext';
 
 export default function Home() {
+  const { mode } = useMode();
+  // Visitors land on the guide when the app opens; after that, Home works as a normal tab.
+  useEffect(() => {
+    if (mode === 'visitor' && !startup.sentToGuide) {
+      startup.sentToGuide = true;
+      router.replace('/visit');
+    }
+  }, [mode]);
   const { directory, areaId, loading, refresh } = useDirectory();
 
   const inArea = useMemo(
@@ -80,6 +90,7 @@ export default function Home() {
           <Text style={styles.empty}>No recommendations here yet.</Text>
         )}
       </View>
+      <ModeSwitch />
     </ScrollView>
   );
 }

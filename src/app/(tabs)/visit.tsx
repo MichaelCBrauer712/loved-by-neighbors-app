@@ -6,6 +6,7 @@ import { useLang, type Lang } from '../../i18n/LanguageContext';
 import { useVisitorPass } from '../../pass/context';
 import { PASS_DAYS } from '../../pass/passStore';
 import { colors, radius, space } from '../../theme';
+import { ModeSwitch } from '../../components/ModeSwitch';
 
 // Visiting Naples: a paid tourist guide. Fully locked until the visitor buys
 // the 30-day Naples Visitor Pass.
@@ -202,6 +203,7 @@ export default function Visit() {
           <Text style={styles.fine}>{t.fine(PASS_DAYS)}</Text>
         </View>
       ) : null}
+      <ModeSwitch />
     </ScrollView>
   );
 }
