@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { GuidePhoto } from '../../components/GuidePhoto';
 import { tours, ui } from '../../i18n/guide';
 import { useLang } from '../../i18n/LanguageContext';
 import { useVisitorPass } from '../../pass/context';
@@ -24,6 +25,7 @@ export default function TourScreen() {
   return (
     <ScrollView contentContainerStyle={{ padding: space(4), paddingBottom: space(8) }}>
       <Stack.Screen options={{ title: tour.title }} />
+      <GuidePhoto id={tour.id} />
       <View style={styles.meta}>
         <Text style={styles.metaText}>
           <Ionicons name={tour.kind === 'walk' ? 'walk' : 'car'} size={14} color={colors.primary} /> {tour.length}
@@ -41,6 +43,7 @@ export default function TourScreen() {
               <Text style={styles.numText}>{i + 1}</Text>
             </View>
             <View style={{ flex: 1, gap: space(1) }}>
+              <GuidePhoto id={`${tour.id}-${i + 1}`} />
               <Text style={styles.name}>{s.name}</Text>
               <Text style={styles.what}>{s.what}</Text>
               {s.tip ? (

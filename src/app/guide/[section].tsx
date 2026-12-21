@@ -54,6 +54,7 @@ export default function GuideSection() {
       ListHeaderComponent={
         <>
           <Stack.Screen options={{ title: meta.title }} />
+          <GuidePhoto id={`section-${meta.id}`} />
           <Text style={styles.sub}>{meta.subtitle}</Text>
           {meta.id === 'fishing' ? <FishingIntro lang={lang} /> : null}
           {advertisers.length ? (
@@ -114,6 +115,7 @@ function FishingIntro({ lang }: { lang: 'en' | 'de' }) {
       <Text style={styles.h2}>{t.localFish}</Text>
       {fish(lang).map((f) => (
         <View key={f.id} style={styles.fish}>
+          <GuidePhoto id={`fish-${f.id}`} />
           <Text style={styles.fishName}>{f.name}</Text>
           <Text style={styles.area}>{f.season}</Text>
           <Text style={styles.tipText}>{f.text}</Text>

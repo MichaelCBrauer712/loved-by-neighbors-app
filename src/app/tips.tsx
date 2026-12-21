@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Stack } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { GuidePhoto } from '../components/GuidePhoto';
 import { tips, ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { useVisitorPass } from '../pass/context';
@@ -17,6 +18,7 @@ export default function Tips() {
       <Stack.Screen options={{ title: t.tipsTitle }} />
       {tips(lang).map((tip) => (
         <View key={tip.id} style={styles.card}>
+          <GuidePhoto id={`tip-${tip.id}`} />
           <View style={styles.head}>
             <Ionicons name={tip.icon as never} size={20} color={colors.primary} />
             <Text style={styles.title}>{tip.title}</Text>
