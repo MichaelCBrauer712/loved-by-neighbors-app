@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDirectory } from '../data/DirectoryContext';
 import type { Business } from '../data/types';
+import { SaveButton } from './SaveButton';
 import { colors, radius, space } from '../theme';
 
 export function PlacementBadge({ business }: { business: Business }) {
@@ -41,6 +42,7 @@ export function BusinessCard({ business }: { business: Business }) {
                 {business.name}
               </Text>
               <PlacementBadge business={business} />
+              <SaveButton saveKey={`biz:${business.id}`} label={`Save ${business.name}`} />
             </View>
             <Text style={styles.meta} numberOfLines={1}>
               {category?.name} · {areas}

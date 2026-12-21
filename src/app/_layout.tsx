@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { DirectoryProvider } from '../data/DirectoryContext';
 import { LanguageProvider } from '../i18n/LanguageContext';
 import { ModeProvider } from '../mode/ModeContext';
+import { SavedProvider } from '../saved/SavedContext';
 import { VisitorPassProvider } from '../pass/VisitorPassProvider';
 import { colors } from '../theme';
 
@@ -11,6 +12,7 @@ export default function RootLayout() {
     <DirectoryProvider>
       <LanguageProvider>
       <ModeProvider>
+      <SavedProvider>
       <VisitorPassProvider>
       <StatusBar style="light" />
       <Stack
@@ -29,8 +31,12 @@ export default function RootLayout() {
         <Stack.Screen name="tips" options={{ title: '' }} />
         <Stack.Screen name="map" options={{ title: '' }} />
         <Stack.Screen name="welcome" options={{ headerShown: false }} />
+        <Stack.Screen name="itinerary/[id]" options={{ title: '' }} />
+        <Stack.Screen name="saved" options={{ title: '' }} />
+        <Stack.Screen name="search" options={{ title: '' }} />
       </Stack>
       </VisitorPassProvider>
+      </SavedProvider>
       </ModeProvider>
       </LanguageProvider>
     </DirectoryProvider>

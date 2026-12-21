@@ -34,6 +34,18 @@ export const TIPS: Tip[] = [
     text: 'Most visitors fly into Southwest Florida International Airport (RSW) in Fort Myers, about 40 minutes north of downtown Naples. You will want a car, because the area is spread out and buses are limited. Uber and Lyft work well, and downtown Naples, Fifth Avenue and Third Street are easy to explore on foot or by bike.',
   },
   {
+    id: 'no-car',
+    icon: 'bicycle-outline',
+    title: 'Around town without a car',
+    text: 'Old Naples is flat and compact. Rent bikes or e-bikes (several shops deliver), or a street-legal golf cart, which may drive on roads with a speed limit of 35 mph or less. The Naples Bay water shuttle runs between the City Dock and Crayton Cove with an all-day pass, and the narrated Naples Trolley is a hop-on, hop-off way to see the sights. Collier Area Transit buses run on the main roads, and Uber and Lyft cover the whole area.',
+  },
+  {
+    id: 'longer-drives',
+    icon: 'map-outline',
+    title: 'Longer drives and tolls',
+    text: 'Naples Airport (APF) is mostly private jets and charters. Miami and Fort Lauderdale are about two hours east on I-75, called Alligator Alley, which is a toll road, or on the slower, prettier Tamiami Trail (US-41). Florida tolls are often camera-only: rental cars bill you through their own toll program, usually with a daily fee, so check yours before you go. I-75 is fastest for driving north and south; US-41 has the shops and the lights.',
+  },
+  {
     id: 'beach-safety',
     icon: 'warning-outline',
     title: 'Beach safety',

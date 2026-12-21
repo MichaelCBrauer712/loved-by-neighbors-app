@@ -5,8 +5,9 @@ import { ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { colors, radius, space } from '../theme';
 import { GuidePhoto } from './GuidePhoto';
+import { SaveButton } from './SaveButton';
 
-const openMap = (q: string) =>
+export const openMap = (q: string) =>
   Linking.openURL(
     Platform.OS === 'android'
       ? `geo:0,0?q=${encodeURIComponent(q)}`
@@ -22,6 +23,7 @@ export function PlaceCard({ place, showSection }: { place: GuidePlace; showSecti
       <View style={styles.head}>
         <Text style={styles.name}>{place.name}</Text>
         {place.price ? <Text style={styles.price}>{place.price}</Text> : null}
+        <SaveButton saveKey={`place:${place.id}`} label={`${t.save} ${place.name}`} />
       </View>
       <Text style={styles.area}>{showSection ? `${showSection} · ${place.area}` : place.area}</Text>
       {place.badge ? (

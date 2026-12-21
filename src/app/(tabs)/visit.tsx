@@ -1,11 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { places, sections, tours, ui } from '../../i18n/guide';
+import { itineraries, places, sections, tours, ui } from '../../i18n/guide';
 import { useLang, type Lang } from '../../i18n/LanguageContext';
 import { useVisitorPass } from '../../pass/context';
 import { PASS_DAYS } from '../../pass/passStore';
 import { colors, radius, space } from '../../theme';
+import { BeachToday } from '../../components/BeachToday';
 import { ModeSwitch } from '../../components/ModeSwitch';
 
 // Visiting Naples: a paid tourist guide. Fully locked until the visitor buys
@@ -38,6 +39,8 @@ export default function Visit() {
         </View>
       </View>
 
+      <BeachToday />
+
       {pass.active ? (
         <Text style={styles.status}>
           {pass.preview
@@ -50,6 +53,11 @@ export default function Visit() {
               )}
         </Text>
       ) : null}
+
+      <View style={[styles.list, { paddingBottom: 0 }]}>
+        <Row icon="search" title={t.searchTitle} sub={t.searchSub} locked={!pass.active} onPress={() => router.push('/search')} />
+        <Row icon="heart-outline" title={t.savedTitle} sub={t.savedSub} locked={false} onPress={() => router.push('/saved')} />
+      </View>
 
       <Text style={styles.h2}>{t.toursHeading2}</Text>
       <View style={[styles.list, { paddingTop: 0, paddingBottom: space(2) }]}>
@@ -146,6 +154,20 @@ export default function Visit() {
         ))}
       </View>
 
+      <Text style={styles.h2}>{t.itinerariesHeading}</Text>
+      <View style={[styles.list, { paddingTop: 0 }]}>
+        {itineraries(lang).map((it) => (
+          <Row
+            key={it.id}
+            icon={it.icon}
+            title={it.title}
+            sub={`${it.length} · ${it.steps.length} ${t.stops}`}
+            locked={!pass.active}
+            onPress={() => router.push({ pathname: '/itinerary/[id]', params: { id: it.id } })}
+          />
+        ))}
+      </View>
+
       <Text style={styles.h2}>{t.guideHeading}</Text>
       <View style={[styles.list, { paddingTop: 0 }]}>
         {sections(lang).map((s) => (
@@ -205,6 +227,27 @@ export default function Visit() {
       ) : null}
       <ModeSwitch />
     </ScrollView>
+  );
+}
+
+function Row({ icon, title, sub, locked, onPress }: { icon: string; title: string; sub: string; locked: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      disabled={locked}
+      onPress={onPress}
+      style={({ pressed }) => [styles.section, pressed && { opacity: 0.85 }]}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: locked }}
+    >
+      <View style={styles.icon}>
+        <Ionicons name={icon as never} size={22} color={colors.primary} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.sectionTitle}>{title}</Text>
+        <Text style={styles.sectionSub}>{sub}</Text>
+      </View>
+      <Ionicons name={locked ? 'lock-closed' : 'chevron-forward'} size={18} color={locked ? colors.sponsor : colors.muted} />
+    </Pressable>
   );
 }
 

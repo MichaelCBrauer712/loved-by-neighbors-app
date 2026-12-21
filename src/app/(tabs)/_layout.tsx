@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Redirect } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
-import type { ColorValue } from 'react-native';
+import { Pressable, type ColorValue } from 'react-native';
 import { useMode } from '../../mode/ModeContext';
 import { colors } from '../../theme';
 
@@ -46,6 +46,11 @@ export default function TabsLayout() {
         headerTitleStyle: { fontWeight: '700' },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
+        headerRight: () => (
+          <Pressable onPress={() => router.push('/saved')} hitSlop={10} style={{ marginRight: 16 }} accessibilityLabel="Saved">
+            <Ionicons name="heart-outline" size={22} color="#fff" />
+          </Pressable>
+        ),
       }}
     >
       {visitor ? visit : home}

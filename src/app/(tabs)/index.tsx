@@ -3,6 +3,7 @@ import { Link, router } from 'expo-router';
 import { useEffect, useMemo } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AreaPicker } from '../../components/AreaPicker';
+import { BeachToday } from '../../components/BeachToday';
 import { BusinessCard } from '../../components/BusinessCard';
 import { OfflineBanner } from '../../components/OfflineBanner';
 import { sortBusinesses } from '../../data/api';
@@ -51,6 +52,7 @@ export default function Home() {
         </Text>
       </View>
       <AreaPicker />
+      <BeachToday />
 
       {sponsor ? (
         <View style={styles.section}>

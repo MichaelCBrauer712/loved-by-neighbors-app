@@ -52,6 +52,15 @@ export const DE_UI = {
   mapTitle: 'Gebietskarte',
   mapSub: 'Tippen Sie auf ein Gebiet, um alles darin zu sehen',
   mapPlaces: (n: number) => `${n} Orte`,
+  save: 'Merken',
+  savedTitle: 'Gemerkt',
+  savedSub: 'Orte und Firmen mit Herz',
+  savedEmpty: 'Tippen Sie bei einem Ort oder einer Firma auf das Herz, um ihn hier zu speichern.',
+  searchTitle: 'Reiseführer durchsuchen',
+  searchSub: 'Jeden Ort, Tipp oder jede Tour finden',
+  searchPlaceholder: 'Zum Beispiel Eis, Keewaydin oder Sonnenuntergang',
+  searchNone: 'Nichts gefunden. Versuchen Sie ein anderes Wort.',
+  itinerariesHeading: 'Fertige Tagespläne',
   tipsTitle: 'Gut zu wissen',
   tipsSub: 'Reisezeit, Parken, Sicherheit, Trinkgeld und Regeln',
   toursHeading2: 'Touren, Geschichte & Tipps',
@@ -1253,6 +1262,14 @@ export const DE_HISTORY_SOURCES_NOTE = 'Die Quellen sind auf Englisch.';
 
 /** Keyed by the ids in src/data/tips.ts */
 export const DE_TIPS: Record<string, { title: string; text: string }> = {
+  'no-car': {
+    title: 'In der Stadt ohne Auto',
+    text: 'Old Naples ist flach und kompakt. Leihen Sie Fahrräder oder E-Bikes (einige Läden liefern) oder ein straßenzugelassenes Golfcart, das auf Straßen mit bis zu 35 mph (56 km/h) fahren darf. Das Wassertaxi in der Naples Bay fährt mit Tagespass zwischen City Dock und Crayton Cove, und der Naples Trolley mit Erklärungen ist ein einfacher Weg zu den Sehenswürdigkeiten. Busse von Collier Area Transit fahren auf den Hauptstraßen, und Uber und Lyft gibt es überall.',
+  },
+  'longer-drives': {
+    title: 'Längere Fahrten und Maut',
+    text: 'Der Flughafen Naples (APF) ist vor allem für Privatjets und Charter. Miami und Fort Lauderdale liegen etwa zwei Stunden östlich über die I-75, genannt Alligator Alley, eine Mautstraße, oder über den langsameren, schöneren Tamiami Trail (US-41). Die Maut in Florida wird oft nur per Kamera erhoben: Mietwagenfirmen rechnen über ihr eigenes Mautprogramm ab, meist mit Tagesgebühr, also vorher nachfragen. Die I-75 ist der schnellste Weg nach Norden und Süden, an der US-41 liegen die Geschäfte und die Ampeln.',
+  },
   seasons: {
     title: 'Die beste Reisezeit',
     text: 'Januar bis April ist Hochsaison: sonnig, mild und voll, mit den höchsten Preisen. Restaurants und Startzeiten vorher buchen. Mai bis Oktober ist es heiß und schwül, im Sommer gibt es fast jeden Nachmittag kurze Gewitter, dafür ist es ruhiger und günstiger. Viele Restaurants haben Sommerangebote.',
@@ -1300,5 +1317,91 @@ export const DE_TIPS: Record<string, { title: string; text: string }> = {
   emergencies: {
     title: 'Notfälle',
     text: 'Für Polizei, Feuerwehr und Rettungsdienst die 911 wählen. Das NCH Baker Hospital liegt in der Innenstadt von Naples, und für kleinere Beschwerden gibt es Urgent-Care-Praxen ohne Termin. Apotheken wie CVS und Walgreens gibt es überall, manche haben lange geöffnet.',
+  },
+};
+
+export const DE_ITINERARIES: Record<
+  string,
+  { title: string; length: string; intro: string; steps: { time: string; text: string }[] }
+> = {
+  'first-day': {
+    title: 'Der perfekte erste Tag',
+    length: 'Ein Tag in Old Naples',
+    intro: 'Orientieren, gut essen und zum Schluss der Sonnenuntergang, für den alle kommen.',
+    steps: [
+      { time: '8:00', text: 'Kaffee und Gebäck auf dem Bauernmarkt am Samstag, an anderen Tagen Frühstück an der Third Street.' },
+      { time: '9:00', text: 'Eine 90-minütige Tour mit Fahrrad, E-Bike oder Trike am Pier, durch Old Naples und an den Villen von Port Royal vorbei.' },
+      { time: '11:00', text: 'Das älteste Haus von Naples ansehen, dann einen Block zum Strand gehen.' },
+      { time: '12:30', text: 'Mittagessen mit Blick auf die Boote in der Naples Bay.' },
+      { time: '14:00', text: 'Strandzeit im Lowdermilk Park, oder Mittagsschlaf und später wiederkommen.' },
+      { time: '17:00', text: 'Über die Fifth Avenue South bummeln, solange die Läden offen sind.' },
+      { time: 'Sonnenuntergang', text: 'Eine Avenue westlich des Gulf Shore Blvd wählen und zum Sonnenuntergang an den Strand gehen.' },
+      { time: '19:30', text: 'Abendessen an der Fifth oder Third. In der Saison reservieren.' },
+    ],
+  },
+  romantic: {
+    title: 'Ein romantisches Wochenende',
+    length: 'Zwei Tage',
+    intro: 'Segeln in den Sonnenuntergang, ein Vormittag im Spa und zwei Abendessen, für die man sich schick macht.',
+    steps: [
+      { time: 'Tag 1, Nachmittag', text: 'Einchecken, dann ein langsamer Strandspaziergang am Pier.' },
+      { time: 'Tag 1, Abend', text: 'Mit dem Katamaran vom City Dock in den Sonnenuntergang segeln.' },
+      { time: 'Tag 1, Abendessen', text: 'Ein Tisch in einem der vom Michelin Guide ausgezeichneten Restaurants.' },
+      { time: 'Tag 2, Vormittag', text: 'Eine Paarbehandlung im Spa eines Resorts.' },
+      { time: 'Tag 2, Mittag', text: 'Mittagessen mit den Zehen fast im Sand.' },
+      { time: 'Tag 2, Nachmittag', text: 'Der Botanische Garten, am schönsten am späten Tag.' },
+      { time: 'Tag 2, Abend', text: 'Drinks auf einer Dachterrasse, dann ein spätes Abendessen.' },
+    ],
+  },
+  family: {
+    title: 'Ein Familientag',
+    length: 'Ein Tag',
+    intro: 'Vormittags Tiere, nach dem Mittagessen der Strand, zum Schluss Eis.',
+    steps: [
+      { time: '9:00', text: 'Zur Öffnung in den Naples Zoo, vor der Hitze. Machen Sie die Bootsfahrt an den Affeninseln vorbei.' },
+      { time: '12:00', text: 'Mittagessen und Toben auf dem Wasserspielplatz im Baker Park.' },
+      { time: '14:00', text: 'Strandzeit mit Spielplatz direkt am Sand.' },
+      { time: '17:00', text: 'Eis an der Fifth Avenue.' },
+      { time: '18:30', text: 'Minigolf, wenn es kühler wird.' },
+    ],
+  },
+  rainy: {
+    title: 'Ein Regentag',
+    length: 'Ein Tag',
+    intro: 'In Florida regnet es selten den ganzen Tag, aber so füllen Sie ihn, wenn doch.',
+    steps: [
+      { time: '10:00', text: 'Das Revs Institute für die Autos, an einem Dienstag, Donnerstag oder Samstag (Tickets mit Zeitfenster).' },
+      { time: '10:00', text: 'Mit Kindern stattdessen: das Golisano Children\u2019s Museum.' },
+      { time: '12:30', text: 'Ein langes Mittagessen in der Stadt.' },
+      { time: '14:00', text: 'Das Baker Museum bei Artis\u2014Naples.' },
+      { time: '16:00', text: 'Einkaufen unter Dach in den Waterside Shops.' },
+      { time: 'Abend', text: 'Eine Vorstellung im Gulfshore Playhouse oder bei TheatreZone.' },
+    ],
+  },
+  'three-days': {
+    title: '3 Tage in Naples',
+    length: 'Drei Tage',
+    intro: 'Stadt, Wasser und die wilden Everglades, je ein Tag.',
+    steps: [
+      { time: 'Tag 1', text: 'Folgen Sie dem „perfekten ersten Tag“ in Old Naples.' },
+      { time: 'Tag 2, Vormittag', text: 'Mit dem Boot nach Keewaydin Island zum Muschelsuchen und für Delfine.' },
+      { time: 'Tag 2, Nachmittag', text: 'Mittagessen und Bummel in Tin City.' },
+      { time: 'Tag 2, Abend', text: 'Abendessen am Wasser bei Sonnenuntergang.' },
+      { time: 'Tag 3, Vormittag', text: 'Über den Tamiami Trail nach Everglades City zur Airboat-Fahrt.' },
+      { time: 'Tag 3, Mittag', text: 'Steinkrabben oder Zackenbarsch am Fluss.' },
+      { time: 'Tag 3, Nachmittag', text: 'Der Smallwood Store auf Chokoloskee, auf dem Rückweg der Holzsteg im Big Cypress.' },
+    ],
+  },
+  nature: {
+    title: 'Ein Naturtag',
+    length: 'Ein Tag, mit Auto',
+    intro: 'Uralte Zypressen, Mangroventunnel und Alligatoren, alles innerhalb einer Stunde.',
+    steps: [
+      { time: '7:30', text: 'Früh auf den Holzsteg im Corkscrew Swamp, wenn die Vögel am aktivsten sind.' },
+      { time: '11:00', text: 'Im gläsernen Kajak durch die Mangroven bei Wiggins Pass paddeln.' },
+      { time: '13:00', text: 'Mittagessen im Strandpark.' },
+      { time: '15:00', text: 'Die Wege und die Elektroboot-Fahrt der Conservancy.' },
+      { time: 'Sonnenuntergang', text: 'Zum Schluss nach Clam Pass, über den Mangrovensteg zum Strand.' },
+    ],
   },
 };
