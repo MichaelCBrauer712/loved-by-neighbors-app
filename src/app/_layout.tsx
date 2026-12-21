@@ -34,6 +34,9 @@ export default function RootLayout() {
         <Stack.Screen name="itinerary/[id]" options={{ title: '' }} />
         <Stack.Screen name="saved" options={{ title: '' }} />
         <Stack.Screen name="search" options={{ title: '' }} />
+        <Stack.Screen name="events" options={{ title: '' }} />
+        <Stack.Screen name="deals" options={{ title: '' }} />
+        <Stack.Screen name="stays" options={{ title: '' }} />
       </Stack>
       </VisitorPassProvider>
       </SavedProvider>

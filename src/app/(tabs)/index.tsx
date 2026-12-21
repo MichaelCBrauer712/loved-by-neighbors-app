@@ -10,6 +10,7 @@ import { sortBusinesses } from '../../data/api';
 import { useDirectory } from '../../data/DirectoryContext';
 import { colors, radius, space } from '../../theme';
 import { ModeSwitch } from '../../components/ModeSwitch';
+import { QuickLinks } from '../../components/QuickLinks';
 import { startup, useMode } from '../../mode/ModeContext';
 
 export default function Home() {
@@ -53,6 +54,7 @@ export default function Home() {
       </View>
       <AreaPicker />
       <BeachToday />
+      <QuickLinks stays={false} />
 
       {sponsor ? (
         <View style={styles.section}>

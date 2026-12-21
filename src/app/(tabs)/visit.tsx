@@ -8,6 +8,8 @@ import { PASS_DAYS } from '../../pass/passStore';
 import { colors, radius, space } from '../../theme';
 import { BeachToday } from '../../components/BeachToday';
 import { ModeSwitch } from '../../components/ModeSwitch';
+import { QuickLinks } from '../../components/QuickLinks';
+import { EmailSignup } from '../../components/EmailSignup';
 
 // Visiting Naples: a paid tourist guide. Fully locked until the visitor buys
 // the 30-day Naples Visitor Pass.
@@ -40,6 +42,7 @@ export default function Visit() {
       </View>
 
       <BeachToday />
+      <QuickLinks />
 
       {pass.active ? (
         <Text style={styles.status}>
@@ -225,6 +228,7 @@ export default function Visit() {
           <Text style={styles.fine}>{t.fine(PASS_DAYS)}</Text>
         </View>
       ) : null}
+      <EmailSignup source="app-visitor" />
       <ModeSwitch />
     </ScrollView>
   );

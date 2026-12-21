@@ -22,6 +22,8 @@ interface RawBusiness {
   tags: string[] | null;
   years_in_business: number | null;
   license_verified: boolean | null;
+  booking_url?: string | null;
+  cuisines?: string[] | null;
   business_areas: { area_id: number }[];
 }
 export interface RawDirectory {
@@ -31,7 +33,7 @@ export interface RawDirectory {
   fetchedAt: string;
 }
 
-const CACHE_KEY = 'lbn.directory.raw.v2';
+const CACHE_KEY = 'lbn.directory.raw.v3';
 export type DataSource = 'live' | 'cache' | 'snapshot';
 
 const GROUP_ICONS: Record<string, string> = {
@@ -44,6 +46,7 @@ const GROUP_ICONS: Record<string, string> = {
   'Food and shopping': 'restaurant-outline',
   Community: 'people-outline',
   'Tours and activities': 'boat-outline',
+  'Places to stay': 'bed-outline',
 };
 
 // Categories visitors care about. The guide shows paying businesses from the
@@ -54,6 +57,8 @@ const VISITOR_CATEGORIES = new Set([
   'Fishing charters',
   'Boat and eco tours',
   'Boat and water rentals',
+  'Hotels and resorts',
+  'Vacation rentals',
 ]);
 
 async function get<T>(path: string): Promise<T> {
@@ -70,7 +75,7 @@ async function fetchRaw(): Promise<RawDirectory> {
     get<RawCategory[]>('categories?select=id,name,group_name&order=name'),
     get<RawBusiness[]>(
       'businesses?select=id,slug,name,category_id,phone,website,recommendation_count,google_rating,' +
-        'google_review_count,plan,tags,years_in_business,license_verified,business_areas(area_id)' +
+        'google_review_count,plan,tags,years_in_business,license_verified,booking_url,cuisines,business_areas(area_id)' +
         '&published=eq.true&limit=2000',
     ),
   ]);
@@ -107,6 +112,9 @@ export function mapDirectory(raw: RawDirectory): Directory {
       tags: b.tags ?? [],
       yearsInBusiness: b.years_in_business ?? undefined,
       licenseVerified: !!b.license_verified,
+      // Book now is a paid-listing perk: only featured and sponsor plans show it.
+      bookingUrl: b.plan && b.booking_url && /^https:\/\//i.test(b.booking_url) ? b.booking_url : undefined,
+      cuisines: b.cuisines ?? [],
     };
   });
   return { areas, categories, businesses, groups: groupsForAreas(areas), plans: PLANS, fetchedAt: raw.fetchedAt };
@@ -142,6 +150,6 @@ export function sortBusinesses(list: Business[]): Business[] {
 
 export function matchesQuery(b: Business, c: Category | undefined, q: string) {
   if (!q) return true;
-  const hay = [b.name, c?.name, c?.group, ...b.tags].join(' ').toLowerCase();
+  const hay = [b.name, c?.name, c?.group, ...b.tags, ...b.cuisines].join(' ').toLowerCase();
   return q.split(/\s+/).every((w) => hay.includes(w));
 }

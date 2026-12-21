@@ -13,6 +13,7 @@ export default function Browse() {
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState<string | null>(params.group ?? null);
   const [category, setCategory] = useState<string | null>(null);
+  const [cuisine, setCuisine] = useState<string | null>(null);
 
   // When Home opens Browse with a group, switch to it.
   const [lastParam, setLastParam] = useState(params.group);
@@ -35,6 +36,16 @@ export default function Browse() {
     return directory.categories.filter((c) => used.has(c.id) && (!group || c.group === group));
   }, [directory, areaId, group]);
 
+  // Cuisine tags offered for the chosen category (restaurants), most common first.
+  const cuisines = useMemo(() => {
+    if (!category) return [];
+    const n = new Map<string, number>();
+    for (const b of directory.businesses)
+      if (b.categoryId === category && (!areaId || b.areaIds.includes(areaId))) for (const c of b.cuisines) n.set(c, (n.get(c) ?? 0) + 1);
+    return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c]) => c);
+  }, [directory, category, areaId]);
+  const activeCuisine = cuisine && cuisines.includes(cuisine) ? cuisine : null;
+
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sortBusinesses(
@@ -44,11 +55,12 @@ export default function Browse() {
           (!areaId || b.areaIds.includes(areaId)) &&
           (!group || c?.group === group) &&
           (!category || b.categoryId === category) &&
+          (!activeCuisine || b.cuisines.includes(activeCuisine)) &&
           matchesQuery(b, c, q)
         );
       }),
     );
-  }, [directory, catById, areaId, group, category, query]);
+  }, [directory, catById, areaId, group, category, activeCuisine, query]);
 
   const chip = (label: string, active: boolean, onPress: () => void) => (
     <Pressable key={label} onPress={onPress} style={[styles.cat, active && styles.catActive]}>
@@ -89,6 +101,12 @@ export default function Browse() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cats}>
               {chip('Any', !category, () => setCategory(null))}
               {cats.map((c) => chip(c.name, category === c.id, () => setCategory(c.id)))}
+            </ScrollView>
+          ) : null}
+          {cuisines.length ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cats}>
+              {chip('Any cuisine', !activeCuisine, () => setCuisine(null))}
+              {cuisines.map((c) => chip(c, activeCuisine === c, () => setCuisine(c)))}
             </ScrollView>
           ) : null}
           <Text style={styles.count}>

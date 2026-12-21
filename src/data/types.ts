@@ -32,6 +32,10 @@ export interface Business {
   tags: string[];
   yearsInBusiness?: number;
   licenseVerified: boolean;
+  /** Paid listings only: their own booking page. */
+  bookingUrl?: string;
+  /** Restaurants: cuisine tags such as Italian, Seafood. */
+  cuisines: string[];
 }
 
 export interface FacebookGroup {

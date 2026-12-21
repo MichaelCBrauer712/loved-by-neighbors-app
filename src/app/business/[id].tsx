@@ -28,6 +28,7 @@ export default function BusinessDetail() {
   const pageUrl = businessPageUrl(b.slug);
 
   const actions: { icon: IconName; label: string; onPress: () => void }[] = [];
+  if (b.bookingUrl) actions.push({ icon: 'calendar', label: 'Book now', onPress: () => Linking.openURL(b.bookingUrl!) });
   if (b.phone) actions.push({ icon: 'call', label: 'Call', onPress: () => Linking.openURL(`tel:${b.phone!.replace(/[^\d+]/g, '')}`) });
   if (b.website) actions.push({ icon: 'globe-outline', label: 'Website', onPress: () => Linking.openURL(b.website!) });
   actions.push({
@@ -49,6 +50,7 @@ export default function BusinessDetail() {
       color: colors.sponsor,
       text: `${b.googleRating.toFixed(1)} on Google${b.googleReviewCount ? ` (${b.googleReviewCount} reviews)` : ''}`,
     });
+  if (b.cuisines.length) facts.push({ icon: 'restaurant-outline', text: b.cuisines.join(', ') });
   if (b.licenseVerified) facts.push({ icon: 'shield-checkmark', text: 'License verified' });
   if (b.yearsInBusiness) facts.push({ icon: 'time-outline', text: `${b.yearsInBusiness} years in business` });
 
