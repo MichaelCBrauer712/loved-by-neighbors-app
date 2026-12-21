@@ -49,7 +49,7 @@ export const PHOTOS: Record<string, Photo> = {
   'real-naples-drive-6': { source: require('../../assets/photos/real-naples-drive-6.jpg'), credit: 'The old Collier County courthouse in Everglades City. Photo: Ebyabe, CC BY-SA 3.0' },
   'tip-seasons': { source: require('../../assets/photos/tip-seasons.jpg'), credit: 'Photo: Daniel Rengel, CC BY-SA 2.0' },
   'tip-parking': { source: require('../../assets/photos/tip-parking.jpg'), credit: 'Vanderbilt Beach. Photo: Charles Patrick Ewing, CC BY 2.0' },
-  'tip-turtles': { source: require('../../assets/photos/tip-turtles.jpg'), credit: 'A marked loggerhead nest. Photo: Sarah Dawsey, U.S. Fish and Wildlife Service' },
+  'tip-turtles': { source: require('../../assets/photos/tip-turtles.jpg'), credit: 'A loggerhead turtle nesting. Photo: Sarah Dawsey, U.S. Fish and Wildlife Service' },
   'tip-wildlife': { source: require('../../assets/photos/tip-wildlife.jpg'), credit: 'An alligator in Collier County. Photo: Ianaré Sévi, CC BY-SA 3.0' },
   'section-beaches': { source: require('../../assets/photos/section-beaches.jpg'), credit: 'Photo: P. Hughes, CC BY-SA 4.0' },
   'section-must-see': { source: require('../../assets/photos/section-must-see.jpg'), credit: 'Naples Botanical Garden. Photo: Daderot, CC0' },
