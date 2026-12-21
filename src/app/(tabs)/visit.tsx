@@ -95,6 +95,28 @@ export default function Visit() {
           />
         </Pressable>
       </View>
+      <View style={[styles.list, { paddingTop: 0, paddingBottom: space(2) }]}>
+        <Pressable
+          disabled={!pass.active}
+          onPress={() => router.push('/map')}
+          style={({ pressed }) => [styles.section, pressed && { opacity: 0.85 }]}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !pass.active }}
+        >
+          <View style={styles.icon}>
+            <Ionicons name="map-outline" size={22} color={colors.primary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.sectionTitle}>{t.mapTitle}</Text>
+            <Text style={styles.sectionSub}>{t.mapSub}</Text>
+          </View>
+          <Ionicons
+            name={pass.active ? 'chevron-forward' : 'lock-closed'}
+            size={18}
+            color={pass.active ? colors.muted : colors.sponsor}
+          />
+        </Pressable>
+      </View>
       <View style={[styles.list, { paddingTop: 0 }]}>
         {tours(lang).map((tour) => (
           <Pressable

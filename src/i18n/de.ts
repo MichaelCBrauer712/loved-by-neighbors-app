@@ -49,6 +49,9 @@ export const DE_UI = {
   call: 'Anrufen',
   whereToFish: 'Gute Stellen',
   onTheWater: 'Am Wasser',
+  mapTitle: 'Gebietskarte',
+  mapSub: 'Tippen Sie auf ein Gebiet, um alles darin zu sehen',
+  mapPlaces: (n: number) => `${n} Orte`,
   tipsTitle: 'Gut zu wissen',
   tipsSub: 'Reisezeit, Parken, Sicherheit, Trinkgeld und Regeln',
   toursHeading2: 'Touren, Geschichte & Tipps',
@@ -879,6 +882,196 @@ export const DE_PLACES: Record<string, Text> = {
   cmon: {
     blurb: 'Kindermuseum zum Mitmachen für jüngere Kinder.',
     tip: 'Am besten für Kinder unter 10. Es liegt im North Collier Regional Park: Wenn der Regen aufhört, geht es nach draußen.',
+  },
+  'palm-cottage': {
+    blurb: "Das älteste Haus von Naples, 1895 aus Tabby-Mörtel aus Muschelkalk gebaut. Heute betreibt es die Naples Historical Society, daneben liegen die Norris Gardens.",
+    tip: "Machen Sie die Führung und gehen Sie dann einen Block zum Strand. Passt perfekt zum Old-Naples-Rundgang.",
+    area: "Old Naples, einen Block vom Pier",
+  },
+  'water-shuttle': {
+    blurb: "Ein Boot zum Ein- und Aussteigen auf der Naples Bay zwischen City Dock und Crayton Cove, mit Tagespass für etwa 20 $.",
+    tip: "Nehmen Sie es mittags statt des Autos zwischen Crayton Cove und Tin City. Sie sparen sich die Parkplatzsuche und bekommen eine Bootsfahrt dazu.",
+    area: "City Dock und Crayton Cove",
+    name: "Wassertaxi in der Naples Bay",
+  },
+  'miss-naples': {
+    blurb: "Eine dreistündige Katamaranfahrt mit Erklärungen und etwa einer Stunde Muschelsuchen an einem Inselstrand.",
+    tip: "Nehmen Sie einen Netzbeutel und Wasserschuhe mit. Lebende Muscheln müssen am Strand bleiben, nur leere dürfen mit.",
+    area: "Naples Bay",
+    name: "Muschel-Tour mit der Miss Naples",
+  },
+  'pure-florida': {
+    blurb: "Eine 90-minütige Fahrt von Tin City durch die Naples Bay bis auf den Golf. Vom selben Steg starten auch Angeltouren.",
+    tip: "Bei der Abfahrt am späten Nachmittag gibt es auf dem Rückweg oft Delfine zu sehen.",
+    area: "Tin City",
+    name: "Pure-Florida-Rundfahrt",
+  },
+  'clear-kayak': {
+    blurb: "Geführte Touren in durchsichtigen Kajaks durch die Mangroventunnel bei Wiggins Pass und Barefoot Beach (Get Up and Go Kayaking).",
+    tip: "Buchen Sie morgens, wenn das Wasser ruhig und klar ist. Unter dem Boot sieht man Fische, Rochen und manchmal Seekühe.",
+    area: "North Naples, nahe Delnor-Wiggins",
+    name: "Mangroven-Tour im gläsernen Kajak",
+  },
+  'wheels-tours': {
+    blurb: "Geführte 90-Minuten-Touren am Pier, durch Old Naples und an den Villen von Port Royal vorbei, zum Beispiel mit Bike Ride USA, Naples E-Bike Tours, Fun in the Sun oder Segway of Naples.",
+    tip: "Ideal für den ersten Morgen: In 90 Minuten sehen Sie ganz Old Naples und wissen, wohin Sie zurückkommen möchten.",
+    area: "Downtown Naples",
+    name: "Touren mit Fahrrad, E-Bike, Trike und Segway",
+  },
+  'food-tour': {
+    blurb: "Ein dreistündiger Rundgang mit Kostproben in Restaurants an der Fifth Avenue mit Paradise Food Tours, dazu Stadtgeschichte zwischen den Stationen.",
+    tip: "Am besten am ersten ganzen Tag buchen. Dann wissen Sie, in welche Restaurants Sie zum Abendessen zurückwollen.",
+    area: "Fifth Avenue South",
+    name: "Kulinarische Tour „Feast on 5th“",
+  },
+  'third-street-market': {
+    blurb: "Samstagvormittags-Markt in Old Naples mit Obst und Gemüse, Blumen, Gebäck und Honig aus der Gegend.",
+    tip: "Kommen Sie früh, holen Sie sich Kaffee und Gebäck und bummeln Sie dann über die Third Street, bevor es voll wird.",
+    area: "Third Street South",
+    name: "Bauernmarkt Third Street South",
+  },
+  'cambier-park': {
+    blurb: "Ein schattiger Park mitten in der Stadt mit großem Spielplatz, Tennisplätzen und einer Konzertmuschel mit kostenlosen Konzerten in den kühleren Monaten.",
+    tip: "Schauen Sie in den Konzertplan. Decke mitnehmen und Essen zum Mitnehmen an der zwei Blocks entfernten Fifth Avenue holen.",
+    area: "Downtown Naples, an der Eighth Street",
+  },
+  'freedom-park': {
+    blurb: "Ein ruhiger Park rund um ein renaturiertes Feuchtgebiet, mit etwa einem Kilometer Holzsteg, auf dem man Watvögel und Schildkröten sieht.",
+    tip: "Kostenlos, selten voll und mitten in der Stadt. Gut für einen kurzen Naturspaziergang, wenn es nicht bis Corkscrew reicht.",
+    area: "Golden Gate Parkway",
+  },
+  'sports-complex': {
+    blurb: "Eine große Sportanlage mit Open-Air-Bar, Seeweg, riesiger Leinwand für Film- und Spielabende und dem Fußballclub FC Naples.",
+    tip: "Im Veranstaltungskalender stehen kostenlose Kinoabende und Public Viewings. Hier verbringen viele Einheimische ihre Wochenendabende.",
+    area: "North Naples, an der I-75",
+  },
+  'flamingo-flea': {
+    blurb: "Ein großer Wochenend-Flohmarkt mit Hunderten Ständen, Obst und Gemüse und Essen.",
+    tip: "Der Eintritt ist frei. Samstagvormittag hingehen und Bargeld für die kleineren Stände mitnehmen.",
+    area: "Bonita Springs",
+    name: "Flohmarkt Flamingo Island",
+  },
+  'promenade-bonita': {
+    blurb: "Läden, Galerien und Restaurants unter freiem Himmel entlang schattiger Wege.",
+    tip: "Ruhiger als Waterside und Mercato. Am besten mit Abendessen und Sonnenuntergang am Bonita Beach verbinden.",
+    area: "Bonita Springs",
+  },
+  'coastland': {
+    blurb: "Das überdachte Einkaufszentrum von Naples mit Kaufhäusern, Food Court und Spielbereich für Kinder.",
+    tip: "Das einzige große Einkaufszentrum unter einem Dach, deshalb ist es an Regennachmittagen voll. Lieber vormittags hingehen.",
+    area: "Central Naples, an der US-41",
+  },
+  'great-wolf': {
+    blurb: "Ein Resort mit großem Indoor-Wasserpark: Rutschen, ein Strömungskanal und ein Wellenbad, bei jedem Wetter.",
+    tip: "Tagespässe gibt es, wenn das Hotel nicht ausgebucht ist. Vorher anrufen, besonders an Regentagen.",
+    area: "North Naples, an der I-75",
+  },
+  'wonder-gardens': {
+    blurb: "Ein Garten aus dem alten Florida von 1936, heute eine gemeinnützige Auffangstation für gerettete Vögel und Reptilien, mit Fütterungen.",
+    tip: "Buchen Sie die Fütterung der Loris und Schildkröten. Daran erinnern sich Kinder länger als an jede Wasserrutsche.",
+    area: "Bonita Springs, Old 41",
+  },
+  'baker-park': {
+    blurb: "Ein städtischer Park am Fluss mit Spielplätzen, Wasserspielplatz, Rundweg und Kajak-Einstieg.",
+    tip: "Kostenlos, mit Schatten und Toiletten. Gut zu verbinden mit einem Spaziergang hinüber zum Gordon River Greenway.",
+    area: "Downtown Naples, am Gordon River",
+  },
+  'coral-cay': {
+    blurb: "Eine Minigolfanlage im Piratenstil mit Wasserfällen und Höhlen.",
+    tip: "Gut für den Abend nach dem Strand, wenn es kühler wird.",
+    area: "East Naples, an der US-41",
+  },
+  'theatrezone': {
+    blurb: "Professionelles Musiktheater mit Broadway-Darstellern in einem kleinen Saal, in der Saison von Winter bis Frühling.",
+    tip: "Die Plätze sind nah an der Bühne und die Vorstellungen oft ausverkauft. Buchen Sie, sobald Ihre Reisedaten feststehen.",
+    area: "Naples",
+  },
+  'arte-viva': {
+    blurb: "Eine Saison lang Kunst und Kultur der Hispanics mit Ausstellungen, Konzerten und Veranstaltungen bei Artis—Naples, im Depot Museum, im Botanischen Garten, im CMON und in Immokalee.",
+    tip: "Achten Sie auf die Kunstinstallation im Zentrum von Immokalee, wenn Sie zum Pioneer Museum oder ins Casino fahren.",
+    area: "In ganz Naples, die ganze Saison",
+  },
+  'sails': {
+    blurb: "Ein glamouröses mediterranes Fischrestaurant, in dem Sie Ihren ganzen Fisch aus einer Auslage auf Eis aussuchen.",
+    tip: "Lassen Sie sich die Fischauslage erklären. Das ist schon die halbe Freude.",
+    area: "Fifth Avenue South",
+  },
+  'ritz-grill': {
+    blurb: "Ein klassisches Steakhaus im Clubstil im Strandresort, mit dunklem Holz, Prime-Steaks und klassischer Martinikarte.",
+    tip: "Erst bei Sonnenuntergang einen Drink auf der Terrasse, dann zum Essen hinein.",
+    area: "Vanderbilt Beach, im Ritz-Carlton",
+  },
+  'sizzle': {
+    blurb: "Vier Wochen, in denen viele Restaurants der Gegend Festpreis-Menüs zum Mittag- und Abendessen anbieten. Ein Teil geht an einen guten Zweck.",
+    tip: "Die günstigste Art, die feinen Restaurants auszuprobieren. Früh im Monat reservieren.",
+    area: "September",
+  },
+  'wine-food': {
+    blurb: "Ein eintägiges Festival mit Kostproben von Restaurants und Weinen und Kochvorführungen.",
+    tip: "Mit dem Frühzugangs-Ticket haben Sie eine Stunde vor dem großen Andrang.",
+    area: "November, Paradise Coast Sports Complex",
+  },
+  'nye-naples': {
+    blurb: "Feuerwerk am Naples Pier um Mitternacht, dazu Partys und Dinner in den Strandresorts und Rooftop-Bars.",
+    tip: "Seien Sie bis 23 Uhr am Strand und gehen Sie über einen Strandzugang in einer Seitenstraße hin. Die Parkplätze in der Innenstadt sind früh voll.",
+    area: "31. Dezember",
+    name: "Silvester in Naples",
+  },
+  'everblades': {
+    blurb: "Profi-Eishockey der Minor League von Oktober bis April, etwa 25 Minuten nördlich von Naples.",
+    tip: "Ein lauter, lustiger Abend, an den die meisten Besucher nie denken. Prima für einen Regenabend.",
+    area: "Hertz Arena, Estero",
+    name: "Eishockey der Florida Everblades",
+  },
+  'collier-seminole': {
+    blurb: "Ein State Park in den Mangroven mit Kajakroute auf dem Blackwater River und dem alten „Walking Dredge“, einem Schreitbagger, der beim Bau des Tamiami Trail half.",
+    tip: "Schauen Sie sich den Bagger an, nachdem Sie die Geschichte des Tamiami Trail im Geschichtsteil gelesen haben. Dann wird sie lebendig.",
+    area: "An der US-41, etwa 25 Min. südöstlich",
+  },
+  'fakahatchee': {
+    blurb: "Ein langer Sumpfwald, die „Orchideen-Hauptstadt Nordamerikas“, Heimat der seltenen Geisterorchidee, mit dem Holzsteg Big Cypress Bend und der Schotterstraße Janes Scenic Drive.",
+    tip: "Fahren Sie frühmorgens langsam den Janes Scenic Drive. Sie sehen Alligatoren und Watvögel und mit Glück einen Florida-Panther.",
+    area: "Copeland, etwa 45 Min. südöstlich",
+  },
+  'immokalee-museum': {
+    blurb: "Eine 13 Hektar große Pionier-Rinderfarm aus dem frühen 20. Jahrhundert mit den alten Gebäuden, Werkzeugen und Geschichten der Familien, die sich am Big Cypress niederließen.",
+    tip: "Kostenlos. Unterwegs mit Corkscrew Swamp verbinden und im Zentrum von Immokalee mexikanisch zu Mittag essen.",
+    area: "Immokalee, etwa 50 Min. landeinwärts",
+  },
+  'lake-trafford': {
+    blurb: "Der größte See im Südwesten Floridas, bekannt für Barschangeln, Vögel und viele Alligatoren, mit Airboat-Fahrten ab dem Hafen.",
+    tip: "Die Airboat-Fahrt hier ist ruhiger und günstiger als in Everglades City, und Alligatoren sieht man fast sicher.",
+    area: "Immokalee",
+  },
+  'ave-maria': {
+    blurb: "Eine kleine, geplante Stadt rund um die Ave Maria University und ihre auffällige moderne Kirche, mit Festen im Winter.",
+    tip: "Fahren Sie zu einem der Winterfeste (Winter Festival im Januar, Blues, Brews & BBQ im Februar, Margaritas & Tacos im März).",
+    area: "Etwa 40 Min. östlich",
+  },
+  'mound-house': {
+    blurb: "Ein Museum auf einem 2.000 Jahre alten Muschelhügel der Calusa, mit einer Ausstellung im Hügel und Kajaktouren.",
+    tip: "Der beste Ort, um die Calusa-Geschichte aus dem Geschichtsteil mit eigenen Augen zu sehen.",
+    area: "Fort Myers Beach",
+  },
+  'imaginarium': {
+    blurb: "Ein Wissenschaftsmuseum zum Anfassen mit Aquarium, Streichelbecken und Hurrikan-Simulator.",
+    tip: "An einem Regentag mit Kindern die 40 Minuten Fahrt wert. Mit Mittagessen in Downtown Fort Myers verbinden.",
+    area: "Fort Myers",
+  },
+  'marco-museum': {
+    blurb: "Kostenloses Museum über die Calusa-Vergangenheit und die Pionierzeit der Insel, mit der berühmten Key-Marco-Katze, einer Leihgabe des Smithsonian.",
+    tip: "Die Key-Marco-Katze ist eines der berühmtesten indianischen Fundstücke Floridas. Nicht verpassen.",
+    area: "Marco Island",
+  },
+  'marco-arts': {
+    blurb: "Eine kostenlose Galerie mit Kunst aus der Region und einem Laden mit Werken von Künstlern der Insel.",
+    tip: "Ein guter Halt für ein Mitbringsel, das kein T-Shirt ist.",
+    area: "Marco Island",
+  },
+  'captiva-cruises': {
+    blurb: "Bootsfahrten von Captiva zu Inseln ohne Straße: Cabbage Key zum Mittagessen, Cayo Costa zum Muschelsuchen, dazu Delfin- und Sonnenuntergangsfahrten.",
+    tip: "Der Klassiker ist der Ausflug nach Cabbage Key zum Mittagessen. Die Wände des Restaurants sind mit signierten Dollarscheinen beklebt.",
+    area: "Captiva Island",
   },
 };
 
