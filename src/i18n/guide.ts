@@ -1,16 +1,25 @@
 // Picks the visitor guide's text in the chosen language, falling back to English.
-import { FISH, FISHING_RULES } from '../data/fishing';
+import { BOATING } from '../data/boating';
+import { FISH, FISHING_LICENSE, FISHING_RULES } from '../data/fishing';
 import { HISTORY, HISTORY_INTRO } from '../data/history';
 import { ITINERARIES } from '../data/itineraries';
+import { LINGO } from '../data/lingo';
+import { PARKING } from '../data/parking';
+import { LOT_OF, NOTE_OF, PARKING_NOTES } from '../data/placeParking';
 import { TIPS } from '../data/tips';
 import { TOURS } from '../data/tours';
 import { GUIDE_PLACES, GUIDE_SECTIONS } from '../data/visitorGuide';
 import {
+  DE_BOATING,
   DE_FISH,
+  DE_FISHING_LICENSE,
   DE_FISHING_RULES,
   DE_HISTORY,
   DE_HISTORY_INTRO,
   DE_ITINERARIES,
+  DE_LINGO,
+  DE_PARKING,
+  DE_PARKING_NOTES,
   DE_PLACES,
   DE_SECTIONS,
   DE_TIPS,
@@ -51,6 +60,25 @@ export const fish = (lang: Lang) => FISH.map((f) => (lang === 'de' && DE_FISH[f.
 
 export const fishingRules = (lang: Lang) =>
   lang === 'de' ? { ...FISHING_RULES, ...DE_FISHING_RULES } : FISHING_RULES;
+
+export const parking = (lang: Lang) =>
+  PARKING.map((p) => (lang === 'de' && DE_PARKING[p.id] ? { ...p, ...DE_PARKING[p.id] } : p));
+
+/** What we checked about parking at a guide place, or null when we have nothing solid. */
+export function placeParking(lang: Lang, place: { id: string; mapQuery: string }) {
+  const lot = parking(lang).find((p) => p.id === LOT_OF[place.id]);
+  if (lot) return { text: `${lot.name}: ${lot.price}`, mapQuery: lot.mapQuery };
+  const id = NOTE_OF[place.id];
+  if (!id) return null;
+  const note = PARKING_NOTES[id];
+  return { text: lang === 'de' ? DE_PARKING_NOTES[id] : note.text, mapQuery: note.mapQuery ?? place.mapQuery };
+}
+
+export const lingo = (lang: Lang) => LINGO.map((l) => (lang === 'de' && DE_LINGO[l.id] ? { ...l, text: DE_LINGO[l.id] } : l));
+
+export const boating = (lang: Lang) => (lang === 'de' ? { ...BOATING, ...DE_BOATING } : BOATING);
+
+export const fishingLicense = (lang: Lang) => (lang === 'de' ? { ...FISHING_LICENSE, ...DE_FISHING_LICENSE } : FISHING_LICENSE);
 
 export const tips = (lang: Lang) => TIPS.map((t) => (lang === 'de' && DE_TIPS[t.id] ? { ...t, ...DE_TIPS[t.id] } : t));
 

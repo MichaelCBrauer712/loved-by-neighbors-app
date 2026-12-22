@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { ActivityIndicator, FlatList, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDirectory } from '../data/DirectoryContext';
 import { useDeals } from '../data/extras';
+import { countTap } from '../data/taps';
 import { ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { useMode } from '../mode/ModeContext';
@@ -57,7 +58,13 @@ export default function Deals() {
               ) : null}
             </View>
             {d.url ? (
-              <Pressable style={styles.btn} onPress={() => Linking.openURL(d.url!)}>
+              <Pressable
+                style={styles.btn}
+                onPress={() => {
+                  countTap(`business:${d.businessId}`, 'deal');
+                  Linking.openURL(d.url!);
+                }}
+              >
                 <Text style={styles.btnText}>{t.dealSee}</Text>
                 <Ionicons name="open-outline" size={15} color={colors.primary} />
               </Pressable>

@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { GuidePhoto } from '../../components/GuidePhoto';
-import { openMap } from '../../components/PlaceCard';
+import { openPlaceMap } from '../../components/PlaceCard';
 import { SaveButton } from '../../components/SaveButton';
 import { itineraries, places, ui } from '../../i18n/guide';
 import { useLang } from '../../i18n/LanguageContext';
@@ -42,7 +42,7 @@ export default function ItineraryScreen() {
                     <SaveButton saveKey={`place:${place.id}`} label={`${t.save} ${place.name}`} />
                   </View>
                   <Text style={styles.area}>{place.area}</Text>
-                  <Pressable style={styles.action} onPress={() => openMap(place.mapQuery)} accessibilityRole="button">
+                  <Pressable style={styles.action} onPress={() => openPlaceMap(place)} accessibilityRole="button">
                     <Ionicons name="navigate" size={16} color={colors.primary} />
                     <Text style={styles.actionText}>{t.map}</Text>
                   </Pressable>

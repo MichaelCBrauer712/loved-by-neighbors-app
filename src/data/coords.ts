@@ -210,4 +210,7 @@ export const COORDS: Record<string, [number, number]> = {
   'marcus-daniel': [26.14049, -81.79586],
   'parasail-fmb': [26.456, -81.95],
   'pinchers-tin-city': [26.1415, -81.7903],
+  'rose-marina': [25.96268, -81.72832],
+  'dolphin-cove': [25.97144, -81.72813],
+  'gator-boat-rentals': [25.91275, -81.71885],
 };

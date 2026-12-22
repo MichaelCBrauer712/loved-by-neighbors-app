@@ -76,11 +76,27 @@ export const FISH: Fish[] = [
 export const FISHING_RULES = {
   title: 'Before you fish',
   points: [
-    'On a licensed fishing charter, the boat\'s license covers you.',
-    'On your own, visitors need a Florida saltwater license: $17 for 3 days, $30 for 7 days or $47 for a year (FWC, 2026).',
     'Snook are catch and release on the Gulf coast from December 1 through the end of February.',
     'Tarpon are catch and release unless you buy a special tag. Goliath grouper must be released.',
     'Size limits, bag limits and seasons change often. Check the free Fish Rules app or myfwc.com before you keep anything.',
   ],
   link: 'https://myfwc.com/',
+};
+
+// How to get a license. Checked December 2026: myfwc.com (saltwater, freshwater,
+// "Do I need one?", "How to order"), and FWC's notice that 3-day and 7-day
+// non-resident licenses left the website on November 7, 2025:
+// https://content.govdelivery.com/accounts/FLFFWCC/bulletins/3f97d7b
+export const FISHING_LICENSE = {
+  title: 'How to get a fishing license',
+  points: [
+    'On a licensed fishing charter you are covered by the boat. No license needed.',
+    'Fishing on your own, everyone 16 or older needs one, even from the beach and even if you let every fish go. Children under 16 fish free.',
+    'Visitor prices: $17 for 3 days, $30 for 7 days or $47 for a year. Saltwater and freshwater are separate licenses at the same price, so Lake Trafford needs a freshwater one.',
+    'The 3-day and 7-day licenses are sold in person only. Go to a county tax collector office (the main one is at 3291 Tamiami Trail East, Naples) or a store that sells licenses, such as Walmart.',
+    'The yearly license is also sold online at GoOutdoorsFlorida.com, in the Fish|Hunt FL app, or by phone at 888-347-4356. A small handling fee is added.',
+    'Some public piers have a license that covers everyone fishing there. The Naples Pier is closed while it is rebuilt.',
+    'To keep a snook you also need a $10 snook permit. To fish for reef fish from a private or rented boat, add the free State Reef Fish Angler sign-up.',
+  ],
+  link: 'https://myfwc.com/license/recreational/saltwater-fishing/',
 };
