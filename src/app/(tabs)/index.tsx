@@ -10,6 +10,7 @@ import { sortBusinesses } from '../../data/api';
 import { useDirectory } from '../../data/DirectoryContext';
 import { colors, radius, space } from '../../theme';
 import { ModeSwitch } from '../../components/ModeSwitch';
+import { PrivacyLink } from '../../components/PrivacyLink';
 import { QuickLinks } from '../../components/QuickLinks';
 import { startup, useMode } from '../../mode/ModeContext';
 
@@ -95,6 +96,7 @@ export default function Home() {
         )}
       </View>
       <ModeSwitch />
+      <PrivacyLink />
     </ScrollView>
   );
 }

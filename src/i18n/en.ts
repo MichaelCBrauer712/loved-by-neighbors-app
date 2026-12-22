@@ -94,6 +94,7 @@ export const EN_UI: typeof DE_UI = {
   signupPlaceholder: 'Your email',
   signupButton: 'Sign up',
   signupDone: "Thanks! You're on the list.",
+  privacyPolicy: 'Privacy policy',
   signupBad: 'Please check the email address.',
   signupFail: "That didn't go through. Please try again later.",
   cuisineAny: 'Any cuisine',

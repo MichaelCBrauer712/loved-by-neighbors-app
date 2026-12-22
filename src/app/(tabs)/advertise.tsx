@@ -1,11 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LIST_YOUR_BUSINESS_URL, UPGRADE_URL } from '../../config';
+import { LIST_YOUR_BUSINESS_URL } from '../../config';
 import { useDirectory } from '../../data/DirectoryContext';
 import { colors, radius, space } from '../../theme';
 
-// Where businesses sign up. Payments stay on the website's existing checkout.
-// Confirm against Google Play's payments policy before launch.
+// What businesses can get. No prices or checkout links here: Google Play's
+// payments policy (section 4) doesn't let an app lead people to another way to
+// pay. The button goes to the free listing form; plans are sold on the website.
 
 export default function Advertise() {
   const { directory } = useDirectory();
@@ -19,10 +20,6 @@ export default function Advertise() {
         <View key={p.id} style={[styles.plan, i === directory.plans.length - 1 && styles.planTop]}>
           <View style={styles.planHead}>
             <Text style={styles.planName}>{p.name}</Text>
-            <Text style={styles.price}>
-              {p.price}
-              <Text style={styles.period}> {p.period}</Text>
-            </Text>
           </View>
           {p.perks.map((perk) => (
             <View key={perk} style={styles.perk}>
@@ -32,11 +29,8 @@ export default function Advertise() {
           ))}
         </View>
       ))}
-      <Pressable style={styles.cta} onPress={() => Linking.openURL(UPGRADE_URL)}>
-        <Text style={styles.ctaText}>Upgrade my listing</Text>
-      </Pressable>
-      <Pressable style={styles.secondary} onPress={() => Linking.openURL(LIST_YOUR_BUSINESS_URL)}>
-        <Text style={styles.secondaryText}>Not listed yet? Add your business free</Text>
+      <Pressable style={styles.cta} onPress={() => Linking.openURL(LIST_YOUR_BUSINESS_URL)} accessibilityRole="button">
+        <Text style={styles.ctaText}>Add your business free</Text>
       </Pressable>
     </ScrollView>
   );
@@ -57,12 +51,8 @@ const styles = StyleSheet.create({
   planTop: { borderColor: colors.sponsor, borderWidth: 2 },
   planHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   planName: { fontSize: 16, fontWeight: '700', color: colors.text },
-  price: { fontSize: 22, fontWeight: '800', color: colors.primary },
-  period: { fontSize: 13, fontWeight: '400', color: colors.muted },
   perk: { flexDirection: 'row', gap: space(2), alignItems: 'center' },
   perkText: { color: colors.text },
   cta: { backgroundColor: colors.accent, borderRadius: 28, paddingVertical: space(4), alignItems: 'center', marginTop: space(2) },
   ctaText: { color: '#fff', fontSize: 17, fontWeight: '800' },
-  secondary: { alignItems: 'center', paddingVertical: space(4) },
-  secondaryText: { color: colors.primary, fontWeight: '700' },
 });

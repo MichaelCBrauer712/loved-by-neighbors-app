@@ -99,6 +99,7 @@ export const DE_UI = {
   signupPlaceholder: 'Ihre E-Mail',
   signupButton: 'Anmelden',
   signupDone: 'Danke! Sie sind dabei.',
+  privacyPolicy: 'Datenschutzerklärung (auf Englisch)',
   signupBad: 'Bitte prüfen Sie die E-Mail-Adresse.',
   signupFail: 'Das hat nicht geklappt. Bitte später erneut versuchen.',
   cuisineAny: 'Alle Küchen',

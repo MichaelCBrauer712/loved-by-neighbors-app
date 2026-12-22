@@ -13,7 +13,7 @@ code can ship to iPhone later.
 - **Browse**: search, filter by area and category. Sponsors list first, then Featured, then by neighbor recommendations
 - **Visiting**: the paid Naples Visitor Guide (see below)
 - **Groups**: the Neighbors Facebook groups, your area first
-- **Advertise**: the $15/wk, $40/mo and $150/mo plans, with a button to the website's sign-up
+- **Advertise**: what featured and sponsor listings get, with a button to the free listing form (no prices, see below)
 - **Business page**: call, website, share, neighbor and Google ratings, "Ask about them in <area> Neighbors", and links to the full listing on the website
 
 ## Run it on your Android phone (about 10 minutes)
@@ -102,7 +102,9 @@ the first release. The version number goes up on its own with each production
 build. Android package name: `com.lovedbyneighbors.app` (it can't change after
 the first upload).
 
-Business payments stay on the website: the Advertise screen links to the
-website's checkout. Check Google Play's payments policy before launch to
-confirm that's allowed for business listings (it usually is for services sold
-to businesses, but confirm).
+Business payments stay on the website, and the app doesn't mention prices or
+link to that checkout: section 4 of Google Play's payments policy doesn't let
+an app lead people to another way to pay.
+
+Google Play also requires a privacy policy link inside the app. It's at the
+bottom of Home and Visiting, and opens lovedbyneighbors.com/privacy/.
