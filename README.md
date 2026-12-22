@@ -59,6 +59,9 @@ their next trip (a second pass adds 30 more days).
 - Content: `src/data/visitorGuide.ts` (six sections), `src/data/tours.ts`
   (two self-guided tours), `src/data/history.ts`. It's a researched starter
   list; replace the Loved by Locals picks with the group vote results.
+- Neighbor votes: enter tallied counts in `src/data/votes.ts` (place id and
+  number). Those places then show "Picked by 84 neighbors" and move to the top
+  of Loved by Locals. Never enter a number that wasn't counted.
 - Purchase logic: `src/pass/`. Product ID: `naples_visitor_pass_30d`.
 - **Preview builds** (`--profile preview`) unlock the guide without paying, so
   you can check it on your phone. Production builds always require the pass.

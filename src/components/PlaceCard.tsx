@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { GuidePlace } from '../data/visitorGuide';
+import { votesFor } from '../data/votes';
 import { ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { colors, radius, space } from '../theme';
@@ -17,6 +18,7 @@ export const openMap = (q: string) =>
 export function PlaceCard({ place, showSection }: { place: GuidePlace; showSection?: string }) {
   const { lang } = useLang();
   const t = ui(lang);
+  const votes = votesFor(place.id);
   return (
     <View style={styles.card}>
       <GuidePhoto id={place.id} />
@@ -32,10 +34,10 @@ export function PlaceCard({ place, showSection }: { place: GuidePlace; showSecti
           <Text style={styles.badgeText}>{place.badge}</Text>
         </View>
       ) : null}
-      {place.section === 'locals' ? (
+      {votes > 0 || place.section === 'locals' ? (
         <View style={[styles.badge, { backgroundColor: colors.tint }]}>
           <Ionicons name="heart" size={11} color={colors.accent} />
-          <Text style={[styles.badgeText, { color: colors.primary }]}>{t.lovedByLocals}</Text>
+          <Text style={[styles.badgeText, { color: colors.primary }]}>{votes > 0 ? t.pickedBy(votes) : t.lovedByLocals}</Text>
         </View>
       ) : null}
       {place.waterfront ? (
