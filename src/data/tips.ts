@@ -25,7 +25,7 @@ export const TIPS: Tip[] = [
     id: 'parking',
     icon: 'car-outline',
     title: 'Beach parking',
-    text: 'Visitors pay to park at the beaches. Naples Beach street meters are about $3 an hour, Lowdermilk Park about $2.50 an hour, and county beaches like Vanderbilt, Clam Pass and Barefoot Beach about $8 a day. Delnor-Wiggins State Park is $6 per car. Many machines take cards only. In season, arrive before 10 am.',
+    text: 'Visitors pay to park at the beaches. City of Naples beach meters are about $5 an hour. County beaches like Vanderbilt, Clam Pass and Barefoot Beach are $10 a day. Delnor-Wiggins State Park is $6 per car. Some beach ends are for permit holders only, and the fine is about $100, so read the sign. Bring a card and your phone to pay. In season, arrive before 10 am.',
   },
   {
     id: 'getting-around',
