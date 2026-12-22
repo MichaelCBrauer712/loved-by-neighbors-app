@@ -37,6 +37,8 @@ export default function RootLayout() {
         <Stack.Screen name="search" options={{ title: '' }} />
         <Stack.Screen name="events" options={{ title: '' }} />
         <Stack.Screen name="deals" options={{ title: '' }} />
+        <Stack.Screen name="lingo" options={{ title: '' }} />
+        <Stack.Screen name="parking" options={{ title: '' }} />
         <Stack.Screen name="stays" options={{ title: '' }} />
       </Stack>
       </VisitorPassProvider>

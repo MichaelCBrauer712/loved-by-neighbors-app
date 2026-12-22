@@ -3,7 +3,7 @@ import { Redirect, router, Stack } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { PlaceCard } from '../components/PlaceCard';
-import { itineraries, places, sections, tips, tours, ui } from '../i18n/guide';
+import { boating, fishingLicense, itineraries, lingo, parking, places, sections, tips, tours, ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { useVisitorPass } from '../pass/context';
 import { colors, radius, space } from '../theme';
@@ -71,12 +71,33 @@ export default function Search() {
       if (match(tip.title, tip.text))
         out.push({ kind: 'link', id: `k-${tip.id}`, title: tip.title, sub: t.tipsTitle, icon: tip.icon, go: () => router.push('/tips') });
     });
+    lingo(lang).forEach((l) => {
+      if (match(l.term, l.text))
+        out.push({ kind: 'link', id: `l-${l.id}`, title: l.term, sub: t.lingoTitle, icon: 'chatbubbles-outline', go: () => router.push('/lingo') });
+    });
+    if (match(t.parkingTitle, ...parking(lang).map((p) => p.name)))
+      out.push({ kind: 'link', id: 'parking', title: t.parkingTitle, sub: t.parkingSub, icon: 'car-outline', go: () => router.push('/parking') });
+    const guides = [
+      { info: fishingLicense(lang), section: 'fishing', icon: 'fish-outline' },
+      { info: boating(lang), section: 'on-water', icon: 'boat-outline' },
+    ];
+    guides.forEach(({ info, section, icon }) => {
+      if (match(info.title, ...info.points))
+        out.push({
+          kind: 'link',
+          id: `g-${section}`,
+          title: info.title,
+          sub: sectionList.find((s) => s.id === section)?.title ?? '',
+          icon,
+          go: () => router.push({ pathname: '/guide/[section]', params: { section } }),
+        });
+    });
     places(lang).forEach((p) => {
       const sec = sectionList.find((s) => s.id === p.section);
       if (match(p.name, p.area, p.blurb, p.tip, sec?.title, p.group)) out.push({ kind: 'place', id: p.id, place: p });
     });
     return out;
-  }, [q, lang, t.tipsTitle]);
+  }, [q, lang, t]);
 
   if (!pass.active) return <Redirect href="/visit" />;
   const sectionTitle = (id: string) => sections(lang).find((s) => s.id === id)?.title;

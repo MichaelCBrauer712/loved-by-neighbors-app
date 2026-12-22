@@ -138,6 +138,7 @@ const IDS: Record<ZoneId, string[]> = {
   ],
   marco: [
     'keewaydin', 'marco-tigertail', 'rookery-bay', 'keewaydin-backwater', 'dolphin-explorer', 'little-bar',
+    'rose-marina', 'dolphin-cove', 'gator-boat-rentals',
     'cjs-on-the-bay', 'jw-marco-spa', 'marco-art-fest', 'snook-inn', 'sale-e-pepe', 'quinns-marco', 'mangos-dockside',
     'leebe-fish', 'cafe-de-marco', 'dolphin-tiki', 'stans-idle-hour', 'marco-museum', 'marco-arts',
   ],

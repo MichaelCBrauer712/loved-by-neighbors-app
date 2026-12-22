@@ -10,7 +10,7 @@ import { useDirectory } from '../../data/DirectoryContext';
 import { GUIDE_GROUPS, SECTION_ADVERTISERS } from '../../data/visitorGuide';
 import { isInSection, votesFor } from '../../data/votes';
 import { DE_GROUPS } from '../../i18n/de';
-import { fish, fishingRules, places, sections, ui } from '../../i18n/guide';
+import { boating, fish, fishingLicense, fishingRules, places, sections, ui } from '../../i18n/guide';
 import { useLang } from '../../i18n/LanguageContext';
 import { useVisitorPass } from '../../pass/context';
 import { colors, radius, space } from '../../theme';
@@ -72,6 +72,9 @@ export default function GuideSection() {
           {!isLocals && item.group && item.group !== list[index - 1]?.group ? (
             <Text style={styles.h2}>{groupLabel(item.group)}</Text>
           ) : null}
+          {item.group === 'Boat rentals' && list[index - 1]?.group !== item.group ? (
+            <InfoBox info={boating(lang)} linkLabel={t.boatingLink} />
+          ) : null}
           <PlaceCard place={item} />
         </>
       )}
@@ -94,23 +97,29 @@ export default function GuideSection() {
   );
 }
 
+function InfoBox({ info, linkLabel }: { info: { title: string; points: string[]; link: string }; linkLabel: string }) {
+  return (
+    <View style={styles.rules}>
+      <Text style={styles.rulesTitle}>{info.title}</Text>
+      {info.points.map((p) => (
+        <View key={p} style={styles.rulesRow}>
+          <Ionicons name="information-circle-outline" size={16} color={colors.primary} />
+          <Text style={styles.tipText}>{p}</Text>
+        </View>
+      ))}
+      <Pressable onPress={() => Linking.openURL(info.link)} accessibilityRole="link">
+        <Text style={styles.actionText}>{linkLabel}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 function FishingIntro({ lang }: { lang: 'en' | 'de' }) {
   const t = ui(lang);
-  const rules = fishingRules(lang);
   return (
     <View style={{ marginBottom: space(2) }}>
-      <View style={styles.rules}>
-        <Text style={styles.rulesTitle}>{rules.title}</Text>
-        {rules.points.map((r) => (
-          <View key={r} style={styles.rulesRow}>
-            <Ionicons name="information-circle-outline" size={16} color={colors.primary} />
-            <Text style={styles.tipText}>{r}</Text>
-          </View>
-        ))}
-        <Pressable onPress={() => Linking.openURL(rules.link)} accessibilityRole="link">
-          <Text style={styles.actionText}>{t.rulesLink}</Text>
-        </Pressable>
-      </View>
+      <InfoBox info={fishingLicense(lang)} linkLabel={t.licenseLink} />
+      <InfoBox info={fishingRules(lang)} linkLabel={t.rulesLink} />
       <Text style={styles.h2}>{t.localFish}</Text>
       {fish(lang).map((f) => (
         <View key={f.id} style={styles.fish}>

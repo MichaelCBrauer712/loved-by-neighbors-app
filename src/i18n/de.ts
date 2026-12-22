@@ -106,6 +106,37 @@ export const DE_UI = {
   signupBad: 'Bitte prüfen Sie die E-Mail-Adresse.',
   signupFail: 'Das hat nicht geklappt. Bitte später erneut versuchen.',
   cuisineAny: 'Alle Küchen',
+  parkingTitle: 'Parken',
+  parkingSub: 'Parkplätze, Parkhäuser, Preise und mein Auto',
+  parkingSaveStreet: 'Parkplatz merken',
+  parkingYourCar: 'Ihr Auto',
+  parkingSince: (when: string) => `Geparkt: ${when}`,
+  parkingNoteLot: 'Ebene, Reihe oder Platz',
+  parkingNoteStreet: 'Straße oder Adresse',
+  parkingFindCar: 'Zurück zum Auto',
+  parkingClear: 'Löschen',
+  parkingPrivate: 'Nur auf diesem Handy gespeichert.',
+  parkingHere: 'Hier geparkt',
+  parkingDirections: 'Route',
+  parkingRestrooms: 'Toiletten',
+  parkingPermitTitle: 'Schilder an den Strandzugängen beachten',
+  parkingPermitText:
+    'Rund zwei Dutzend Strandzugänge in Naples sind nur für Autos mit Genehmigung. Ein Strafzettel am Strand kostet 102 Dollar. Von 23 bis 5 Uhr ist Parken am Strand verboten.',
+  parkingGroups: {
+    downtown: { title: 'Innenstadt', sub: 'Die städtischen Parkhäuser gelten als kostenlos. Bei der Einfahrt auf das Schild achten.' },
+    cityBeach: { title: 'Strände der Stadt', sub: 'Bezahlt wird pro Stunde an der Parkuhr oder am Automaten.' },
+    countyBeach: {
+      title: 'County- und State-Park-Strände',
+      sub: 'Eine Zahlung von 10 Dollar gilt an dem Tag auf allen County-Strandparkplätzen. Bezahlt wird mit dem Handy über den Code auf dem Schild.',
+    },
+  },
+  parkingChecked: (d: string) => `Preise geprüft am ${d}. Es gilt immer das Schild vor Ort.`,
+  lingoTitle: 'So spricht Naples',
+  lingoSub: 'Wörter, die Sie hier hören werden',
+  lingoGroups: { people: 'Menschen und Alltag', season: 'Saison und Wetter', places: 'Orte und Straßen', nature: 'Natur', beach: 'Strand, Boote und Angeln', food: 'Essen' },
+  parkingFind: 'Parkplatz suchen',
+  licenseLink: 'Lizenzen und Preise bei der FWC',
+  boatingLink: 'Zum befristeten Bootszertifikat',
   tipsTitle: 'Gut zu wissen',
   tipsSub: 'Reisezeit, Parken, Sicherheit, Trinkgeld und Regeln',
   toursHeading2: 'Touren, Geschichte & Tipps',
@@ -461,12 +492,24 @@ export const DE_PLACES: Record<string, Text> = {
     name: 'Bootsverleih im Naples Bay Resort',
     area: 'Naples Bay, bei Tin City',
     blurb: 'Boote, um die Naples Bay selbst zu erkunden, dazu Kajaks, Paddleboards und Fahrräder.',
-    tip: 'Sich vom Personal die Langsamfahrzonen und den Weg nach Keewaydin auf der Karte zeigen lassen. In Florida brauchen alle ab Jahrgang 1988 einen Bootsführerschein, den man beim Verleih als Kurztest machen kann.',
+    tip: 'Sich vom Personal die Langsamfahrzonen und den Weg nach Keewaydin auf der Karte zeigen lassen. Wer fährt, muss mindestens 25 sein. Ab Jahrgang 1988 braucht man zusätzlich einen Bootssicherheitsausweis oder das befristete Online-Zertifikat.',
   },
   'port-o-call': {
     area: 'East Naples, an der Naples Bay',
     blurb: 'Verleih von Ponton- und Deckbooten, Jetskis gibt es nebenan.',
-    tip: 'Pontonboote sind für Familien am einfachsten. Kühlbox packen und zu den Sandbänken fahren.',
+    tip: 'Pontonboote sind für Familien am einfachsten. Preise ab etwa 274 Dollar für 2 Stunden plus Benzin und Steuer. Wer fährt, muss mindestens 26 sein, und die Boote bleiben in der Bucht.',
+  },
+  'rose-marina': {
+    blurb: 'Pontonboote für 7 oder 10 Personen, dazu Deck- und Offshore-Boote, für einen halben oder ganzen Tag.',
+    tip: 'Ein ganzer Tag sind 7 Stunden, ein halber 4. Wer fährt, muss mindestens 25 sein.',
+  },
+  'dolphin-cove': {
+    blurb: 'Ponton-, Angel- und Deckboote für einen halben Tag, einen ganzen Tag oder mehrere Tage.',
+    tip: 'Eine gute Wahl, wenn Sie das Boot länger als einen Tag möchten.',
+  },
+  'gator-boat-rentals': {
+    blurb: 'Pontonboote für bis zu 12 Personen und kleine Boote für 4.',
+    tip: 'Sie wohnen am Wasser? Das Boot wird auch an Ihren Steg gebracht.',
   },
   'naples-outfitters': {
     blurb: 'Verleih von Kajaks und Paddleboards für Touren in der Bucht und den Mangroven.',
@@ -1373,8 +1416,6 @@ export const DE_FISH: Record<string, { name: string; season: string; text: strin
 export const DE_FISHING_RULES = {
   title: 'Vor dem Angeln',
   points: [
-    'Auf einem lizenzierten Angelcharter deckt die Lizenz des Bootes Sie mit ab.',
-    'Wer selbst angelt, braucht als Besucher eine Salzwasser-Angellizenz für Florida: 17 Dollar für 3 Tage, 30 Dollar für 7 Tage oder 47 Dollar für ein Jahr (FWC, 2026).',
     'Snook dürfen an der Golfküste vom 1. Dezember bis Ende Februar nur gefangen und wieder freigelassen werden.',
     'Tarpone werden freigelassen, außer man kauft eine spezielle Marke. Goliath-Zackenbarsche müssen freigelassen werden.',
     'Mindestmaße, Fangmengen und Schonzeiten ändern sich oft. Vor dem Mitnehmen in der kostenlosen App „Fish Rules“ oder auf myfwc.com nachsehen.',
@@ -1403,7 +1444,7 @@ export const DE_TIPS: Record<string, { title: string; text: string }> = {
   },
   parking: {
     title: 'Parken am Strand',
-    text: 'Besucher zahlen fürs Parken am Strand. Am Naples Beach kosten Parkuhren etwa 3 Dollar pro Stunde, im Lowdermilk Park etwa 2,50 Dollar pro Stunde, an County-Stränden wie Vanderbilt, Clam Pass und Barefoot Beach etwa 8 Dollar pro Tag. Der Delnor-Wiggins State Park kostet 6 Dollar pro Auto. Viele Automaten nehmen nur Karte. In der Saison vor 10 Uhr kommen.',
+    text: 'Besucher zahlen fürs Parken am Strand. An den Stränden der Stadt Naples kosten Parkuhren etwa 5 Dollar pro Stunde. County-Strände wie Vanderbilt, Clam Pass und Barefoot Beach kosten 10 Dollar pro Tag. Der Delnor-Wiggins State Park kostet 6 Dollar pro Auto. Einige Strandzugänge sind nur für Autos mit Genehmigung, das Bußgeld beträgt etwa 100 Dollar, also auf die Schilder achten. Zum Bezahlen Karte und Handy mitnehmen. In der Saison vor 10 Uhr kommen.',
   },
   'getting-around': {
     title: 'Anreise und Unterwegs',
@@ -1527,4 +1568,176 @@ export const DE_ITINERARIES: Record<
       { time: 'Sonnenuntergang', text: 'Zum Schluss nach Clam Pass, über den Mangrovensteg zum Strand.' },
     ],
   },
+};
+
+export const DE_PARKING: Record<string, { name: string; price: string; text: string }> = {
+  'garage-4th': {
+    name: 'Parkhaus 8th Street / 4th Avenue South',
+    price: 'Kostenlos',
+    text: 'Das nächste Parkhaus zur Mitte der Fifth Avenue South. Einfahrt von der 8th Street South oder der 4th Avenue South.',
+  },
+  'garage-6th': {
+    name: 'Parkhaus 8th Street / 6th Avenue South',
+    price: 'Kostenlos',
+    text: 'Einen Block südlich der Fifth Avenue South, nahe Cambier Park. Eine gute Alternative, wenn das Parkhaus an der 4th Avenue voll ist.',
+  },
+  'garage-1st': {
+    name: 'Parkhaus 1st Avenue South',
+    price: 'Kostenlos',
+    text: 'Das neueste Parkhaus der Stadt, 2025 gegenüber vom Gulfshore Playhouse eröffnet. Ideal für den Design District. Einfahrt von der 1st Avenue South oder der 12th Street South.',
+  },
+  'city-dock': {
+    name: 'City Dock und Crayton Cove',
+    price: 'Kostenlos',
+    text: 'Kostenlos, sofern kein Schild etwas anderes sagt. Der Ausweichparkplatz liegt an der Ecke 8th Street South und Broad Avenue South.',
+  },
+  lowdermilk: {
+    name: 'Lowdermilk Park',
+    price: '6 $ pro Stunde',
+    text: 'Ein Strandpark mit Duschen und Imbiss. Geöffnet von 5 bis 23 Uhr.',
+  },
+  pier: {
+    name: 'Naples Pier, 12th Avenue South',
+    price: '5 $ pro Stunde',
+    text: 'Der Pier ist wegen des Neubaus geschlossen, und am Parkplatz gibt es nur wenige Plätze. Besser an der 13th oder 14th Avenue South versuchen.',
+  },
+  'beach-ends-south': {
+    name: 'Strandzugänge in Old Naples',
+    price: '5 $ pro Stunde',
+    text: 'Besucher können die Plätze mit Parkuhr an der 5th, 8th, 13th und 14th Avenue South und an der Broad Avenue South nutzen. Die meisten anderen Avenues sind nur mit Genehmigung erlaubt.',
+  },
+  'beach-ends-north': {
+    name: 'Strandzugänge nördlich der Innenstadt',
+    price: '5 $ pro Stunde',
+    text: 'Besucher können die Plätze mit Parkuhr an der 8th Avenue North, Via Miramar, am Vedado Way, Horizon Way und Seagate Drive nutzen.',
+  },
+  vanderbilt: {
+    name: 'Parkhaus Vanderbilt Beach',
+    price: '10 $ pro Tag',
+    text: 'Das Parkhaus ist nur einen kurzen Fußweg vom Strand entfernt und in der Saison schnell voll.',
+  },
+  'clam-pass': {
+    name: 'Clam Pass Park',
+    price: '10 $ pro Tag',
+    text: 'Zum Strand geht es über einen gut einen Kilometer langen Holzsteg oder mit der kostenlosen Bahn.',
+  },
+  conner: {
+    name: 'Conner Park',
+    price: '10 $ pro Tag',
+    text: 'Etwa 158 Plätze, zu Fuß vom Strand bei Delnor-Wiggins. Eine gute Alternative, wenn Vanderbilt voll ist.',
+  },
+  'delnor-wiggins': {
+    name: 'Delnor-Wiggins Pass State Park',
+    price: '6 $ pro Auto',
+    text: 'Ein State Park mit eigener Gebühr: Die Zahlung für County-Strände gilt hier nicht. Geöffnet von 8 Uhr bis Sonnenuntergang. Die Toiletten sind provisorisch, Trinkwasser gibt es nicht.',
+  },
+  barefoot: {
+    name: 'Barefoot Beach Preserve',
+    price: '10 $ pro Tag',
+    text: 'Der nördlichste Strand, mit einem rund 1,6 km langen Naturpfad. Die Toiletten sind mobil.',
+  },
+  tigertail: {
+    name: 'Tigertail Beach, Marco Island',
+    price: '10 $ pro Tag',
+    text: 'Etwa 200 Plätze, einer der größeren Strandparkplätze.',
+  },
+  'south-marco': {
+    name: 'South Marco Beach',
+    price: '10 $ pro Tag',
+    text: 'Etwa 70 Plätze an der Swallow Avenue, geöffnet von Sonnenaufgang bis Sonnenuntergang.',
+  },
+};
+
+export const DE_FISHING_LICENSE = {
+  title: 'So bekommen Sie eine Angellizenz',
+  points: [
+    'Auf einem lizenzierten Angelcharter sind Sie über das Boot abgedeckt und brauchen keine eigene Lizenz.',
+    'Wer selbst angelt, braucht ab 16 Jahren eine Lizenz, auch vom Strand aus und auch, wenn jeder Fisch wieder freigelassen wird. Kinder unter 16 angeln ohne Lizenz.',
+    'Preise für Besucher: 17 Dollar für 3 Tage, 30 Dollar für 7 Tage oder 47 Dollar für ein Jahr. Salz- und Süßwasser sind getrennte Lizenzen zum gleichen Preis. Für den Lake Trafford braucht man die Süßwasserlizenz.',
+    'Die Lizenzen für 3 und 7 Tage gibt es nur persönlich: in einem Büro des County Tax Collector (Hauptbüro: 3291 Tamiami Trail East, Naples) oder in Geschäften, die Lizenzen verkaufen, zum Beispiel Walmart.',
+    'Die Jahreslizenz gibt es auch online auf GoOutdoorsFlorida.com, in der App „Fish|Hunt FL“ oder telefonisch unter 888-347-4356. Dazu kommt eine kleine Bearbeitungsgebühr.',
+    'Manche öffentlichen Piers haben eine Lizenz, die alle Angler dort abdeckt. Der Naples Pier ist wegen des Neubaus geschlossen.',
+    'Wer einen Snook behalten möchte, braucht zusätzlich eine Snook-Genehmigung für 10 Dollar. Für Rifffische von einem privaten oder gemieteten Boot kommt die kostenlose Anmeldung als „State Reef Fish Angler“ dazu.',
+  ],
+};
+
+export const DE_BOATING = {
+  title: 'Boot mieten: So funktioniert es',
+  points: [
+    'Laut Gesetz muss man 18 sein, um ein Motorboot zu mieten. Die meisten Verleiher hier verlangen aber ein Mindestalter von 25 oder 26 Jahren. Lichtbildausweis und Kreditkarte mitbringen.',
+    'Am oder nach dem 1. Januar 1988 geboren? Dann brauchen Sie für Boote ab 10 PS einen Bootssicherheitsausweis. Ein Ausweis aus einem anderen US-Bundesstaat gilt, wenn er von NASBLA anerkannt ist.',
+    'Kein Ausweis? Vorher online den Test für das befristete Florida-Zertifikat machen. Er kostet etwa 8 bis 13 Dollar, hat 25 Fragen (auf Englisch) und gilt 90 Tage. Zusammen mit dem Lichtbildausweis mitbringen.',
+    'Der Verleih muss Ihnen das Boot vor der Abfahrt erklären. Fragen Sie nach einer Karte, den Langsamfahrzonen und den flachen Stellen.',
+    'Benzin und Steuer kommen meist dazu. Ein Pontonboot kostet etwa 275 Dollar für 2 Stunden und 375 Dollar für 4 Stunden.',
+    'Viele Mietboote müssen in den Buchten bleiben und dürfen nicht hinaus auf den Golf. Vor der Routenplanung nachfragen.',
+    'Kinder unter 6 Jahren müssen auf fahrenden Booten unter 26 Fuß (8 m) eine Schwimmweste tragen. Jetskis darf man ab 14 fahren und ab 18 mieten.',
+    'Alkohol am Steuer ist auch auf dem Boot verboten.',
+    'Für Kajaks und Paddleboards braucht man keinen Ausweis.',
+  ],
+};
+
+/** Keyed by the ids in src/data/placeParking.ts */
+export const DE_PARKING_NOTES: Record<string, string> = {
+  fifth: 'Kostenlose städtische Parkhäuser an der 8th Street South, Ecke 4th und Ecke 6th Avenue South.',
+  third: 'Am Straßenrand und auf den öffentlichen Parkplätzen rund um die Third Street South. In der Saison und an Markt-Samstagen früh voll.',
+  design: 'Kostenloses städtisches Parkhaus an der 1st Avenue South, gegenüber vom Gulfshore Playhouse.',
+  dock: 'Am City Dock kostenlos, sofern kein Schild etwas anderes sagt. Ausweichparkplatz an der Ecke 8th Street South und Broad Avenue South.',
+  waterside: 'Viele Parkplätze und kostenloser Parkservice am Haupteingang.',
+  artis: 'Auf dem Gelände oder auf den Ebenen 3 bis 5 im Parkhaus der Waterside Shops. An Vorstellungsabenden fährt von dort ein kostenloser Shuttle.',
+  garden: 'Kostenlos, bei Festen und Abendveranstaltungen aber knapp. Früh kommen.',
+  zoo: 'Kostenlose Parkplätze am Zoo.',
+  'state-park': 'Parken ist im Eintritt zum State Park enthalten, 5 $ pro Auto.',
+  sanibel: 'Städtische Strandparkplätze kosten 5 $ pro Stunde, bezahlt wird mit dem Handy.',
+  'dog-beach': 'Kostenlose Parkplätze.',
+};
+
+/** Keyed by the ids in src/data/lingo.ts. The English word itself stays. */
+export const DE_LINGO: Record<string, string> = {
+  snowbird: 'Menschen, die den Winter hier verbringen und im Frühjahr zurück in den Norden ziehen. Am Strand ist wohl jeder zweite Nachbar einer.',
+  swfl: 'Southwest Florida: Naples, Marco Island, Bonita Springs, Fort Myers und die Inseln. Nicht zu verwechseln mit „SoFlo“.',
+  '239': 'Die örtliche Telefonvorwahl, auch ein Spitzname für die Region.',
+  lanai: 'Eine überdachte Terrasse, meist mit Fliegengitter. Hat Ihre Unterkunft eine, gehört das Frühstück dorthin.',
+  'old-florida': 'Das Florida vor den Hochhäusern: Fischlokale, Blechdächer, Schotterwege. Für ein Restaurant ein großes Lob.',
+  'swamp-buggy': 'Ein selbst gebautes Fahrzeug mit riesigen Rädern für die Fahrt durch den Sumpf. In Naples wurde es berühmt, und Rennen gibt es bis heute.',
+  'soflo': 'Südflorida, also die Seite von Miami, Fort Lauderdale und Palm Beach. Naples liegt nah dran, aber hier sagt man Southwest Florida.',
+  'cuban-spanish': 'Kubanisches Spanisch, das man vor allem Richtung Miami hört. „Oye“ heißt „hey“, „acere“ heißt „Kumpel“ und „dale“ heißt „los“ oder „beeil dich“.',
+  'florida-bath': 'Ein Sprung in den Pool statt einer Dusche. Meist ein Scherz. Vor einem Gemeinschaftspool bitte trotzdem duschen.',
+  'hurricane-party': 'Ein Treffen, während ein Sturm aufzieht. Meist ein Scherz. Wenn die Behörden zur Evakuierung aufrufen, bitte sofort fahren.',
+  'season': 'Die vollen Monate, etwa Januar bis April. „In season“ heißt: Tisch früh reservieren und für jede Fahrt mehr Zeit einplanen.',
+  'season-manners': 'Geduld haben. Straßen, Strandparkplätze und Restaurants sind voll, und das Personal hat viel zu tun. Früh an den Strand, früh oder spät essen und einen Tisch absagen, den man nicht braucht.',
+  'off-season': 'Sommer und Frühherbst. Weniger Verkehr, ruhigere Strände und leichter freie Tische. Dafür ist es heiß und gewittrig, und manche Lokale verkürzen die Öffnungszeiten oder schließen eine Weile. Vorher anrufen.',
+  'sun-shower': 'Regen bei Sonnenschein. Wenn jemand mit den Schultern zuckt und „It’ll pass“ sagt, einfach ein paar Minuten warten. Bei Donner aber raus aus dem Wasser und ins Haus.',
+  'old-naples': 'Die ursprüngliche Innenstadt am Strand, rund um den Pier, die Fifth Avenue South und die Third Street South. Eine offizielle Grenze gibt es nicht, jeder zieht sie etwas anders.',
+  'collier-951': 'Eine Straße, zwei Namen. Sie führt von Marco Island nach Norden, an der I-75 vorbei bis zur Immokalee Road. In Wegbeschreibungen taucht oft nur die Nummer auf.',
+  'immokalee-road': 'Die große Ost-West-Straße in North Naples. In Strandnähe heißt dieselbe Straße 111th Avenue North. Morgens und am späten Nachmittag mehr Zeit einplanen.',
+  'the-estates': 'Golden Gate Estates, die waldige Gegend mit großen Grundstücken östlich der Stadt. Nicht zu verwechseln mit Golden Gate City gleich daneben.',
+  'turnpike': 'Florida’s Turnpike, die Mautstraße zwischen der Region Miami und Zentralflorida. Nach Naples führt sie nicht. Von hier nimmt man die I-75.',
+  'palmetto-bug': 'Der höfliche Name für eine sehr große Kakerlake. Sie leben im warmen Klima draußen und verirren sich manchmal ins Haus, auch in guten Hotels.',
+  'skunk-ape': 'Der Bigfoot der Everglades, benannt nach seinem üblen Geruch. Bewiesen hat ihn niemand, aber sein „Forschungszentrum“ samt Souvenirladen steht in Ochopee am Tamiami Trail.',
+  'backcountry': 'Die geschützten Buchten, Wasserläufe und Mangroveninseln hinter der Küste, etwa die Ten Thousand Islands. Ruhiges Wasser, gutes Angeln, aber man verirrt sich leicht. Beim ersten Mal mit Guide fahren.',
+  'flats': 'Weite, sehr flache Bereiche über Sand, Schlamm oder Seegras. Gut für Redfish und Trout, schlecht für Propeller. Bei Niedrigwasser sitzt man dort schnell fest.',
+  'oyster-bar': 'An Land ein Lokal. Auf dem Wasser eine Bank aus messerscharfen Muscheln, die Füße und Boote beschädigt. Fische lieben sie, Angler deshalb auch.',
+  'pass': 'Eine Durchfahrt zwischen Inseln, die Bucht und Golf verbindet, zum Beispiel Gordon Pass oder Wiggins Pass. Die Strömung kann stark sein, dort nicht schwimmen.',
+  'slot': 'Der Größenbereich, in dem man einen Fisch behalten darf. Ist er zu klein oder zu groß, kommt er zurück ins Wasser.',
+  'slam': 'Mehrere bestimmte Fischarten an einem Tag, meist Snook, Redfish und Trout. Kommt ein Tarpon dazu, ist es ein „Grand Slam“.',
+  'the-trail': 'Die US-41, der Tamiami Trail. Der Name verbindet Tampa und Miami, die beiden Städte an seinen Enden. Viele sagen auch einfach „41“.',
+  'alligator-alley': 'Der mautpflichtige Teil der I-75, der quer durch die Everglades Richtung Fort Lauderdale führt. Vorher volltanken.',
+  'fifth-third': 'Fifth Avenue South und Third Street South, die beiden wichtigsten Straßen zum Einkaufen und Essen in der Innenstadt.',
+  rsw: 'Der Flughafen Southwest Florida International in Fort Myers. RSW ist das Flughafenkürzel, den vollen Namen benutzt niemand.',
+  immokalee: 'Ein Ort im Landesinneren, der von der Landwirtschaft lebt, und der Name der langen Straße in North Naples, die dorthin führt.',
+  keewaydin: 'Die lange Insel südlich von Naples, die man nur mit dem Boot erreicht.',
+  'river-of-grass': 'Die Everglades. Sie sehen aus wie eine Wiese, sind aber ein breiter, flacher Fluss, der sehr langsam fließt.',
+  'no-see-ums': 'Beißende Insekten, so klein, dass man sie kaum sieht. Am schlimmsten bei Windstille rund um Sonnenauf- und -untergang. Mückenspray mitnehmen.',
+  'love-bugs': 'Kleine schwarze Fliegen mit rotem Fleck hinter dem Kopf, die paarweise umherschweben, vor allem im April und Mai und wieder im August und September. Sie beißen nicht. Am selben Tag vom Auto waschen, sonst können sie dem Lack schaden.',
+  'red-tide': 'Eine natürliche Algenblüte im Golf, die Fische töten und Menschen zum Husten bringen kann. Vor der Fahrt zum Strand die aktuelle Lage prüfen.',
+  gator: 'Ein Alligator. In jedem Teich, Kanal oder Golfplatzsee kann einer sein. Viel Abstand halten, Hunde fernhalten und niemals füttern.',
+  chickee: 'Eine offene Hütte mit Palmblattdach, eine Bauweise der Seminolen und Miccosukee. Viele Strand- und Hafenbars sitzen unter einer.',
+  'beach-end': 'Die Stelle, an der eine Avenue in Naples am Sand endet. So beschreiben Einheimische den Weg: „Wir treffen uns am Beach End der 8th Avenue South.“',
+  'stingray-shuffle': 'Beim Hineingehen ins Wasser die Füße über den Sand schieben. Stechrochen spüren das und schwimmen weg, bevor man auf sie tritt.',
+  'sanibel-stoop': 'Die gebückte Haltung beim Muschelsuchen. Auf Captiva heißt sie „Captiva crouch“.',
+  'green-flash': 'Ein kurzer grüner Lichtblitz, wenn die Sonne an einem sehr klaren Abend im Golf versinkt. Manche warten Jahre darauf.',
+  'no-wake': 'So langsam fahren, dass das Boot keine Wellen macht. Schilder zeigen diese Zonen an, oft zum Schutz der Seekühe.',
+  'stone-crab-season': '15. Oktober bis 1. Mai, dann gibt es frische Scheren der Steinkrabbe. Die Fischer nehmen eine Schere und setzen die Krabbe zurück, und die Schere wächst nach.',
+  'pub-sub': 'Ein frisch belegtes Sandwich von der Theke bei Publix, dem Supermarkt vor Ort. Der Klassiker für ein günstiges Mittagessen am Strand.',
+  'square-grouper': 'Kein Fisch, sondern der alte Scherzname für Marihuana-Ballen, die Schmuggler in den Golf warfen. Die ganze Geschichte steht bei uns unter Geschichte.',
 };
