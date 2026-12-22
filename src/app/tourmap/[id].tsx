@@ -52,6 +52,7 @@ export default function TourMap() {
   const run = useRef(0);
   const mounted = useRef(true);
   const resume = useRef(false);
+  const asking = useRef(false);
   const speaking = useRef(false);
   const announced = useRef<Set<number>>(new Set());
 
@@ -71,7 +72,13 @@ export default function TourMap() {
   }, [readAloud]);
 
   /** The visitor picked a stop themselves: show it without auto-playing. */
+  const shown = useRef(1);
+  useEffect(() => {
+    shown.current = selected;
+  }, [selected]);
   const choose = useCallback((n: number) => {
+    // Tapping the stop already on screen leaves its story playing.
+    if (n === shown.current) return;
     setAutoPlay(null);
     setSelected(n);
   }, []);
@@ -222,14 +229,25 @@ export default function TourMap() {
 
   const start = useCallback(async () => {
     const token = ++run.current;
-    const stale = () => token !== run.current || !mounted.current || AppState.currentState !== 'active';
+    const gone = () => token !== run.current || !mounted.current;
+    const stale = () => gone() || AppState.currentState !== 'active';
     setNotice(null);
     watch.current?.remove();
     watch.current = null;
+    // Android's permission dialog briefly sends the app to the background.
+    // While it's up, the AppState listener must not treat that as leaving.
+    asking.current = true;
     const perm = await Location.requestForegroundPermissionsAsync().catch(() => null);
-    if (stale()) return;
+    asking.current = false;
+    if (gone()) return;
     if (!perm || perm.status !== 'granted') {
       setNotice('denied');
+      return;
+    }
+    // Granted, but the app hasn't come back to the foreground yet:
+    // the "active" event will start tracking.
+    if (AppState.currentState !== 'active') {
+      resume.current = true;
       return;
     }
     const on = await Location.hasServicesEnabledAsync().catch(() => true);
@@ -270,6 +288,8 @@ export default function TourMap() {
         }
         return;
       }
+      // The permission dialog itself; nothing is being tracked yet.
+      if (asking.current) return;
       if (watch.current) resume.current = true;
       stop();
       quiet();
@@ -402,7 +422,7 @@ export default function TourMap() {
           <Text style={styles.what}>{current.what}</Text>
           {narration ? (
             <StopNarration
-              key={`${tour.id}-${selected}-${lang}`}
+              key={`${tour.id}-${selected}-${lang}-${autoPlay === selected ? 'auto' : 'tap'}`}
               narration={narration}
               stopName={current.name}
               autoPlay={autoPlay === selected}

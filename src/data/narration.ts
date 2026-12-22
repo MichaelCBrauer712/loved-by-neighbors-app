@@ -98,6 +98,96 @@ const NARRATION: Record<string, Record<Lang, Narration>> = {
       text: 'Sie sind vom Golf zur Bucht gelaufen, und das hier ist Crayton Cove. Früher nannte man es Back Bay, einen geschützten Hafen, in dem Boote schlechtes Wetter abwarten konnten. Benannt ist es nach Ed Crayton, einem Bauunternehmer und dem ersten Präsidenten des Stadtrats. Am City Dock legen bis heute die Angelboote an. Wenn Sie zur richtigen Stunde kommen, sehen Sie den Fang des Tages. Das Restaurant The Dock bewirtet hier seit 1976 seine Gäste. Das war unser Rundgang, von der Hauptstraße zum Strand und zur Bucht. Danke, dass Sie mit uns gegangen sind. Und jetzt gehen Sie etwas essen.',
     },
   },
+  'real-naples-drive-1': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-1-en.mp3'),
+      text: "Welcome to the real Naples. We start on Bayshore Drive in East Naples. Not long ago this was a forgotten stretch of road that most visitors drove straight past. Then artists and neighbors moved in. Today the walls are covered in murals, and small galleries and local hangouts line the street. If you haven't had breakfast, this is a good place for it. Park, stretch your legs, and walk a few blocks of murals before we head to the bay.",
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-1-de.mp3'),
+      text: 'Willkommen im echten Naples. Wir beginnen auf dem Bayshore Drive in East Naples. Vor nicht allzu langer Zeit war das eine vergessene Straße, an der die meisten Besucher einfach vorbeifuhren. Dann zogen Künstler und Nachbarn her. Heute sind die Wände voller Wandbilder, und kleine Galerien und Lokale reihen sich an der Straße. Wenn Sie noch nicht gefrühstückt haben, ist das hier ein guter Ort dafür. Parken Sie, vertreten Sie sich die Beine und gehen Sie ein paar Blocks an den Wandbildern entlang, bevor wir zur Bucht fahren.',
+    },
+  },
+  'real-naples-drive-2': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-2-en.mp3'),
+      text: "This is Tin City. These tin-roofed sheds go back to Naples' working-waterfront days, when fishermen brought their catch here to be cleaned and packed. Today the sheds hold shops and restaurants, and boat tours leave from the docks out back. Take a look at the bay. Long before the beach resorts, this water was how Naples made its living. Our next stop is just around the corner.",
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-2-de.mp3'),
+      text: 'Das ist Tin City. Diese Schuppen mit Blechdach stammen aus der Zeit, als Naples vom Wasser lebte und die Fischer ihren Fang hierher brachten, um ihn zu säubern und zu verpacken. Heute sind darin Geschäfte und Restaurants, und hinten an den Stegen starten Bootstouren. Schauen Sie auf die Bucht. Lange vor den Strandhotels verdiente Naples hier sein Geld. Die nächste Station ist gleich um die Ecke.',
+    },
+  },
+  'real-naples-drive-3': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-3-en.mp3'),
+      text: 'Here is the Naples Depot. When it opened in 1927, the railroad had finally reached Naples, and the little town was no longer cut off from the rest of Florida. Before the trains, most people came by boat, and the roads were few and rough. The depot is now a free history museum. From here, we drive east on the Tamiami Trail.',
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-3-de.mp3'),
+      text: 'Hier ist das Naples Depot. Als es 1927 eröffnete, hatte die Eisenbahn Naples endlich erreicht, und das kleine Städtchen war nicht mehr vom Rest Floridas abgeschnitten. Vor den Zügen kamen die meisten Menschen mit dem Boot, und Straßen gab es kaum. Heute ist der Bahnhof ein Geschichtsmuseum mit freiem Eintritt. Von hier fahren wir auf dem Tamiami Trail nach Osten.',
+    },
+  },
+  'real-naples-drive-4': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-4-en.mp3'),
+      text: 'Welcome to the Collier Museum at Government Center. In 1962, after Hurricane Donna, the county government moved here from Everglades City, and this became the heart of Collier County. The museum grounds hold five acres of history: a logging locomotive, a Sherman tank, swamp buggies, a Seminole village and restored old Naples cottages, all set in a native plant garden. It is free, Tuesday to Saturday. Next, we leave the city behind and head out to the Estates.',
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-4-de.mp3'),
+      text: 'Willkommen im Collier Museum am Government Center. 1962, nach dem Hurrikan Donna, zog die Kreisverwaltung von Everglades City hierher, und dieser Ort wurde zum Herzen von Collier County. Auf rund zwei Hektar Museumsgelände finden Sie eine Holzfäller-Lokomotive, einen Sherman-Panzer, Swamp Buggys, ein Seminolendorf und restaurierte alte Häuschen aus Naples, alles in einem Garten mit heimischen Pflanzen. Der Eintritt ist frei, Dienstag bis Samstag. Als Nächstes lassen wir die Stadt hinter uns und fahren hinaus in die Estates.',
+    },
+  },
+  'real-naples-drive-5': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-5-en.mp3'),
+      text: 'You are now in Golden Gate Estates. Big wooded lots, horses, and dirt side roads. Many of our Neighbors members live out here, and it feels nothing like the beach side of town. Keep your speed down on the side roads. Deer and wild turkeys cross here, and you may even pass a Florida panther crossing sign. Next is a long drive south, to a machine that helped build the road we are about to take.',
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-5-de.mp3'),
+      text: 'Sie sind jetzt in Golden Gate Estates. Große bewaldete Grundstücke, Pferde und Schotterstraßen. Viele Mitglieder unserer Neighbors-Gruppen wohnen hier draußen, und es fühlt sich ganz anders an als die Strandseite der Stadt. Fahren Sie auf den Nebenstraßen langsam. Hier kreuzen Rehe und wilde Truthähne, und vielleicht sehen Sie sogar ein Warnschild für den Florida-Panther. Jetzt folgt eine lange Fahrt nach Süden, zu einer Maschine, die die Straße mitgebaut hat, auf der wir gleich fahren.',
+    },
+  },
+  'real-naples-drive-6': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-6-en.mp3'),
+      text: 'This strange machine is the Bay City Walking Dredge, built in 1924. It really did walk, on four big feet, across the wet ground of the swamp. As it moved, its bucket dug a canal and piled up the dirt that became the Tamiami Trail. Two operators ran it in 10-hour shifts, six days a week. It is the last one of its kind, and a national engineering landmark. When you are ready, we follow the road it built, east into the Everglades.',
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-6-de.mp3'),
+      text: 'Diese seltsame Maschine ist der Bay City Walking Dredge, gebaut 1924. Er konnte wirklich laufen, auf vier großen Füßen, über den nassen Boden des Sumpfes. Dabei grub seine Schaufel einen Kanal und schüttete die Erde auf, aus der der Tamiami Trail wurde. Zwei Männer bedienten ihn in Zehn-Stunden-Schichten, sechs Tage die Woche. Er ist der letzte seiner Art und ein nationales Technikdenkmal. Wenn Sie so weit sind, folgen wir der Straße, die er gebaut hat, nach Osten in die Everglades.',
+    },
+  },
+  'real-naples-drive-7': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-7-en.mp3'),
+      text: 'This is the Tamiami Trail, named for the two cities it joins, Tampa and Miami. Work began in 1915, the money ran out, and Barron Collier paid to push it through the swamp. It finally opened in 1928. Out the window you will see cypress swamp and sawgrass, with a canal right beside the road. Watch it for alligators and wading birds. If you want to stop, use only the marked pull-offs. The shoulders are narrow.',
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-7-de.mp3'),
+      text: 'Das ist der Tamiami Trail, benannt nach den beiden Städten, die er verbindet: Tampa und Miami. Der Bau begann 1915, dann ging das Geld aus, und Barron Collier bezahlte den Weiterbau durch den Sumpf. Eröffnet wurde er erst 1928. Draußen sehen Sie Zypressensumpf und Sägegras, mit einem Kanal direkt neben der Straße. Halten Sie dort Ausschau nach Alligatoren und Watvögeln. Wenn Sie anhalten möchten, dann nur an den markierten Haltebuchten. Der Seitenstreifen ist schmal.',
+    },
+  },
+  'real-naples-drive-8': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-8-en.mp3'),
+      text: 'Look for a tiny white shed by the side of the road. That is the Ochopee Post Office, the smallest post office in the United States. It still sells stamps and handles real mail. Buy a postcard and mail it from here. It makes a great souvenir. Our last stop is back to the west, then south, to the edge of the Ten Thousand Islands.',
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-8-de.mp3'),
+      text: 'Halten Sie Ausschau nach einem winzigen weißen Häuschen am Straßenrand. Das ist das Postamt von Ochopee, das kleinste Postamt der Vereinigten Staaten. Hier werden noch heute Briefmarken verkauft und echte Post verschickt. Kaufen Sie eine Postkarte und schicken Sie sie von hier ab. Das ist ein tolles Andenken. Unsere letzte Station liegt ein Stück zurück nach Westen und dann nach Süden, am Rand der Ten Thousand Islands.',
+    },
+  },
+  'real-naples-drive-9': {
+    en: {
+      audio: require('../../assets/audio/real-naples-drive-9-en.mp3'),
+      text: "Welcome to Everglades City, a fishing town at the edge of the Ten Thousand Islands. Hard to believe, but this was once the county seat. The 1928 courthouse still stands, and Barron Collier's old laundry from 1927 is now the Museum of the Everglades. The government left after Hurricane Donna, and the town went back to fishing. Cross the causeway to Chokoloskee to see the Smallwood Store, a trading post since 1906. And if it is stone crab season, try them fresh. Thanks for taking the drive.",
+    },
+    de: {
+      audio: require('../../assets/audio/real-naples-drive-9-de.mp3'),
+      text: 'Willkommen in Everglades City, einem Fischerort am Rand der Ten Thousand Islands. Kaum zu glauben, aber hier war einst der Sitz der Kreisverwaltung. Das Gerichtsgebäude von 1928 steht noch, und Barron Colliers alte Wäscherei von 1927 ist heute das Museum of the Everglades. Nach dem Hurrikan Donna zog die Verwaltung fort, und der Ort wurde wieder ein Fischerdorf. Fahren Sie über den Damm nach Chokoloskee zum Smallwood Store, einem Handelsposten seit 1906. Und wenn gerade Steinkrabben-Saison ist, probieren Sie sie frisch. Danke, dass Sie mitgefahren sind.',
+    },
+  },
 };
 
 export const narrationFor = (stopId: string, lang: Lang): Narration | undefined => NARRATION[stopId]?.[lang];
