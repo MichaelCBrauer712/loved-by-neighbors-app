@@ -1403,7 +1403,7 @@ export const DE_TIPS: Record<string, { title: string; text: string }> = {
   },
   parking: {
     title: 'Parken am Strand',
-    text: 'Besucher zahlen fürs Parken am Strand. Am Naples Beach kosten Parkuhren etwa 3 Dollar pro Stunde, im Lowdermilk Park etwa 2,50 Dollar pro Stunde, an County-Stränden wie Vanderbilt, Clam Pass und Barefoot Beach etwa 8 Dollar pro Tag. Der Delnor-Wiggins State Park kostet 6 Dollar pro Auto. Viele Automaten nehmen nur Karte. In der Saison vor 10 Uhr kommen.',
+    text: 'Besucher zahlen fürs Parken am Strand. An den Stränden der Stadt Naples kosten Parkuhren etwa 5 Dollar pro Stunde. County-Strände wie Vanderbilt, Clam Pass und Barefoot Beach kosten 10 Dollar pro Tag. Der Delnor-Wiggins State Park kostet 6 Dollar pro Auto. Einige Strandzugänge sind nur für Autos mit Genehmigung, das Bußgeld beträgt etwa 100 Dollar, also auf die Schilder achten. Zum Bezahlen Karte und Handy mitnehmen. In der Saison vor 10 Uhr kommen.',
   },
   'getting-around': {
     title: 'Anreise und Unterwegs',
