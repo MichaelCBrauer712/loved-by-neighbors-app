@@ -1,16 +1,19 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { narrationFor } from '../data/narration';
 import type { TourStop } from '../data/tours';
 import { ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { colors, radius, space } from '../theme';
 import { GuidePhoto } from './GuidePhoto';
 import { openMap } from './PlaceCard';
+import { StopNarration } from './StopNarration';
 
 /** One numbered stop of a self-guided tour. */
 export function TourStopCard({ stop, number, photoId, showNext = true }: { stop: TourStop; number: number; photoId: string; showNext?: boolean }) {
   const { lang } = useLang();
   const t = ui(lang);
+  const narration = narrationFor(photoId, lang);
   const next = showNext ? stop.next : undefined;
   return (
     <View>
@@ -22,6 +25,7 @@ export function TourStopCard({ stop, number, photoId, showNext = true }: { stop:
           <GuidePhoto id={photoId} />
           <Text style={styles.name}>{stop.name}</Text>
           <Text style={styles.what}>{stop.what}</Text>
+          {narration ? <StopNarration key={`${photoId}-${lang}`} narration={narration} stopName={stop.name} /> : null}
           {stop.tip ? (
             <View style={styles.tip}>
               <Ionicons name="bulb-outline" size={16} color={colors.primary} />
