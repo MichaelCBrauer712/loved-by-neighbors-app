@@ -1,5 +1,8 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useCallback, useState } from 'react';
+import { View } from 'react-native';
+import { BrandSplash } from '../components/BrandSplash';
 import { DirectoryProvider } from '../data/DirectoryContext';
 import { LanguageProvider } from '../i18n/LanguageContext';
 import { ModeProvider } from '../mode/ModeContext';
@@ -8,7 +11,10 @@ import { VisitorPassProvider } from '../pass/VisitorPassProvider';
 import { colors } from '../theme';
 
 export default function RootLayout() {
+  const [splash, setSplash] = useState(true);
+  const done = useCallback(() => setSplash(false), []);
   return (
+    <View style={{ flex: 1 }}>
     <DirectoryProvider>
       <LanguageProvider>
       <ModeProvider>
@@ -48,5 +54,7 @@ export default function RootLayout() {
       </ModeProvider>
       </LanguageProvider>
     </DirectoryProvider>
+      {splash ? <BrandSplash onDone={done} /> : null}
+    </View>
   );
 }
