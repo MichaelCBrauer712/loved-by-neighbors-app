@@ -23,7 +23,7 @@ export const GROUP_LINKS: Record<string, string> = {
   'pelican-bay': 'https://www.facebook.com/groups/1808339350377960',
   'orangetree': 'https://www.facebook.com/groups/983467470985993',
   'vineyards': 'https://www.facebook.com/groups/1462701042474514',
-  'berkshire-lakes': 'https://www.facebook.com/groups/1109274675641109',
+  'berkshire-lakes': 'https://www.facebook.com/groups/1107274675641109',
   'vanderbilt-beach': 'https://www.facebook.com/groups/1777104181089783',
 };
 
