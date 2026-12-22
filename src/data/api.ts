@@ -24,6 +24,8 @@ interface RawBusiness {
   license_verified: boolean | null;
   booking_url?: string | null;
   cuisines?: string[] | null;
+  latitude?: number | null;
+  longitude?: number | null;
   business_areas: { area_id: number }[];
 }
 export interface RawDirectory {
@@ -33,7 +35,7 @@ export interface RawDirectory {
   fetchedAt: string;
 }
 
-const CACHE_KEY = 'lbn.directory.raw.v3';
+const CACHE_KEY = 'lbn.directory.raw.v4';
 export type DataSource = 'live' | 'cache' | 'snapshot';
 
 const GROUP_ICONS: Record<string, string> = {
@@ -75,7 +77,7 @@ async function fetchRaw(): Promise<RawDirectory> {
     get<RawCategory[]>('categories?select=id,name,group_name&order=name'),
     get<RawBusiness[]>(
       'businesses?select=id,slug,name,category_id,phone,website,recommendation_count,google_rating,' +
-        'google_review_count,plan,tags,years_in_business,license_verified,booking_url,cuisines,business_areas(area_id)' +
+        'google_review_count,plan,tags,years_in_business,license_verified,booking_url,cuisines,latitude,longitude,business_areas(area_id)' +
         '&published=eq.true&limit=2000',
     ),
   ]);
@@ -115,6 +117,8 @@ export function mapDirectory(raw: RawDirectory): Directory {
       // Book now is a paid-listing perk: only featured and sponsor plans show it.
       bookingUrl: b.plan && b.booking_url && /^https:\/\//i.test(b.booking_url) ? b.booking_url : undefined,
       cuisines: b.cuisines ?? [],
+      latitude: b.latitude ?? undefined,
+      longitude: b.longitude ?? undefined,
     };
   });
   return { areas, categories, businesses, groups: groupsForAreas(areas), plans: PLANS, fetchedAt: raw.fetchedAt };

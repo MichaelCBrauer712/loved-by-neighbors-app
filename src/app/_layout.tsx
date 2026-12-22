@@ -38,6 +38,7 @@ export default function RootLayout() {
         <Stack.Screen name="events" options={{ title: '' }} />
         <Stack.Screen name="deals" options={{ title: '' }} />
         <Stack.Screen name="stays" options={{ title: '' }} />
+        <Stack.Screen name="pinmap" options={{ title: '' }} />
       </Stack>
       </VisitorPassProvider>
       </SavedProvider>
