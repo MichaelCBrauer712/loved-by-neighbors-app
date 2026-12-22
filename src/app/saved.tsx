@@ -3,13 +3,14 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { BusinessCard } from '../components/BusinessCard';
 import { PlaceCard } from '../components/PlaceCard';
 import { useDirectory } from '../data/DirectoryContext';
+import { SAMPLE_PLACE_IDS } from '../data/sample';
 import { places, sections, ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { useVisitorPass } from '../pass/context';
 import { useSaved } from '../saved/SavedContext';
 import { colors, space } from '../theme';
 
-// Everything the person hearted: guide places (with a pass) and local businesses.
+// Everything the person hearted: guide places (without a pass, only sample ones) and local businesses.
 export default function Saved() {
   const { saved } = useSaved();
   const { lang } = useLang();
@@ -19,9 +20,8 @@ export default function Saved() {
   const allPlaces = places(lang);
   const sectionList = sections(lang);
 
-  const savedPlaces = pass.active
-    ? saved.flatMap((k) => (k.startsWith('place:') ? allPlaces.filter((p) => `place:${p.id}` === k) : []))
-    : [];
+  const openPlaces = pass.active ? allPlaces : allPlaces.filter((p) => SAMPLE_PLACE_IDS.includes(p.id));
+  const savedPlaces = saved.flatMap((k) => openPlaces.filter((p) => `place:${p.id}` === k));
   const savedBiz = saved.flatMap((k) =>
     k.startsWith('biz:') ? directory.businesses.filter((b) => `biz:${b.id}` === k) : [],
   );

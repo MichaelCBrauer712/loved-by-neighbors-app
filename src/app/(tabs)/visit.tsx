@@ -12,8 +12,8 @@ import { ModeSwitch } from '../../components/ModeSwitch';
 import { QuickLinks } from '../../components/QuickLinks';
 import { EmailSignup } from '../../components/EmailSignup';
 
-// Visiting Naples: a paid tourist guide. Fully locked until the visitor buys
-// the 30-day Naples Visitor Pass.
+// Visiting Naples: a paid tourist guide. Locked until the visitor buys
+// the 30-day Naples Visitor Pass, except the free sample (src/data/sample.ts).
 export default function Visit() {
   const pass = useVisitorPass();
   const { lang, setLang } = useLang();
@@ -59,6 +59,9 @@ export default function Visit() {
       ) : null}
 
       <View style={[styles.list, { paddingBottom: 0 }]}>
+        {!pass.active || pass.preview ? (
+          <Row icon="gift-outline" title={t.sampleTitle} sub={t.sampleSub} locked={false} onPress={() => router.push('/sample')} />
+        ) : null}
         <Row icon="search" title={t.searchTitle} sub={t.searchSub} locked={!pass.active} onPress={() => router.push('/search')} />
         <Row icon="heart-outline" title={t.savedTitle} sub={t.savedSub} locked={false} onPress={() => router.push('/saved')} />
       </View>

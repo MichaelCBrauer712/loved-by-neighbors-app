@@ -62,6 +62,8 @@ their next trip (a second pass adds 30 more days).
 - Neighbor votes: enter tallied counts in `src/data/votes.ts` (place id and
   number). Those places then show "Picked by 84 neighbors" and move to the top
   of Loved by Locals. Never enter a number that wasn't counted.
+- Free sample: `src/data/sample.ts` lists what anyone can see without a pass
+  (three tour stops and three local picks), shown on `src/app/sample.tsx`.
 - Purchase logic: `src/pass/`. Product ID: `naples_visitor_pass_30d`.
 - **Preview builds** (`--profile preview`) unlock the guide without paying, so
   you can check it on your phone. Production builds always require the pass.
