@@ -213,6 +213,7 @@ export const COORDS: Record<string, [number, number]> = {
   'rose-marina': [25.96268, -81.72832],
   'dolphin-cove': [25.97144, -81.72813],
   'gator-boat-rentals': [25.91275, -81.71885],
+  'nn-country-club': [26.26322, -81.80178],
   'jacks-bait-shack': [26.29011, -81.80033],
   'triad-seafood': [25.8639, -81.38777],
   'ridgway': [26.13064, -81.80216],

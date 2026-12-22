@@ -1274,6 +1274,11 @@ export const DE_PLACES: Record<string, Text> = {
     blurb: 'Unkomplizierte Fischbar im Viertel mit voller Bar, Terrasse und Fernsehern fürs Spiel, zu Preisen, die Einheimische mögen.',
     tip: 'Gut, um mit den Stammgästen ein Spiel zu schauen.',
   },
+  'nn-country-club': {
+    area: 'North Naples, am US-41',
+    blurb: 'Kein Golfclub, sondern eine günstige, gemütliche Kneipe im Viertel mit Billardtischen, Darts, vielen Fernsehern, Karaoke und an manchen Abenden Livemusik.',
+    tip: 'Einheimische kommen freitags zum Fischessen satt. Geöffnet bis etwa 2 Uhr.',
+  },
   'cracklin-jacks': {
     area: 'Golden Gate, östlich von Naples',
     blurb: 'Alte Florida-Küche im Cracker-Stil: Alligator, Froschschenkel und Wels. 2025 in der TV-Sendung Diners, Drive-Ins and Dives.',

@@ -2395,6 +2395,18 @@ export const GUIDE_PLACES: GuidePlace[] = [
     mapQuery: 'Jacks Bait Shack 975 Imperial Golf Course Blvd Naples',
     price: '$$',
   },
+  {
+    id: 'nn-country-club',
+    section: 'nightlife',
+    also: ['staples', 'locals'],
+    name: 'North Naples Country Club',
+    area: 'North Naples, on US-41',
+    blurb: 'Not a golf club: a cheap, friendly neighborhood dive bar with pool tables, darts, lots of TVs, karaoke and live music on some nights.',
+    tip: 'Locals go for the all-you-can-eat Friday fish fry. Open late, until about 2 am.',
+    mapQuery: 'North Naples Country Club 10095 Tamiami Trail N Naples',
+    website: 'https://nncountryclub.com/',
+    price: '$',
+  },
   // Gator & Florida Flavors
   {
     id: 'cracklin-jacks',

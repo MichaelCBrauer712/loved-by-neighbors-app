@@ -112,7 +112,7 @@ const IDS: Record<ZoneId, string[]> = {
     'vanderbilt', 'delnor-wiggins', 'bicyclette', 'tigress', 'em-ons', 'wiggins-pass', 'artis-naples', 'art-district',
     'mercato', 'gumbo-limbo', 'turtle-club', 'baleen', 'buzzs', 'bay-house', 'royal-scoop', 'sub-zero', 'tiburon',
     'laplaya-golf', 'blue-martini', 'burn-lounge', 'sun-n-fun', 'ritz-spa', 'spaterre', 'baker', 'cmon', 'clear-kayak',
-    'sports-complex', 'great-wolf', 'ritz-grill', 'wine-food', 'pewter-mug', 'jacks-bait-shack', 'fc-naples',
+    'sports-complex', 'great-wolf', 'ritz-grill', 'wine-food', 'pewter-mug', 'jacks-bait-shack', 'fc-naples', 'nn-country-club',
   ],
   midtown: [
     'clam-pass', 'zoo', 'tong-yin', 'pastrami-dans', 'venetian-village', 'm-waterfront', 'rhodes-end', 'saks',
