@@ -112,7 +112,7 @@ const IDS: Record<ZoneId, string[]> = {
     'vanderbilt', 'delnor-wiggins', 'bicyclette', 'tigress', 'em-ons', 'wiggins-pass', 'artis-naples', 'art-district',
     'mercato', 'gumbo-limbo', 'turtle-club', 'baleen', 'buzzs', 'bay-house', 'royal-scoop', 'sub-zero', 'tiburon',
     'laplaya-golf', 'blue-martini', 'burn-lounge', 'sun-n-fun', 'ritz-spa', 'spaterre', 'baker', 'cmon', 'clear-kayak',
-    'sports-complex', 'great-wolf', 'ritz-grill', 'wine-food', 'pewter-mug', 'jacks-bait-shack', 'fc-naples', 'nn-country-club',
+    'sports-complex', 'great-wolf', 'ritz-grill', 'wine-food', 'pewter-mug', 'jacks-bait-shack', 'fc-naples', 'nn-country-club', 'dogtooth', 'south-street',
   ],
   midtown: [
     'clam-pass', 'zoo', 'tong-yin', 'pastrami-dans', 'venetian-village', 'm-waterfront', 'rhodes-end', 'saks',
@@ -134,7 +134,7 @@ const IDS: Record<ZoneId, string[]> = {
   east: [
     'botanical-garden', 'real-macaw', 'celebration-park', 'port-o-call', 'naples-outfitters', 'a-jaron', 'tpc-treviso',
     'lely', 'eagle-lakes', 'pickleball', 'rebeccas', 'childrens-garden', 'swamp-buggy', 'us-open-pickleball',
-    'night-lights', 'coral-cay', 'spankys', 'seventh-south', 'cracklin-jacks',
+    'night-lights', 'coral-cay', 'spankys', 'seventh-south', 'cracklin-jacks', 'midnight-tavern',
   ],
   marco: [
     'keewaydin', 'marco-tigertail', 'rookery-bay', 'keewaydin-backwater', 'dolphin-explorer', 'little-bar',

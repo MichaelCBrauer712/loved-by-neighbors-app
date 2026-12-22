@@ -1279,6 +1279,21 @@ export const DE_PLACES: Record<string, Text> = {
     blurb: 'Kein Golfclub, sondern eine günstige, gemütliche Kneipe im Viertel mit Billardtischen, Darts, vielen Fernsehern, Karaoke und an manchen Abenden Livemusik.',
     tip: 'Einheimische kommen freitags zum Fischessen satt. Geöffnet bis etwa 2 Uhr.',
   },
+  'midnight-tavern': {
+    area: 'East Naples, Davis Blvd',
+    blurb: 'Lokale Kneipe und Sportsbar mit Barfood, Getränkeangeboten, hundefreundlicher Terrasse und Livebands von Donnerstag bis Samstag.',
+    tip: 'Die Bands fangen meist gegen 20 Uhr an. Am Wochenende bis 2 Uhr geöffnet.',
+  },
+  dogtooth: {
+    area: 'North Naples, Shirley Street',
+    blurb: 'Sport- und Musikbar mit echter Bühne und Tanzfläche, Billard und Darts. Fast jeden Abend lokale Bands, von Country und Rock bis Blues.',
+    tip: 'Dienstags ist Jam-Abend, dann spielen lokale Musiker mit.',
+  },
+  'south-street': {
+    area: 'Pine Ridge Road, Naples',
+    blurb: 'Bar mit Backsteinwänden, 40 Bieren vom Fass, Pizza und Cheesesteaks und jeden Abend Livemusik: lokale Bands, Open Mic und sonntags Reggae.',
+    tip: 'Gut für einen lockeren Abend mit einer größeren Gruppe.',
+  },
   'cracklin-jacks': {
     area: 'Golden Gate, östlich von Naples',
     blurb: 'Alte Florida-Küche im Cracker-Stil: Alligator, Froschschenkel und Wels. 2025 in der TV-Sendung Diners, Drive-Ins and Dives.',
