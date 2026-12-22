@@ -40,6 +40,7 @@ export default function RootLayout() {
         <Stack.Screen name="lingo" options={{ title: '' }} />
         <Stack.Screen name="parking" options={{ title: '' }} />
         <Stack.Screen name="stays" options={{ title: '' }} />
+        <Stack.Screen name="pinmap" options={{ title: '' }} />
       </Stack>
       </VisitorPassProvider>
       </SavedProvider>

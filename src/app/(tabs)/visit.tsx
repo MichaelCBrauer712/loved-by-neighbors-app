@@ -65,6 +65,13 @@ export default function Visit() {
         ) : null}
         <Row icon="search" title={t.searchTitle} sub={t.searchSub} locked={!pass.active} onPress={() => router.push('/search')} />
         <Row icon="heart-outline" title={t.savedTitle} sub={t.savedSub} locked={false} onPress={() => router.push('/saved')} />
+        <Row
+          icon="location-outline"
+          title={lang === 'de' ? 'Karte mit allen Orten' : 'Map of every place'}
+          sub={lang === 'de' ? 'Jeder Ort im Reiseführer als Punkt auf der Karte' : 'Every place in the guide as a pin on a real map'}
+          locked={!pass.active}
+          onPress={() => router.push('/pinmap')}
+        />
       </View>
 
       <Text style={styles.h2}>{t.toursHeading2}</Text>

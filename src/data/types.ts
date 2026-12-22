@@ -36,6 +36,9 @@ export interface Business {
   bookingUrl?: string;
   /** Restaurants: cuisine tags such as Italian, Seafood. */
   cuisines: string[];
+  /** Storefront location, when the business has one. */
+  latitude?: number;
+  longitude?: number;
 }
 
 export interface FacebookGroup {
