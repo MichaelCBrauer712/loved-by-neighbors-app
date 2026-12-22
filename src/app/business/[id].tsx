@@ -5,6 +5,7 @@ import { PlacementBadge } from '../../components/BusinessCard';
 import { businessPageUrl, CONTACT_URL, RECOMMEND_URL } from '../../config';
 import { useDirectory } from '../../data/DirectoryContext';
 import { groupHref } from '../../data/groups';
+import { countTap, type TapAction } from '../../data/taps';
 import { colors, radius, space } from '../../theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -27,10 +28,15 @@ export default function BusinessDetail() {
   const group = directory.groups.find((g) => b.areaIds.includes(g.areaId));
   const pageUrl = businessPageUrl(b.slug);
 
+  const openCounted = (action: TapAction, url: string) => {
+    countTap(`business:${b.id}`, action);
+    Linking.openURL(url);
+  };
+
   const actions: { icon: IconName; label: string; onPress: () => void }[] = [];
-  if (b.bookingUrl) actions.push({ icon: 'calendar', label: 'Book now', onPress: () => Linking.openURL(b.bookingUrl!) });
-  if (b.phone) actions.push({ icon: 'call', label: 'Call', onPress: () => Linking.openURL(`tel:${b.phone!.replace(/[^\d+]/g, '')}`) });
-  if (b.website) actions.push({ icon: 'globe-outline', label: 'Website', onPress: () => Linking.openURL(b.website!) });
+  if (b.bookingUrl) actions.push({ icon: 'calendar', label: 'Book now', onPress: () => openCounted('booking', b.bookingUrl!) });
+  if (b.phone) actions.push({ icon: 'call', label: 'Call', onPress: () => openCounted('call', `tel:${b.phone!.replace(/[^\d+]/g, '')}`) });
+  if (b.website) actions.push({ icon: 'globe-outline', label: 'Website', onPress: () => openCounted('website', b.website!) });
   actions.push({
     icon: 'share-social',
     label: 'Share',

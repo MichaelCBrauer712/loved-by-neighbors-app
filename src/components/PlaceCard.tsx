@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { countTap } from '../data/taps';
 import type { GuidePlace } from '../data/visitorGuide';
 import { votesFor } from '../data/votes';
 import { ui } from '../i18n/guide';
@@ -14,6 +15,12 @@ export const openMap = (q: string) =>
       ? `geo:0,0?q=${encodeURIComponent(q)}`
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`,
   );
+
+/** Opens the map for a guide place and counts the tap. */
+export const openPlaceMap = (place: GuidePlace) => {
+  countTap(`place:${place.id}`, 'directions');
+  openMap(place.mapQuery);
+};
 
 export function PlaceCard({ place, showSection }: { place: GuidePlace; showSection?: string }) {
   const { lang } = useLang();
@@ -54,12 +61,19 @@ export function PlaceCard({ place, showSection }: { place: GuidePlace; showSecti
         </View>
       ) : null}
       <View style={styles.actions}>
-        <Pressable style={styles.action} onPress={() => openMap(place.mapQuery)} accessibilityRole="button">
+        <Pressable style={styles.action} onPress={() => openPlaceMap(place)} accessibilityRole="button">
           <Ionicons name="navigate" size={16} color={colors.primary} />
           <Text style={styles.actionText}>{t.map}</Text>
         </Pressable>
         {place.website ? (
-          <Pressable style={styles.action} onPress={() => Linking.openURL(place.website!)} accessibilityRole="link">
+          <Pressable
+            style={styles.action}
+            onPress={() => {
+              countTap(`place:${place.id}`, 'website');
+              Linking.openURL(place.website!);
+            }}
+            accessibilityRole="link"
+          >
             <Ionicons name="globe-outline" size={16} color={colors.primary} />
             <Text style={styles.actionText}>{t.website}</Text>
           </Pressable>
