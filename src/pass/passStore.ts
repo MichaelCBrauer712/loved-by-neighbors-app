@@ -11,6 +11,13 @@ const EXPIRES_KEY = 'lbn.pass.expiresAt';
 const SEEN_KEY = 'lbn.pass.seenTransactions';
 const DAY = 24 * 60 * 60 * 1000;
 
+/** Unlock for 30 days from now without a purchase. Entering a code again never stacks days. */
+export async function grantReviewPass(): Promise<number> {
+  const expires = Math.max((await getPassExpiry()) ?? 0, Date.now() + PASS_DAYS * DAY);
+  await AsyncStorage.setItem(EXPIRES_KEY, String(expires));
+  return expires;
+}
+
 export async function getPassExpiry(): Promise<number | null> {
   const v = await AsyncStorage.getItem(EXPIRES_KEY).catch(() => null);
   return v ? Number(v) : null;

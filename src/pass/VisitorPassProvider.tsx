@@ -1,7 +1,8 @@
 import { useIAP, type Purchase } from 'expo-iap';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { PassContext, PREVIEW_UNLOCK } from './context';
-import { creditPurchase, getPassExpiry, PASS_PRICE_FALLBACK, PASS_PRODUCT_ID } from './passStore';
+import { creditPurchase, getPassExpiry, grantReviewPass, PASS_PRICE_FALLBACK, PASS_PRODUCT_ID } from './passStore';
+import { isReviewCode } from './reviewCode';
 
 // Google Play purchase flow for the Naples Visitor Pass (Android).
 export function VisitorPassProvider({ children }: { children: ReactNode }) {
@@ -78,6 +79,13 @@ export function VisitorPassProvider({ children }: { children: ReactNode }) {
     );
   }, [product, requestPurchase]);
 
+  const redeemReviewCode = useCallback(async (code: string) => {
+    if (!(await isReviewCode(code))) return false;
+    setExpiresAt(await grantReviewPass());
+    setNow(Date.now());
+    return true;
+  }, []);
+
   const active = PREVIEW_UNLOCK || (expiresAt != null && expiresAt > now);
 
   return (
@@ -90,6 +98,7 @@ export function VisitorPassProvider({ children }: { children: ReactNode }) {
         buying,
         error,
         buy,
+        redeemReviewCode,
         preview: PREVIEW_UNLOCK,
       }}
     >

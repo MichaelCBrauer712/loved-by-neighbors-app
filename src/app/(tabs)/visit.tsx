@@ -10,6 +10,7 @@ import { colors, radius, space } from '../../theme';
 import { BeachToday } from '../../components/BeachToday';
 import { ModeSwitch } from '../../components/ModeSwitch';
 import { PrivacyLink } from '../../components/PrivacyLink';
+import { ReviewAccess } from '../../components/ReviewAccess';
 import { QuickLinks } from '../../components/QuickLinks';
 import { EmailSignup } from '../../components/EmailSignup';
 
@@ -23,7 +24,7 @@ export default function Visit() {
   const count = (id: string) => allPlaces.filter((p) => isInSection(p, id)).length;
 
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: space(8) }}>
+    <ScrollView contentContainerStyle={{ paddingBottom: space(8) }} keyboardShouldPersistTaps="handled">
       <View style={styles.hero}>
         <Ionicons name="sunny" size={32} color={colors.sponsor} />
         <Text style={styles.title}>{t.guideTitle}</Text>
@@ -272,6 +273,7 @@ export default function Visit() {
       <EmailSignup source="app-visitor" />
       <ModeSwitch />
       <PrivacyLink />
+      {!pass.active ? <ReviewAccess /> : null}
     </ScrollView>
   );
 }
