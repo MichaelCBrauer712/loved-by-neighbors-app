@@ -1112,6 +1112,84 @@ export const DE_PLACES: Record<string, Text> = {
     tip: "Der Klassiker ist der Ausflug nach Cabbage Key zum Mittagessen. Die Wände des Restaurants sind mit signierten Dollarscheinen beklebt.",
     area: "Captiva Island",
   },
+  "murder-mystery-train": {
+    name: "Krimi-Dinner im Zug",
+    blurb: "Ein Fünf-Gänge-Menü in einem historischen Zug, während um Sie herum ein komödiantischer Kriminalfall gespielt wird. In jedem Wagen gewinnt der beste Detektiv einen Preis.",
+    tip: "Mittwoch bis Sonntag abends, etwa 135 bis 140 Dollar pro Person plus Steuer und Trinkgeld. 45 Minuten vorher einchecken und in der Saison Wochen im Voraus buchen.",
+    area: "Fort Myers, Colonial Station",
+  },
+  "pirate-cruise": {
+    name: "Salty Sam's Piratenfahrt",
+    blurb: "Eine 90-minütige Piratenshow auf einem Piratenschiff: Geschichten, Schatzkarten, Spiele, Kinderschminken und Tanzparty, oft begleitet von Delfinen.",
+    tip: "Reservierung nötig. Kinder dürfen als Piraten verkleidet kommen, für die Erwachsenen gibt es eine Bar.",
+    area: "Fort Myers Beach",
+  },
+  "fasttrax": {
+    name: "FastTrax (früher Zoomers)",
+    blurb: "Go-Karts drinnen und draußen, Autoscooter-Boote, Duckpin-Bowling und eine große Spielhalle, dazu Essen und Getränke für die Eltern.",
+    tip: "Liegt auf dem Weg nach Fort Myers Beach und passt gut zu einem Strandtag. Kinder haben eine eigene Kartbahn.",
+    area: "Fort Myers, an der Summerlin Road",
+  },
+  "captain-bobs": {
+    name: "Captain Bob's Excellent Adventure",
+    blurb: "Eine halbtägige Öko-Tour für Familien: eine Stunde Propellerboot durch den Sumpf auf der Suche nach Alligatoren und Vögeln, danach eine Reptilienshow zum Anfassen.",
+    tip: "Vormittags, etwa 9 bis 13 Uhr, an einigen Tagen pro Woche. Abholung in Naples, Fort Myers oder Sanibel möglich, so muss niemand fahren.",
+    area: "Everglades City",
+  },
+  "escape-rooms": {
+    name: "Escape Room Adventures",
+    blurb: "Acht Escape Rooms mit verschiedenen Themen, vom ägyptischen Grab bis zum Diamantenraub. Jedes Spiel dauert 60 Minuten.",
+    tip: "Für etwa 2 bis 7 Spieler pro Raum. Ein guter Plan für einen Regennachmittag mit Teenagern.",
+    area: "Fort Myers, South Cleveland Avenue",
+  },
+  "naples-trolley": {
+    name: "Naples Trolley Tours",
+    blurb: "Eine zweistündige Rundfahrt mit Erklärungen in einer nostalgischen Straßenbahn an über 100 Sehenswürdigkeiten vorbei, den ganzen Tag mit Ein- und Aussteigen.",
+    tip: "Fahren Sie erst die ganze Runde, um sich zu orientieren, und steigen Sie dann dort aus, wo es Ihnen gefallen hat. Ideal am ersten Tag.",
+    area: "Old Naples und Downtown",
+  },
+  "capt-jp": {
+    name: "Capt. JP Raddampfer",
+    blurb: "Ein großer, 33 Meter langer Raddampfer auf dem Caloosahatchee River, mit Mittags-, Abend-, Sonnenuntergangs- und Rundfahrten.",
+    tip: "Reservierung nötig. Mit den Edison and Ford Winter Estates wird daraus ein ganzer Tag in Fort Myers.",
+    area: "Downtown Fort Myers",
+  },
+  "speedys-airboat": {
+    name: "Speedy's Airboat Tours",
+    blurb: "Einstündige Propellerbootfahrten durch Mangroventunnel und Sägegras auf einem großen privaten Gelände.",
+    tip: "Touren den ganzen Tag, etwa 9 bis 17 Uhr. Fragen Sie nach den Mangroventunneln, sie sind das Highlight.",
+    area: "Everglades City",
+  },
+  "wootens": {
+    name: "Wooten's Airboat & Swamp Buggy Tours",
+    blurb: "Ein klassischer Everglades-Stopp am Tamiami Trail: Propellerboot über das Grasland, Sumpfbuggy durch den Zypressenwald und ein Tierpark mit über 100 Alligatoren.",
+    tip: "Bleiben Sie für die Alligatorshow, man darf einen kleinen Alligator halten. Lässt sich gut mit Everglades City verbinden.",
+    area: "Tamiami Trail East, bei Ochopee",
+  },
+  "bonita-fairways": {
+    name: "Bonita Fairways",
+    blurb: "Ein öffentlicher 18-Loch-Kurzplatz (Par 61), meist Par 3 und einige Par 4. Cart ist im Greenfee enthalten.",
+    tip: "Schnell und entspannt, etwa drei Stunden für 18 Löcher. Gut für Anfänger, Kinder und eine Runde am Ankunftstag nahe dem Flughafen.",
+    area: "Bonita Springs",
+  },
+  "marcus-daniel": {
+    name: "Marcus Daniel Tobacconist",
+    blurb: "Ein Zigarrengeschäft, in dem Einheimische nach dem Essen auf eine Zigarre und ein Gespräch vorbeikommen. Die Zigarren werden in Little Havana von Hand gerollt.",
+    tip: "Freitagabends, etwa 16 bis 20 Uhr, wird live gerollt.",
+    area: "Naples",
+  },
+  "parasail-fmb": {
+    name: "Parasailing in Fort Myers Beach",
+    blurb: "Am Fallschirm 90 bis 120 Meter über dem Golf schweben, allein oder zu zweit. Paradise Parasail und Ranalli Parasail starten direkt am Strand.",
+    tip: "Am besten vormittags, wenn das Wasser am ruhigsten ist. Bei Wind am Nachmittag fallen Flüge oft aus.",
+    area: "Fort Myers Beach",
+  },
+  "pinchers-tin-city": {
+    name: "Pinchers in Tin City",
+    blurb: "Ein lockeres Fischlokal am Wasser in Tin City: Krebsbeine, Zackenbarsch-Sandwiches, frittierte Garnelen und kalte Getränke auf einer Terrasse über der Bucht.",
+    tip: "Ein einfaches Familien-Mittagessen beim Bummel durch Tin City. Draußen sitzen und den Booten zusehen.",
+    area: "Tin City, an der Naples Bay",
+  },
 };
 
 export const DE_TOURS: Record<
@@ -1294,7 +1372,7 @@ export const DE_HISTORY_SOURCES_NOTE = 'Die Quellen sind auf Englisch.';
 export const DE_TIPS: Record<string, { title: string; text: string }> = {
   'no-car': {
     title: 'In der Stadt ohne Auto',
-    text: 'Old Naples ist flach und kompakt. Leihen Sie Fahrräder oder E-Bikes (einige Läden liefern) oder ein straßenzugelassenes Golfcart, das auf Straßen mit bis zu 35 mph (56 km/h) fahren darf. Das Wassertaxi in der Naples Bay fährt mit Tagespass zwischen City Dock und Crayton Cove, und der Naples Trolley mit Erklärungen ist ein einfacher Weg zu den Sehenswürdigkeiten. Busse von Collier Area Transit fahren auf den Hauptstraßen, und Uber und Lyft gibt es überall.',
+    text: 'Old Naples ist flach und kompakt. Leihen Sie Fahrräder oder E-Bikes (einige Läden liefern) oder ein straßenzugelassenes Golfcart, das auf Straßen mit bis zu 35 mph (56 km/h) fahren darf. Slidr fährt Sie kostenlos in kleinen Elektroautos durch Downtown und Old Naples (Trinkgeld für den Fahrer). Das Wassertaxi in der Naples Bay fährt mit Tagespass zwischen City Dock und Crayton Cove, und der Naples Trolley mit Erklärungen ist ein einfacher Weg zu den Sehenswürdigkeiten. Busse von Collier Area Transit fahren auf den Hauptstraßen, und Uber und Lyft gibt es überall.',
   },
   'longer-drives': {
     title: 'Längere Fahrten und Maut',

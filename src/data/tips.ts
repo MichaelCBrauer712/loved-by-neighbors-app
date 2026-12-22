@@ -37,7 +37,7 @@ export const TIPS: Tip[] = [
     id: 'no-car',
     icon: 'bicycle-outline',
     title: 'Around town without a car',
-    text: 'Old Naples is flat and compact. Rent bikes or e-bikes (several shops deliver), or a street-legal golf cart, which may drive on roads with a speed limit of 35 mph or less. The Naples Bay water shuttle runs between the City Dock and Crayton Cove with an all-day pass, and the narrated Naples Trolley is a hop-on, hop-off way to see the sights. Collier Area Transit buses run on the main roads, and Uber and Lyft cover the whole area.',
+    text: 'Old Naples is flat and compact. Rent bikes or e-bikes (several shops deliver), or a street-legal golf cart, which may drive on roads with a speed limit of 35 mph or less. Slidr gives free rides in small electric cars around downtown and Old Naples (tip the driver). The Naples Bay water shuttle runs between the City Dock and Crayton Cove with an all-day pass, and the narrated Naples Trolley is a hop-on, hop-off way to see the sights. Collier Area Transit buses run on the main roads, and Uber and Lyft cover the whole area.',
   },
   {
     id: 'longer-drives',
