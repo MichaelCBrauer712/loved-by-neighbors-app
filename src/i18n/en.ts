@@ -1,4 +1,5 @@
 // English UI strings for the Naples Visitor Guide. Same keys as DE_UI in de.ts.
+import { hasVotes } from '../data/votes';
 import type { DE_UI } from './de';
 
 export const EN_UI: typeof DE_UI = {
@@ -24,7 +25,7 @@ export const EN_UI: typeof DE_UI = {
     'Golf with green fees, nightlife, spas, kids\' spots and a year of events',
     'Know Before You Go: parking, beach safety, tipping and more',
     'Day trips to Sanibel, Fort Myers, the Everglades and more',
-    'Loved by Locals picks voted by our Neighbors groups',
+    hasVotes ? 'Loved by Locals picks, with real vote counts from Naples neighbors' : 'Loved by Locals: long-running Naples favorites',
     'One tap for maps, calls and websites',
     'One-time purchase, no subscription. Buy again on your next trip.',
   ],
@@ -33,7 +34,8 @@ export const EN_UI: typeof DE_UI = {
   map: 'Map',
   website: 'Website',
   directions: 'Directions',
-  lovedByLocals: 'Loved by Naples locals',
+  lovedByLocals: 'Local favorite',
+  pickedBy: (n: number) => (n === 1 ? 'Picked by 1 neighbor' : `Picked by ${n} neighbors`),
   localStory: 'Local story',
   sources: 'Sources',
   localFish: 'Local fish',

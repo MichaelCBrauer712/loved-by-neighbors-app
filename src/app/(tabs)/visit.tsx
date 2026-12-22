@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { isInSection } from '../../data/votes';
 import { itineraries, places, sections, tours, ui } from '../../i18n/guide';
 import { useLang, type Lang } from '../../i18n/LanguageContext';
 import { useVisitorPass } from '../../pass/context';
@@ -18,7 +19,7 @@ export default function Visit() {
   const { lang, setLang } = useLang();
   const t = ui(lang);
   const allPlaces = places(lang);
-  const count = (id: string) => allPlaces.filter((p) => p.section === id).length;
+  const count = (id: string) => allPlaces.filter((p) => isInSection(p, id)).length;
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: space(8) }}>

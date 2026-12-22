@@ -2,6 +2,8 @@
 // Keyed by the IDs in visitorGuide.ts, tours.ts and history.ts. Anything
 // missing here falls back to English. Distances are in kilometers.
 
+import { hasVotes } from '../data/votes';
+
 type Text = { blurb: string; tip: string; area?: string; name?: string };
 
 export const DE_UI = {
@@ -27,7 +29,7 @@ export const DE_UI = {
     'Golf mit Greenfees, Nachtleben, Spas, Kinderziele und Veranstaltungen im Jahr',
     'Gut zu wissen: Parken, Sicherheit am Strand, Trinkgeld und mehr',
     'Ausflüge nach Sanibel, Fort Myers, in die Everglades und mehr',
-    'Lieblingsorte, gewählt von unseren Neighbors-Gruppen',
+    hasVotes ? 'Lieblingsorte der Einheimischen, mit echten Stimmenzahlen aus der Nachbarschaft' : 'Lieblingsorte: bewährte Adressen in Naples',
     'Ein Tipp für Karte, Anruf und Website',
     'Einmalkauf, kein Abo. Beim nächsten Besuch einfach neu kaufen.',
   ],
@@ -37,7 +39,8 @@ export const DE_UI = {
   map: 'Karte',
   website: 'Website',
   directions: 'Route',
-  lovedByLocals: 'Beliebt bei Einheimischen',
+  lovedByLocals: 'Lokaler Favorit',
+  pickedBy: (n: number) => (n === 1 ? 'Von 1 Nachbarn empfohlen' : `Von ${n} Nachbarn empfohlen`),
   localStory: 'Lokale Geschichte',
   sources: 'Quellen',
   localFish: 'Heimische Fische',
@@ -111,7 +114,7 @@ export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = 
   spas: { title: 'Spas', subtitle: 'Resort-Spas und Day Spas' },
   events: { title: 'Veranstaltungen im Jahr', subtitle: 'Feste und große Events, für die sich die Planung lohnt' },
   'fine-dining': { title: 'Feine Küche', subtitle: 'Für den besonderen Abend' },
-  locals: { title: 'Beliebt bei Einheimischen', subtitle: 'Wohin unsere Neighbors-Gruppen wirklich gehen' },
+  locals: { title: 'Beliebt bei Einheimischen', subtitle: 'Bewährte Lieblingsadressen in Naples' },
   shopping: { title: 'Exklusives Shopping', subtitle: 'Luxusmarken, Boutiquen und Bummeln am Wasser' },
   'day-trips': { title: 'Tagesausflüge', subtitle: 'Everglades, Sanibel, Fort Myers und das wilde Florida' },
   nearby: { title: 'Marco, Sanibel & Everglades City', subtitle: 'Essen und Sehenswertes außerhalb von Naples' },

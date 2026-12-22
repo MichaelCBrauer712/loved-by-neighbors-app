@@ -65,7 +65,7 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   { id: 'dinner', title: 'Dinner in Town', subtitle: 'Great dinners away from the water', icon: 'restaurant-outline' },
   { id: 'lunch', title: 'Breakfast & Lunch', subtitle: 'Easy daytime spots between the beach and the shops', icon: 'cafe-outline' },
   { id: 'desserts', title: 'Desserts & Ice Cream', subtitle: 'Gelato, ice cream and chocolate', icon: 'ice-cream-outline' },
-  { id: 'locals', title: 'Loved by Locals', subtitle: 'Where our Neighbors groups actually go', icon: 'heart-outline' },
+  { id: 'locals', title: 'Loved by Locals', subtitle: 'Long-running Naples favorites', icon: 'heart-outline' },
   { id: 'shopping', title: 'High-End Shopping', subtitle: 'Luxury brands, boutiques and waterfront strolls', icon: 'bag-handle-outline' },
   { id: 'golf', title: 'Golf & Pickleball', subtitle: 'Courses you can play, with green fees', icon: 'golf-outline' },
   { id: 'nightlife', title: 'Nightlife & Live Music', subtitle: 'Rooftops, jazz, wine bars and late nights', icon: 'musical-notes-outline' },
