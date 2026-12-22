@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { type AudioPlayer, setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
-import { useEffect, useState } from 'react';
+import * as Speech from 'expo-speech';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Narration } from '../data/narration';
 import { ui } from '../i18n/guide';
@@ -10,13 +11,27 @@ import { colors, radius, space } from '../theme';
 // Only one story plays at a time, so starting one pauses the last.
 let current: AudioPlayer | null = null;
 
+/** True while a recorded story is playing. */
+export const narrationPlaying = (): boolean => !!current?.playing;
+/** Pause whatever story is playing. */
+export const stopNarration = () => current?.pause();
+
 const clock = (seconds: number) => {
   const s = Math.max(0, Math.round(seconds));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
 /** Play button for a stop's spoken story. Shows the words once it is started. */
-export function StopNarration({ narration, stopName }: { narration: Narration; stopName: string }) {
+export function StopNarration({
+  narration,
+  stopName,
+  autoPlay = false,
+}: {
+  narration: Narration;
+  stopName: string;
+  /** Start playing as soon as the clip is ready (live tour map, on arrival). */
+  autoPlay?: boolean;
+}) {
   const { lang } = useLang();
   const t = ui(lang);
   const player = useAudioPlayer(narration.audio, { updateInterval: 500 });
@@ -36,6 +51,7 @@ export function StopNarration({ narration, stopName }: { narration: Narration; s
       return;
     }
     if (current && current !== player) current.pause();
+    Speech.stop();
     current = player;
     setStarted(true);
     // Visitors often have the ringer off; a tap on play should still be heard.
@@ -44,6 +60,14 @@ export function StopNarration({ narration, stopName }: { narration: Narration; s
     // Another story may have been started while we waited.
     if (current === player) player.play();
   };
+
+  const auto = useRef(autoPlay);
+  useEffect(() => {
+    if (auto.current && status.isLoaded) {
+      auto.current = false;
+      toggle();
+    }
+  });
 
   const label = status.playing ? t.pause : t.listen;
   return (

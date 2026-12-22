@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import * as Location from 'expo-location';
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import * as Speech from 'expo-speech';
@@ -6,7 +7,7 @@ import { createElement, useCallback, useEffect, useMemo, useRef, useState, type 
 import { AppState, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { WebView as RNWebView } from 'react-native-webview';
 import { openMap } from '../../components/PlaceCard';
-import { StopNarration } from '../../components/StopNarration';
+import { narrationPlaying, StopNarration, stopNarration } from '../../components/StopNarration';
 import { tourMapHtml } from '../../components/tourMapHtml';
 import { narrationFor } from '../../data/narration';
 import { tours } from '../../i18n/guide';
@@ -46,13 +47,22 @@ export default function TourMap() {
 
   const web = useRef<WebViewHandle | null>(null);
   const watch = useRef<Location.LocationSubscription | null>(null);
+  // Bumped on every start and stop, so a start that finishes late can tell it
+  // is stale and drop its watcher instead of tracking a closed tour.
+  const run = useRef(0);
+  const mounted = useRef(true);
+  const resume = useRef(false);
+  const speaking = useRef(false);
   const announced = useRef<Set<number>>(new Set());
 
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
   const [tracking, setTracking] = useState(false);
-  const [denied, setDenied] = useState(false);
+  const [notice, setNotice] = useState<'denied' | 'off' | null>(null);
   const [selected, setSelected] = useState(1);
   const [arrived, setArrived] = useState<number | null>(null);
+  /** Arrived at a stop while another story was still playing. */
+  const [waiting, setWaiting] = useState<number | null>(null);
+  const [autoPlay, setAutoPlay] = useState<number | null>(null);
   const [readAloud, setReadAloud] = useState(tour?.kind === 'drive');
 
   const readAloudRef = useRef(readAloud);
@@ -60,41 +70,87 @@ export default function TourMap() {
     readAloudRef.current = readAloud;
   }, [readAloud]);
 
+  /** The visitor picked a stop themselves: show it without auto-playing. */
+  const choose = useCallback((n: number) => {
+    setAutoPlay(null);
+    setSelected(n);
+  }, []);
+
   const pins = useMemo(
-    () => (tour ? tour.stops.map((s, i) => ({ n: i + 1, lat: s.at[0], lng: s.at[1], label: s.name })) : []),
+    () =>
+      tour
+        ? tour.stops.map((s, i) => ({
+            n: i + 1,
+            lat: s.at[0],
+            lng: s.at[1],
+            label: s.name,
+          }))
+        : [],
     [tour],
   );
   const html = useMemo(() => tourMapHtml(pins, '&copy; OpenStreetMap contributors'), [pins]);
 
-  const toMap = useCallback((msg: object) => {
-    const json = JSON.stringify(msg);
-    if (Platform.OS === 'web') frame?.contentWindow?.postMessage(json, '*');
-    else web.current?.injectJavaScript(`window.dispatchEvent(new MessageEvent('message',{data:${JSON.stringify(json)}}));true;`);
-  }, [frame]);
+  // How close counts as "here" for each stop: under half the gap to the
+  // nearest other stop, so two close stops (Tin City and the depot) never overlap.
+  const radii = useMemo(() => {
+    if (!tour) return [];
+    const max = tour.kind === 'walk' ? 70 : 500;
+    return tour.stops.map((s, i) => {
+      let gap = Infinity;
+      tour.stops.forEach((o, j) => {
+        if (j !== i) gap = Math.min(gap, meters(s.at, o.at));
+      });
+      return Math.max(25, Math.min(max, gap * 0.4));
+    });
+  }, [tour]);
+
+  const toMap = useCallback(
+    (msg: object) => {
+      const json = JSON.stringify(msg);
+      if (Platform.OS === 'web') frame?.contentWindow?.postMessage(json, '*');
+      else
+        web.current?.injectJavaScript(
+          `window.dispatchEvent(new MessageEvent('message',{data:${JSON.stringify(json)}}));true;`,
+        );
+    },
+    [frame],
+  );
 
   const stop = useCallback(() => {
+    run.current++;
     watch.current?.remove();
     watch.current = null;
     setTracking(false);
   }, []);
 
+  const quiet = useCallback(() => {
+    Speech.stop();
+    speaking.current = false;
+    stopNarration();
+  }, []);
+
   // Stop location and any speech when the visitor leaves the map.
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- a counter, not a DOM node
+      run.current++;
       watch.current?.remove();
       watch.current = null;
       Speech.stop();
-    },
-    [],
-  );
+      stopNarration();
+    };
+  }, []);
 
-  // Location is for while the map is on screen only: stop if the app goes to the background.
+  // Keep the screen on while tracking, so a sleeping phone doesn't miss stops.
   useEffect(() => {
-    const sub = AppState.addEventListener('change', (st) => {
-      if (st !== 'active') stop();
-    });
-    return () => sub.remove();
-  }, [stop]);
+    if (!tracking || Platform.OS === 'web') return;
+    activateKeepAwakeAsync('tourmap').catch(() => {});
+    return () => {
+      deactivateKeepAwake('tourmap');
+    };
+  }, [tracking]);
 
   useEffect(() => {
     toMap({ select: selected });
@@ -105,53 +161,121 @@ export default function TourMap() {
       if (!tour) return;
       const s = tour.stops[n - 1];
       const story = narrationFor(`${tour.id}-${n}`, lang)?.text ?? s.what;
+      stopNarration();
       Speech.stop();
-      Speech.speak(`${s.name}. ${story}`, { language: de ? 'de-DE' : 'en-US' });
+      speaking.current = true;
+      const done = () => {
+        speaking.current = false;
+      };
+      Speech.speak(`${s.name}. ${story}`, {
+        language: de ? 'de-DE' : 'en-US',
+        onDone: done,
+        onStopped: done,
+        onError: done,
+      });
     },
     [tour, lang, de],
   );
 
+  /** Open a stop's card and, if read-aloud is on, start its story. */
+  const present = useCallback(
+    (n: number) => {
+      if (!tour) return;
+      setWaiting(null);
+      setArrived(n);
+      setSelected(n);
+      if (!readAloudRef.current) return;
+      if (narrationFor(`${tour.id}-${n}`, lang)) setAutoPlay(n);
+      else speak(n);
+    },
+    [tour, lang, speak],
+  );
+
   const onPosition = useCallback(
     (pos: Location.LocationObject) => {
-      if (!tour) return;
+      if (!tour || !mounted.current) return;
       const here: [number, number] = [pos.coords.latitude, pos.coords.longitude];
-      toMap({ me: [here[0], here[1], pos.coords.accuracy ?? 30] });
+      const acc = pos.coords.accuracy ?? 30;
+      toMap({ me: [here[0], here[1], acc] });
       // Approximate location is too rough to say which stop they're at.
-      if ((pos.coords.accuracy ?? 0) > 300) return;
-      const near = tour.kind === 'walk' ? 60 : 700;
-      for (let i = 0; i < tour.stops.length; i++) {
-        const n = i + 1;
-        if (announced.current.has(n)) continue;
-        if (meters(here, tour.stops[i].at) <= near + Math.min(pos.coords.accuracy ?? 0, 100)) {
-          announced.current.add(n);
-          setArrived(n);
-          setSelected(n);
-          if (readAloudRef.current) speak(n);
-          break;
+      if (acc > 300) return;
+      // The nearest stop they haven't been told about yet, if they're inside its radius.
+      let best = -1;
+      let bestD = Infinity;
+      tour.stops.forEach((s, i) => {
+        if (announced.current.has(i + 1)) return;
+        const d = meters(here, s.at);
+        if (d <= radii[i] + Math.min(acc, 50) && d < bestD) {
+          best = i;
+          bestD = d;
         }
-      }
+      });
+      if (best < 0) return;
+      const n = best + 1;
+      announced.current.add(n);
+      // Never cut off a story that's playing: offer the new stop instead.
+      if (speaking.current || narrationPlaying()) setWaiting(n);
+      else present(n);
     },
-    [tour, toMap, speak],
+    [tour, toMap, radii, present],
   );
 
   const start = useCallback(async () => {
-    setDenied(false);
+    const token = ++run.current;
+    const stale = () => token !== run.current || !mounted.current || AppState.currentState !== 'active';
+    setNotice(null);
+    watch.current?.remove();
+    watch.current = null;
     const perm = await Location.requestForegroundPermissionsAsync().catch(() => null);
+    if (stale()) return;
     if (!perm || perm.status !== 'granted') {
-      setDenied(true);
+      setNotice('denied');
       return;
     }
-    watch.current?.remove();
-    watch.current = await Location.watchPositionAsync(
+    const on = await Location.hasServicesEnabledAsync().catch(() => true);
+    if (stale()) return;
+    if (!on) {
+      setNotice('off');
+      return;
+    }
+    const sub = await Location.watchPositionAsync(
       {
-        accuracy: Location.Accuracy.Balanced,
-        distanceInterval: tour?.kind === 'walk' ? 10 : 50,
-        timeInterval: 5000,
+        accuracy: Location.Accuracy.High,
+        distanceInterval: tour?.kind === 'walk' ? 5 : 25,
+        timeInterval: 3000,
       },
       onPosition,
     ).catch(() => null);
-    setTracking(!!watch.current);
+    if (stale()) {
+      sub?.remove();
+      return;
+    }
+    if (!sub) {
+      setNotice('off');
+      return;
+    }
+    watch.current = sub;
+    setTracking(true);
   }, [onPosition, tour]);
+
+  // Location is for while the map is on screen only. When the app leaves the
+  // foreground (Google Maps for directions, the lock button), stop tracking
+  // and speech, and pick tracking back up when they come back to the tour.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') {
+        if (resume.current) {
+          resume.current = false;
+          start();
+        }
+        return;
+      }
+      if (watch.current) resume.current = true;
+      stop();
+      quiet();
+    });
+    return () => sub.remove();
+  }, [stop, quiet, start]);
 
   // Web preview: taps on the map come back as messages.
   useEffect(() => {
@@ -159,12 +283,12 @@ export default function TourMap() {
     const on = (e: MessageEvent) => {
       try {
         const n = JSON.parse(String(e.data)).stop;
-        if (typeof n === 'number') setSelected(n);
+        if (typeof n === 'number') choose(n);
       } catch {}
     };
     window.addEventListener('message', on);
     return () => window.removeEventListener('message', on);
-  }, []);
+  }, [choose]);
 
   if (!pass.active || !tour) return <Redirect href="/visit" />;
 
@@ -191,7 +315,7 @@ export default function TourMap() {
             onMessage={(e) => {
               try {
                 const n = JSON.parse(e.nativeEvent.data).stop;
-                if (typeof n === 'number') setSelected(n);
+                if (typeof n === 'number') choose(n);
               } catch {}
             }}
             style={{ flex: 1 }}
@@ -208,7 +332,14 @@ export default function TourMap() {
                 ? 'Ihr Standort wird nur hier auf der Karte gezeigt und nirgends gespeichert.'
                 : 'Your location is only shown here on the map and never saved.'}
             </Text>
-            <Pressable onPress={stop} accessibilityRole="button" style={styles.linkBtn}>
+            <Pressable
+              onPress={() => {
+                resume.current = false;
+                stop();
+              }}
+              accessibilityRole="button"
+              style={styles.linkBtn}
+            >
               <Text style={styles.link}>{de ? 'Aus' : 'Turn off'}</Text>
             </Pressable>
           </View>
@@ -218,12 +349,36 @@ export default function TourMap() {
             <Text style={styles.primaryText}>{de ? 'Meinen Standort zeigen' : 'Show where I am'}</Text>
           </Pressable>
         )}
-        {denied ? (
+        {notice === 'denied' ? (
           <Text style={styles.small}>
             {de
               ? 'Ohne Standort funktioniert die Tour genauso. Tippen Sie einfach auf die Nummern.'
               : 'No problem. The tour works the same without your location. Just tap the numbers.'}
           </Text>
+        ) : null}
+        {notice === 'off' ? (
+          <Text style={styles.small}>
+            {de
+              ? 'Die Standortdienste Ihres Handys sind aus. Schalten Sie sie in den Einstellungen ein und tippen Sie erneut, oder tippen Sie einfach auf die Nummern.'
+              : 'Your phone\u2019s location is switched off. Turn it on in Settings and tap again, or just tap the numbers.'}
+          </Text>
+        ) : null}
+        {waiting ? (
+          <Pressable
+            onPress={() => {
+              quiet();
+              present(waiting);
+            }}
+            style={styles.waiting}
+            accessibilityRole="button"
+          >
+            <Ionicons name="flag" size={18} color="#2A1B10" />
+            <Text style={[styles.link, { color: '#2A1B10' }]}>
+              {de
+                ? `Sie sind bei ${waiting}. ${tour.stops[waiting - 1].name}. Antippen für die Geschichte`
+                : `You\u2019re at ${waiting}. ${tour.stops[waiting - 1].name}. Tap for its story`}
+            </Text>
+          </Pressable>
         ) : null}
         <View style={styles.row}>
           <Text style={[styles.small, { flex: 1 }]}>
@@ -240,15 +395,18 @@ export default function TourMap() {
         ) : null}
 
         <View style={styles.card}>
-          {arrived === selected ? (
-            <Text style={styles.arrived}>{de ? 'Sie sind da!' : 'You’ve arrived!'}</Text>
-          ) : null}
+          {arrived === selected ? <Text style={styles.arrived}>{de ? 'Sie sind da!' : 'You’ve arrived!'}</Text> : null}
           <Text style={styles.stopName}>
             {selected}. {current.name}
           </Text>
           <Text style={styles.what}>{current.what}</Text>
           {narration ? (
-            <StopNarration key={`${tour.id}-${selected}-${lang}`} narration={narration} stopName={current.name} />
+            <StopNarration
+              key={`${tour.id}-${selected}-${lang}`}
+              narration={narration}
+              stopName={current.name}
+              autoPlay={autoPlay === selected}
+            />
           ) : (
             <Pressable onPress={() => speak(selected)} style={styles.row} accessibilityRole="button">
               <Ionicons name="volume-high" size={20} color={colors.primary} />
@@ -257,7 +415,7 @@ export default function TourMap() {
           )}
           <View style={styles.row}>
             <Pressable
-              onPress={() => setSelected(Math.max(1, selected - 1))}
+              onPress={() => choose(Math.max(1, selected - 1))}
               disabled={selected === 1}
               style={[styles.step, selected === 1 && { opacity: 0.4 }]}
               accessibilityRole="button"
@@ -282,7 +440,7 @@ export default function TourMap() {
               </Text>
             </Pressable>
             <Pressable
-              onPress={() => setSelected(Math.min(tour.stops.length, selected + 1))}
+              onPress={() => choose(Math.min(tour.stops.length, selected + 1))}
               disabled={selected === tour.stops.length}
               style={[styles.step, selected === tour.stops.length && { opacity: 0.4 }]}
               accessibilityRole="button"
@@ -298,7 +456,12 @@ export default function TourMap() {
 }
 
 const styles = StyleSheet.create({
-  sheet: { maxHeight: '50%', flexGrow: 0, borderTopWidth: 1, borderColor: colors.border },
+  sheet: {
+    maxHeight: '50%',
+    flexGrow: 0,
+    borderTopWidth: 1,
+    borderColor: colors.border,
+  },
   row: { flexDirection: 'row', alignItems: 'center', gap: space(2) },
   small: { fontSize: 13, color: colors.muted, flexShrink: 1 },
   warn: { fontSize: 13, color: colors.text, fontWeight: '600' },
@@ -313,8 +476,23 @@ const styles = StyleSheet.create({
   },
   primaryText: { color: '#fff', fontWeight: '700', fontSize: 15 },
   linkBtn: { padding: space(1) },
+  waiting: {
+    flexDirection: 'row',
+    gap: space(2),
+    alignItems: 'center',
+    backgroundColor: '#F2B544',
+    borderRadius: radius,
+    padding: space(3),
+  },
   link: { color: colors.primary, fontWeight: '700', flexShrink: 1 },
-  card: { backgroundColor: colors.card, borderRadius: radius, borderWidth: 1, borderColor: colors.border, padding: space(3), gap: space(2) },
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: radius,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: space(3),
+    gap: space(2),
+  },
   arrived: { color: colors.accent, fontWeight: '800' },
   stopName: { fontSize: 17, fontWeight: '800', color: colors.text },
   what: { fontSize: 15, lineHeight: 21, color: colors.text },

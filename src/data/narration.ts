@@ -7,7 +7,8 @@
 // (naplescentennial.com/history), Naples Historical Society pier timeline
 // (lifeinnaples.net), Palm Cottage (Wikipedia, National Register listing),
 // "What's in a name?" (naplespress.com), Naples Mercantile Building
-// (gpsmycity.com, questmag.com) and Crayton Cove (fourseasonsnaples.com).
+// (gpsmycity.com, questmag.com), Crayton Cove (fourseasonsnaples.com),
+// Olde Naples Building and the Historic District (Naples Historical Society).
 import type { Lang } from '../i18n/LanguageContext';
 
 export interface Narration {
@@ -47,6 +48,16 @@ const NARRATION: Record<string, Record<Lang, Narration>> = {
       text: 'Sie sind auf der Third Street South, dem ältesten Einkaufsviertel von Naples. Lange vor den Boutiquen kaufte man hier Lebensmittel und alles für den Alltag. Suchen Sie das alte Mercantile Building, ein zweistöckiges Holzhaus mit verputzter Fassade. Es wurde 1919 gebaut und gilt als das erste Geschäftshaus der Stadt, ein Kaufladen für alle. 1946 kamen Julius und Dorette Fleischmann mit ihrer Jacht nach Naples, kauften das Haus und füllten es mit Antiquitäten, und die Straße wurde langsam zu der eleganten Adresse, die Sie heute sehen. Der Golf ist nur zwei Blocks entfernt. Riechen Sie schon das Salz?',
     },
   },
+  'old-naples-stroll-4': {
+    en: {
+      audio: require('../../assets/audio/old-naples-stroll-4-en.mp3'),
+      text: 'This corner building has worn more hats than any other in town. It went up in 1921, when Naples was still a tiny winter village, and it served as the first town hall and courthouse. Over the years it was also the post office, the pharmacy, the library, a movie theater and a playhouse. If you lived here back then, almost everything you needed happened under this one roof. Today it is a private building, so enjoy it from the sidewalk. Next, we head toward the Gulf, to the oldest house in Naples.',
+    },
+    de: {
+      audio: require('../../assets/audio/old-naples-stroll-4-de.mp3'),
+      text: 'Dieses Eckgebäude hatte mehr Aufgaben als jedes andere in der Stadt. Es entstand 1921, als Naples noch ein winziges Winterdorf war, und diente als erstes Rathaus und Gerichtsgebäude. Im Lauf der Jahre war es außerdem Postamt, Apotheke, Bibliothek, Kino und Theater. Wer damals hier lebte, erledigte fast alles unter diesem einen Dach. Heute ist es ein Privatgebäude, also genießen Sie es vom Gehweg aus. Als Nächstes geht es Richtung Golf, zum ältesten Haus von Naples.',
+    },
+  },
   'old-naples-stroll-5': {
     en: {
       audio: require('../../assets/audio/old-naples-stroll-5-en.mp3'),
@@ -65,6 +76,16 @@ const NARRATION: Record<string, Record<Lang, Narration>> = {
     de: {
       audio: require('../../assets/audio/old-naples-stroll-6-de.mp3'),
       text: 'Hier hat Naples angefangen. 1888 bauten die Gründer einen Pier, gut 180 Meter weit in den Golf hinaus, denn Straßen gab es nicht. Jeder Gast und jeder Koffer kam über das Wasser. Der erste Gast im Hotel der Stadt war Rose Cleveland, die Schwester des Präsidenten. Die Stürme haben diesen Pier nie in Ruhe gelassen. 1910 riss ihn ein Hurrikan weg, 1960 war es Hurrikan Donna. Und 2022 zerstörte ihn Hurrikan Ian erneut. Jedes Mal beschloss Naples, ihn wieder aufzubauen. Suchen Sie sich jetzt einen Platz im Sand. Achten Sie an einem klaren Abend auf die allerletzte Sekunde der Sonne. Vielleicht sehen Sie einen grünen Blitz.',
+    },
+  },
+  'old-naples-stroll-7': {
+    en: {
+      audio: require('../../assets/audio/old-naples-stroll-7-en.mp3'),
+      text: 'Now slow down and look around. These quiet streets are the Historic District, the oldest neighborhood in Naples. Among the big new homes, you can still spot the old wooden beach cottages, raised up a little, with wide porches made for catching the breeze off the Gulf. Long before air conditioning, a shady porch was the coolest room in the house. An old canal once cut right through this neighborhood, too. These are private homes, so stay on the street and the sidewalk. From here, we walk east, from the Gulf all the way to the bay.',
+    },
+    de: {
+      audio: require('../../assets/audio/old-naples-stroll-7-de.mp3'),
+      text: 'Gehen Sie jetzt langsamer und schauen Sie sich um. Diese ruhigen Straßen sind der Historic District, das älteste Viertel von Naples. Zwischen den großen neuen Häusern entdecken Sie noch die alten hölzernen Strandhäuschen, etwas erhöht gebaut, mit breiten Veranden, die die Brise vom Golf einfangen. Lange vor der Klimaanlage war eine schattige Veranda der kühlste Raum im Haus. Früher zog sich sogar ein alter Kanal mitten durch dieses Viertel. Das sind Privathäuser, bleiben Sie also auf der Straße und dem Gehweg. Von hier gehen wir nach Osten, vom Golf bis hinüber zur Bucht.',
     },
   },
   'old-naples-stroll-8': {
