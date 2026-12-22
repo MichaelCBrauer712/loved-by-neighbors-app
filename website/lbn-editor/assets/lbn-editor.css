@@ -1,0 +1,84 @@
+.lbne { --green: #1f4d3a; --brown: #2a1b10; --cream: #fbf6ec; --gold: #f2b544; --red: #a93226; --line: #dccfb8; max-width: 720px; padding: 4px 0 48px; color: var(--brown); font-size: 16px; line-height: 1.5; }
+.lbne *, .lbne *::before { box-sizing: border-box; }
+.lbne p { font-size: inherit; margin: 0 0 12px; }
+.lbne h3 { font-size: 18px; margin: 28px 0 10px; color: var(--brown); }
+.lbne-title { font-size: 26px; line-height: 1.2; margin: 8px 0 14px; color: var(--green); overflow-wrap: anywhere; }
+.lbne-back { display: inline-block; padding: 10px 10px 10px 0; color: var(--green); font-weight: 600; text-decoration: none; }
+.lbne-lead { max-width: 60ch; }
+.lbne .lbne-help { color: #6b5a47; font-size: 14px; margin: 6px 0; max-width: 60ch; }
+.lbne .lbne-after { margin: 24px 0 14px; }
+.lbne-form, .lbne-title ~ .lbne-help + .lbne-card, .lbne-title ~ .lbne-help + .lbne-tabs { margin-top: 18px; }
+.lbne-wait { padding: 40px 0; color: #6b5a47; }
+.lbne a:focus-visible, .lbne button:focus-visible, .lbne summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; box-shadow: none; }
+
+.lbne-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 18px; border: 1.5px solid var(--green); border-radius: 8px; background: #fff; color: var(--green); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.lbne-btn:hover { background: var(--cream); color: var(--green); }
+.lbne-btn:disabled { opacity: .6; cursor: default; }
+.lbne-primary { background: var(--green); color: #fff; }
+.lbne-primary:hover { background: #173a2c; color: #fff; }
+.lbne-danger { border-color: var(--red); color: var(--red); }
+.lbne-danger:hover { color: var(--red); }
+.lbne-small { min-height: 44px; padding: 4px 14px; font-size: 15px; }
+
+.lbne-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.lbne-list:empty { display: none; }
+.lbne-list > li { display: flex; align-items: center; margin: 0; padding-right: 10px; border-top: 1px solid var(--line); }
+.lbne-list > li:first-child { border-top: 0; }
+.lbne-row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 13px 8px 13px 14px; color: var(--brown); text-decoration: none; }
+a.lbne-row:hover strong { text-decoration: underline; color: var(--green); }
+.lbne-main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.lbne-main strong { font-size: 16px; }
+.lbne-main > span { font-size: 14px; color: #6b5a47; }
+.lbne-count { font-size: 14px; color: #6b5a47; text-align: right; max-width: 40%; }
+.lbne-pills:empty { display: none; }
+.lbne-pill { display: inline-block; margin: 4px 6px 0 0; padding: 1px 9px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+.lbne-off { background: #e6e0d6; color: #4b3d2f; }
+.lbne-de { background: #fdeecb; color: #6b4a00; }
+.lbne-group { margin: 16px 0; }
+.lbne summary { padding: 11px 0; font-weight: 600; cursor: pointer; }
+
+.lbne input[type=text], .lbne input[type=url], .lbne input[type=search], .lbne input[type=number], .lbne input[type=date], .lbne input[type=datetime-local], .lbne textarea, .lbne select { display: block; width: 100%; max-width: 100%; min-height: 46px; margin: 0; padding: 9px 12px; border: 1px solid #8d7c66; border-radius: 8px; background-color: #fff; color: var(--brown); font: inherit; font-size: 16px; line-height: 1.5; }
+.lbne select { padding-right: 32px; }
+.lbne input:focus, .lbne textarea:focus, .lbne select:focus { border-color: var(--green); outline: 2px solid var(--green); outline-offset: 0; box-shadow: none; }
+.lbne input[type=search] + select { margin-top: 8px; }
+.lbne-field { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
+.lbne-field label:not(.lbne-check), .lbne legend { display: block; margin: 0 0 6px; padding: 0; font-weight: 600; font-size: 16px; }
+.lbne-german { margin-top: 12px; padding-left: 12px; border-left: 3px solid var(--gold); }
+.lbne-left { display: block; margin-top: 4px; font-size: 13px; color: #6b5a47; text-align: right; }
+.lbne-check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.lbne .lbne-check input { flex: none; width: 24px; height: 24px; min-width: 24px; margin: 0; }
+.lbne .lbne-check input[type=checkbox]:checked::before { width: 28px; height: 28px; margin: -3px 0 0 -4px; }
+.lbne .lbne-check input[type=radio]:checked::before { width: 12px; height: 12px; margin: 5px; line-height: 1; }
+.lbne-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 16px; }
+.lbne .lbne-error { margin: 8px 0 0; color: var(--red); font-weight: 600; }
+.lbne-bar { position: sticky; bottom: 0; z-index: 2; padding: 12px 0; background: #f0f0f1; border-top: 1px solid var(--line); }
+.lbne-bar .lbne-btn { width: 100%; }
+.lbne-more { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+.lbne-box { margin: 0 0 18px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.lbne-box p:last-child { margin: 0; }
+.lbne-box a { color: var(--green); font-weight: 600; display: inline-block; padding: 6px 0; }
+.lbne-good { background: #e4f1e9; border-color: #9cc5ae; }
+.lbne-warn { background: #fdf3da; border-color: #e2bd62; }
+.lbne-bad { background: #fbe9e6; border-color: #dfa198; }
+fieldset.lbne-box legend { float: left; width: 100%; }
+fieldset.lbne-box legend + * { clear: both; }
+
+.lbne-tabs { display: flex; gap: 8px; margin: 0 0 12px; }
+.lbne-tab { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brown); font: inherit; cursor: pointer; }
+.lbne-tab[aria-pressed=true] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+.lbne-card { margin: 0 0 18px; padding: 18px; border-radius: 14px; background: var(--cream); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.lbne-card h3 { margin: 0 0 8px; font-size: 21px; color: var(--green); }
+.lbne-card dl { display: grid; grid-template-columns: minmax(90px, 36%) 1fr; gap: 6px 12px; margin: 14px 0 0; font-size: 15px; }
+.lbne-card dt { color: #6b5a47; }
+.lbne-card dd { margin: 0; }
+.lbne .lbne-tiplabel { margin: 14px 0 2px; font-weight: 600; color: var(--green); }
+.lbne-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.lbne-dialog { width: min(440px, calc(100vw - 32px)); padding: 22px; border: 0; border-radius: 14px; color: var(--brown); }
+.lbne-dialog h3 { margin-top: 0; }
+.lbne-dialog::backdrop { background: rgba(42, 27, 16, .5); }
+
+@media (max-width: 600px) {
+  .lbne-wrap { margin-right: 10px; }
+  .lbne-actions .lbne-btn, .lbne-more .lbne-btn { width: 100%; }
+}
