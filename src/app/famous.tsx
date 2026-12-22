@@ -50,6 +50,7 @@ function Person({ f, de }: { f: FamousNeighbor; de: boolean }) {
         <Text style={styles.name}>{f.name}</Text>
       </View>
       <Text style={styles.who}>{de ? f.whoDe : f.who}</Text>
+      <Text style={styles.bio}>{de ? f.bioDe : f.bio}</Text>
       <Text style={styles.town}>
         {f.town}
         {when}
@@ -73,6 +74,7 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: space(2) },
   name: { fontSize: 16, fontWeight: '800', color: colors.text, flex: 1 },
   who: { fontSize: 14, color: colors.text },
+  bio: { fontSize: 14, lineHeight: 20, color: colors.muted, marginTop: 4 },
   town: { fontSize: 13, color: colors.muted },
   link: { fontSize: 14, color: colors.primary, textDecorationLine: 'underline', marginBottom: space(2) },
 });
