@@ -47,33 +47,33 @@ const NARRATION: Record<string, Record<Lang, Narration>> = {
       text: 'Sie sind auf der Third Street South, dem ältesten Einkaufsviertel von Naples. Lange vor den Boutiquen kaufte man hier Lebensmittel und alles für den Alltag. Suchen Sie das alte Mercantile Building, ein zweistöckiges Holzhaus mit verputzter Fassade. Es wurde 1919 gebaut und gilt als das erste Geschäftshaus der Stadt, ein Kaufladen für alle. 1946 kamen Julius und Dorette Fleischmann mit ihrer Jacht nach Naples, kauften das Haus und füllten es mit Antiquitäten, und die Straße wurde langsam zu der eleganten Adresse, die Sie heute sehen. Der Golf ist nur zwei Blocks entfernt. Riechen Sie schon das Salz?',
     },
   },
-  'old-naples-stroll-4': {
-    en: {
-      audio: require('../../assets/audio/old-naples-stroll-4-en.mp3'),
-      text: "This is Palm Cottage, built in 1895 and known as the oldest house in Naples. Look at the walls. They are tabby, a kind of homemade concrete that coastal builders mixed from sand, water and seashells. The cottage belonged to Walter Haldeman, a newspaper publisher from Louisville, Kentucky. He did not stop at a cottage. In 1890 he had bought the whole town company at auction, with its hotel, its pier and its steamship, for $50,000. Today the Naples Historical Society looks after the house. If the door is open, go in.",
-    },
-    de: {
-      audio: require('../../assets/audio/old-naples-stroll-4-de.mp3'),
-      text: 'Das ist Palm Cottage, erbaut 1895 und bekannt als das älteste Haus von Naples. Sehen Sie sich die Wände an. Sie bestehen aus Tabby, einer Art hausgemachtem Beton, den man an der Küste aus Sand, Wasser und Muscheln mischte. Das Haus gehörte Walter Haldeman, einem Zeitungsverleger aus Louisville in Kentucky. Bei einem Häuschen blieb es nicht. Schon 1890 hatte er bei einer Auktion die ganze Stadtgesellschaft gekauft, samt Hotel, Pier und Dampfschiff, für 50.000 Dollar. Heute kümmert sich die Naples Historical Society um das Haus. Wenn die Tür offen steht, gehen Sie hinein.',
-    },
-  },
   'old-naples-stroll-5': {
     en: {
       audio: require('../../assets/audio/old-naples-stroll-5-en.mp3'),
-      text: "Here is where Naples began. In 1888 the founders built a pier, six hundred feet out into the Gulf, because there were no roads. Every guest and every trunk came in over the water. The first guest at the town's hotel was Rose Cleveland, the sister of the President. Storms have never left this pier alone. A hurricane took it in 1910, and Hurricane Donna took it in 1960. Hurricane Ian broke it again in 2022. Each time, Naples decided to build it back. Now find a spot on the sand. On a clear evening, watch the very last second of the sun. You may see a flash of green.",
+      text: "This is Palm Cottage, built in 1895 and known as the oldest house in Naples. Look at the walls. They are tabby, a kind of homemade concrete that coastal builders mixed from sand, water and seashells. The cottage belonged to Walter Haldeman, a newspaper publisher from Louisville, Kentucky. He did not stop at a cottage. In 1890 he had bought the whole town company at auction, with its hotel, its pier and its steamship, for $50,000. Today the Naples Historical Society looks after the house. If the door is open, go in.",
     },
     de: {
       audio: require('../../assets/audio/old-naples-stroll-5-de.mp3'),
-      text: 'Hier hat Naples angefangen. 1888 bauten die Gründer einen Pier, gut 180 Meter weit in den Golf hinaus, denn Straßen gab es nicht. Jeder Gast und jeder Koffer kam über das Wasser. Der erste Gast im Hotel der Stadt war Rose Cleveland, die Schwester des Präsidenten. Die Stürme haben diesen Pier nie in Ruhe gelassen. 1910 riss ihn ein Hurrikan weg, 1960 war es Hurrikan Donna. Und 2022 zerstörte ihn Hurrikan Ian erneut. Jedes Mal beschloss Naples, ihn wieder aufzubauen. Suchen Sie sich jetzt einen Platz im Sand. Achten Sie an einem klaren Abend auf die allerletzte Sekunde der Sonne. Vielleicht sehen Sie einen grünen Blitz.',
+      text: 'Das ist Palm Cottage, erbaut 1895 und bekannt als das älteste Haus von Naples. Sehen Sie sich die Wände an. Sie bestehen aus Tabby, einer Art hausgemachtem Beton, den man an der Küste aus Sand, Wasser und Muscheln mischte. Das Haus gehörte Walter Haldeman, einem Zeitungsverleger aus Louisville in Kentucky. Bei einem Häuschen blieb es nicht. Schon 1890 hatte er bei einer Auktion die ganze Stadtgesellschaft gekauft, samt Hotel, Pier und Dampfschiff, für 50.000 Dollar. Heute kümmert sich die Naples Historical Society um das Haus. Wenn die Tür offen steht, gehen Sie hinein.',
     },
   },
   'old-naples-stroll-6': {
     en: {
       audio: require('../../assets/audio/old-naples-stroll-6-en.mp3'),
-      text: "You have crossed from the Gulf to the bay, and this is Crayton Cove. People once called it the Back Bay, a sheltered harbor where boats could wait out the weather. It is named for Ed Crayton, a developer and the first president of the town council. The fishing charters still tie up at the City Dock, so if you come at the right hour, you can see what they caught. The Dock restaurant has been feeding people here since 1976. That is our walk, from the main street to the beach to the bay. Thank you for walking it with us. Now go and get some dinner.",
+      text: "Here is where Naples began. In 1888 the founders built a pier, six hundred feet out into the Gulf, because there were no roads. Every guest and every trunk came in over the water. The first guest at the town's hotel was Rose Cleveland, the sister of the President. Storms have never left this pier alone. A hurricane took it in 1910, and Hurricane Donna took it in 1960. Hurricane Ian broke it again in 2022. Each time, Naples decided to build it back. Now find a spot on the sand. On a clear evening, watch the very last second of the sun. You may see a flash of green.",
     },
     de: {
       audio: require('../../assets/audio/old-naples-stroll-6-de.mp3'),
+      text: 'Hier hat Naples angefangen. 1888 bauten die Gründer einen Pier, gut 180 Meter weit in den Golf hinaus, denn Straßen gab es nicht. Jeder Gast und jeder Koffer kam über das Wasser. Der erste Gast im Hotel der Stadt war Rose Cleveland, die Schwester des Präsidenten. Die Stürme haben diesen Pier nie in Ruhe gelassen. 1910 riss ihn ein Hurrikan weg, 1960 war es Hurrikan Donna. Und 2022 zerstörte ihn Hurrikan Ian erneut. Jedes Mal beschloss Naples, ihn wieder aufzubauen. Suchen Sie sich jetzt einen Platz im Sand. Achten Sie an einem klaren Abend auf die allerletzte Sekunde der Sonne. Vielleicht sehen Sie einen grünen Blitz.',
+    },
+  },
+  'old-naples-stroll-8': {
+    en: {
+      audio: require('../../assets/audio/old-naples-stroll-8-en.mp3'),
+      text: "You have crossed from the Gulf to the bay, and this is Crayton Cove. People once called it the Back Bay, a sheltered harbor where boats could wait out the weather. It is named for Ed Crayton, a developer and the first president of the town council. The fishing charters still tie up at the City Dock, so if you come at the right hour, you can see what they caught. The Dock restaurant has been feeding people here since 1976. That is our walk, from the main street to the beach to the bay. Thank you for walking it with us. Now go and get some dinner.",
+    },
+    de: {
+      audio: require('../../assets/audio/old-naples-stroll-8-de.mp3'),
       text: 'Sie sind vom Golf zur Bucht gelaufen, und das hier ist Crayton Cove. Früher nannte man es Back Bay, einen geschützten Hafen, in dem Boote schlechtes Wetter abwarten konnten. Benannt ist es nach Ed Crayton, einem Bauunternehmer und dem ersten Präsidenten des Stadtrats. Am City Dock legen bis heute die Angelboote an. Wenn Sie zur richtigen Stunde kommen, sehen Sie den Fang des Tages. Das Restaurant The Dock bewirtet hier seit 1976 seine Gäste. Das war unser Rundgang, von der Hauptstraße zum Strand und zur Bucht. Danke, dass Sie mit uns gegangen sind. Und jetzt gehen Sie etwas essen.',
     },
   },
