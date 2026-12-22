@@ -72,6 +72,13 @@ export default function Visit() {
           locked={!pass.active}
           onPress={() => router.push('/pinmap')}
         />
+        <Row
+          icon="star-outline"
+          title={lang === 'de' ? 'Berühmte Nachbarn' : 'Famous Neighbors'}
+          sub={lang === 'de' ? 'Prominente, die in Naples und auf Marco Island leben' : 'Celebrities who call Naples and Marco Island home'}
+          locked={!pass.active}
+          onPress={() => router.push('/famous')}
+        />
       </View>
 
       <Text style={styles.h2}>{t.toursHeading2}</Text>

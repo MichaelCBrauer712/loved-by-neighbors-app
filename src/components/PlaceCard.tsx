@@ -3,7 +3,7 @@ import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-nati
 import { NO_PARKING_INFO } from '../data/placeParking';
 import { countTap } from '../data/taps';
 import type { GuidePlace } from '../data/visitorGuide';
-import { votesFor } from '../data/votes';
+import { isStaple, votesFor } from '../data/votes';
 import { placeParking, ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { colors, radius, space } from '../theme';
@@ -41,6 +41,12 @@ export function PlaceCard({ place, showSection }: { place: GuidePlace; showSecti
         <View style={styles.badge}>
           <Ionicons name="star" size={11} color={colors.text} />
           <Text style={styles.badgeText}>{place.badge}</Text>
+        </View>
+      ) : null}
+      {isStaple(place.since) ? (
+        <View style={[styles.badge, { backgroundColor: colors.tint }]}>
+          <Ionicons name="ribbon" size={11} color={colors.primary} />
+          <Text style={[styles.badgeText, { color: colors.primary }]}>{t.stapleSince(place.since!)}</Text>
         </View>
       ) : null}
       {votes > 0 || place.section === 'locals' ? (

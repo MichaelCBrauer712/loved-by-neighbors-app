@@ -41,6 +41,7 @@ export default function RootLayout() {
         <Stack.Screen name="parking" options={{ title: '' }} />
         <Stack.Screen name="stays" options={{ title: '' }} />
         <Stack.Screen name="pinmap" options={{ title: '' }} />
+        <Stack.Screen name="famous" options={{ title: '' }} />
       </Stack>
       </VisitorPassProvider>
       </SavedProvider>

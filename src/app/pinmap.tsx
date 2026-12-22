@@ -23,8 +23,8 @@ type Kind = 'water' | 'food' | 'sights' | 'nature' | 'kids' | 'shops' | 'golf' |
 
 const KIND_OF: Record<string, Kind> = {
   beaches: 'water', 'on-water': 'water',
-  'fine-dining': 'food', waterfront: 'food', dinner: 'food', lunch: 'food', desserts: 'food', locals: 'food',
-  'must-see': 'sights', arts: 'sights', events: 'sights', 'rainy-day': 'sights',
+  'fine-dining': 'food', waterfront: 'food', dinner: 'food', lunch: 'food', desserts: 'food', locals: 'food', staples: 'food', 'florida-food': 'food',
+  'must-see': 'sights', arts: 'sights', events: 'sights', sports: 'sights', 'rainy-day': 'sights',
   'day-trips': 'nature', nearby: 'nature', fishing: 'nature',
   kids: 'kids', shopping: 'shops', spas: 'shops', golf: 'golf', nightlife: 'golf',
 };

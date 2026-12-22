@@ -105,14 +105,14 @@ const IDS: Record<ZoneId, string[]> = {
   lee: [
     'sanibel', 'ding-darling', 'edison-ford', 'koreshan', 'bubble-room', 'mucky-duck', 'green-flash', 'gramma-dots',
     'doc-fords', 'blue-giraffe', 'tutti-pazzi', 'over-easy', 'lazy-flamingo', 'shell-museum', 'causeway-beaches',
-    'captiva-cruises', 'mound-house', 'imaginarium', 'everblades',
+    'captiva-cruises', 'mound-house', 'imaginarium', 'everblades', 'red-sox-spring', 'twins-spring',
    'murder-mystery-train', 'pirate-cruise', 'fasttrax', 'escape-rooms', 'capt-jp', 'parasail-fmb'],
   bonita: ['barefoot', 'dog-beach', 'wonder-gardens', 'flamingo-flea', 'promenade-bonita', 'bonita-fairways'],
   north: [
     'vanderbilt', 'delnor-wiggins', 'bicyclette', 'tigress', 'em-ons', 'wiggins-pass', 'artis-naples', 'art-district',
     'mercato', 'gumbo-limbo', 'turtle-club', 'baleen', 'buzzs', 'bay-house', 'royal-scoop', 'sub-zero', 'tiburon',
     'laplaya-golf', 'blue-martini', 'burn-lounge', 'sun-n-fun', 'ritz-spa', 'spaterre', 'baker', 'cmon', 'clear-kayak',
-    'sports-complex', 'great-wolf', 'ritz-grill', 'wine-food',
+    'sports-complex', 'great-wolf', 'ritz-grill', 'wine-food', 'pewter-mug', 'jacks-bait-shack', 'fc-naples',
   ],
   midtown: [
     'clam-pass', 'zoo', 'tong-yin', 'pastrami-dans', 'venetian-village', 'm-waterfront', 'rhodes-end', 'saks',
@@ -129,12 +129,12 @@ const IDS: Record<ZoneId, string[]> = {
     'marissa-collections', 'john-craig', 'provident', 'lacquaniti', 'limon-rooftop', 'vine-room', 'london-club',
     'spa-on-fifth', 'national-art-fair', 'fourth-of-july', 'stone-crab-fest', 'christmas-third', 'depot-museum',
     'palm-cottage', 'water-shuttle', 'miss-naples', 'pure-florida', 'wheels-tours', 'food-tour',
-    'third-street-market', 'cambier-park', 'baker-park', 'sails', 'nye-naples',
+    'third-street-market', 'cambier-park', 'baker-park', 'sails', 'nye-naples', 'ridgway',
    'naples-trolley', 'pinchers-tin-city'],
   east: [
     'botanical-garden', 'real-macaw', 'celebration-park', 'port-o-call', 'naples-outfitters', 'a-jaron', 'tpc-treviso',
     'lely', 'eagle-lakes', 'pickleball', 'rebeccas', 'childrens-garden', 'swamp-buggy', 'us-open-pickleball',
-    'night-lights', 'coral-cay',
+    'night-lights', 'coral-cay', 'spankys', 'seventh-south', 'cracklin-jacks',
   ],
   marco: [
     'keewaydin', 'marco-tigertail', 'rookery-bay', 'keewaydin-backwater', 'dolphin-explorer', 'little-bar',
@@ -146,7 +146,7 @@ const IDS: Record<ZoneId, string[]> = {
     'everglades-airboat', 'big-cypress', 'ten-thousand-islands-fishing', 'manatees', 'paddle-mangroves',
     'seafood-fest', 'museum-everglades', 'smallwood-store', 'ten-thousand-islands-tour', 'ec-airboats',
     'rod-gun-club', 'camellia-street', 'city-seafood', 'havana-cafe', 'island-cafe-ec', 'grimms-stone-crab',
-    'ochopee-post-office', 'collier-seminole', 'fakahatchee',
+    'ochopee-post-office', 'collier-seminole', 'fakahatchee', 'triad-seafood',
    'captain-bobs', 'speedys-airboat', 'wootens'],
   inland: ['corkscrew', 'seminole-casino', 'immokalee-museum', 'lake-trafford', 'ave-maria'],
 };

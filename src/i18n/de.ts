@@ -52,6 +52,7 @@ export const DE_UI = {
   directions: 'Route',
   lovedByLocals: 'Lokaler Favorit',
   pickedBy: (n: number) => (n === 1 ? 'Von 1 Nachbarn empfohlen' : `Von ${n} Nachbarn empfohlen`),
+  stapleSince: (y: number) => `Lokale Institution seit ${y}`,
   localStory: 'Lokale Geschichte',
   sources: 'Quellen',
   localFish: 'Heimische Fische',
@@ -158,6 +159,9 @@ export const DE_SECTIONS: Record<string, { title: string; subtitle: string }> = 
   events: { title: 'Veranstaltungen im Jahr', subtitle: 'Feste und große Events, für die sich die Planung lohnt' },
   'fine-dining': { title: 'Feine Küche', subtitle: 'Für den besonderen Abend' },
   locals: { title: 'Beliebt bei Einheimischen', subtitle: 'Bewährte Lieblingsadressen in Naples' },
+  staples: { title: 'Lokale Institutionen', subtitle: 'Bars und Restaurants, die es seit 10 Jahren oder länger gibt' },
+  'florida-food': { title: 'Alligator & Florida-Küche', subtitle: 'Alligator, Steinkrabben, Froschschenkel, Zackenbarsch und Key Lime Pie' },
+  sports: { title: 'Sport live', subtitle: 'Baseball-Frühjahrstraining, Profifußball und Eishockey' },
   shopping: { title: 'Exklusives Shopping', subtitle: 'Luxusmarken, Boutiquen und Bummeln am Wasser' },
   'day-trips': { title: 'Tagesausflüge', subtitle: 'Everglades, Sanibel, Fort Myers und das wilde Florida' },
   nearby: { title: 'Marco, Sanibel & Everglades City', subtitle: 'Essen und Sehenswertes außerhalb von Naples' },
@@ -628,8 +632,10 @@ export const DE_PLACES: Record<string, Text> = {
     tip: 'Während der US Open ist der Eintritt zum Gelände und zu den 59 Außenplätzen frei. Den Rest des Jahres nach offenen Spielzeiten im Park schauen.',
   },
   'seventh-south': {
-    blurb: 'Livemusik, schräge Einrichtung und einer der wenigen Orte in Naples, die dienstags bis samstags bis 1 Uhr geöffnet haben.',
-    tip: 'Die Adresse, wenn alles andere schließt.',
+    name: 'Seventh South Waterfront',
+    area: 'Bayshore Drive, East Naples',
+    blurb: 'Livemusik und spätes Essen am Haldeman Creek, gegenüber vom Celebration Park. Die Bar hat dienstags bis sonntags bis 1 Uhr geöffnet.',
+    tip: '2025 aus Old Naples hierher umgezogen. Immer noch die Adresse, wenn alles andere schon zu hat.',
   },
   'limon-rooftop': {
     area: 'AC Hotel, Fifth Avenue South',
@@ -1247,6 +1253,71 @@ export const DE_PLACES: Record<string, Text> = {
     blurb: "Ein lockeres Fischlokal am Wasser in Tin City: Krebsbeine, Zackenbarsch-Sandwiches, frittierte Garnelen und kalte Getränke auf einer Terrasse über der Bucht.",
     tip: "Ein einfaches Familien-Mittagessen beim Bummel durch Tin City. Draußen sitzen und den Booten zusehen.",
     area: "Tin City, an der Naples Bay",
+  },
+  'pewter-mug': {
+    area: 'North Naples, am US-41',
+    blurb: 'Steakhaus in Naples seit 1970, bekannt für Prime Rib und eine Suppen- und Salatbar, die zu jedem Hauptgericht dazugehört.',
+    tip: 'Es zieht ein Stück weiter nördlich am US-41 in das ehemalige Fish Crazy. Prüfen Sie vorher die Adresse.',
+  },
+  spankys: {
+    area: 'East Naples, Airport-Pulling Road',
+    blurb: 'Familienliebling seit 1984 voller Nostalgie-Deko. Die Salatbar ist ein Ford Modell T von 1924.',
+    tip: 'Toll mit Kindern. Einheimische bestellen Burger, Chicken Tenders und Prime Rib.',
+  },
+  ridgway: {
+    area: 'Third Street South',
+    blurb: 'Seit 2001 eine feste Größe an der Third Street, vom Naples-Gastronomen Tony Ridgway: amerikanische Küche mit französischer Technik.',
+    tip: 'Gut für ein entspanntes Mittagessen nach dem Bummel über die Third Street.',
+  },
+  'jacks-bait-shack': {
+    area: 'North Naples, Imperial Golf Course Blvd',
+    blurb: 'Unkomplizierte Fischbar im Viertel mit voller Bar, Terrasse und Fernsehern fürs Spiel, zu Preisen, die Einheimische mögen.',
+    tip: 'Gut, um mit den Stammgästen ein Spiel zu schauen.',
+  },
+  'cracklin-jacks': {
+    area: 'Golden Gate, östlich von Naples',
+    blurb: 'Alte Florida-Küche im Cracker-Stil: Alligator, Froschschenkel und Wels. 2025 in der TV-Sendung Diners, Drive-Ins and Dives.',
+    tip: 'Noch nie Alligator gegessen? Fangen Sie mit den frittierten Häppchen an. Es schmeckt mild, ein bisschen wie Hähnchen.',
+  },
+  'triad-seafood': {
+    blurb: 'Ein echter Fischereibetrieb am Barron River, mit Steinkrabben satt in der Saison und frittiertem Alligatorschwanz.',
+    tip: 'Die Steinkrabben-Saison läuft vom 15. Oktober bis 1. Mai. Essen Sie auf dem Steg und sehen Sie den Booten beim Entladen zu.',
+  },
+  'fc-naples': {
+    name: 'FC Naples (Fußball)',
+    area: 'Paradise Coast Sports Complex, North Naples',
+    blurb: 'Das Profi-Fußballteam von Naples spielt in der USL League One, mit Heimspielen vom Frühjahr bis in den Herbst in einem Stadion für 5.000 Zuschauer an der I-75.',
+    tip: 'Rasenplätze auf dem Wall gibt es ab etwa 8 $, also eine Decke mitbringen. Anstoß ist meist um 19 oder 19:30 Uhr, der Blue Lot nördlich des Stadions ist kostenlos.',
+  },
+  'red-sox-spring': {
+    name: 'Frühjahrstraining der Boston Red Sox',
+    area: 'JetBlue Park, Fort Myers (ca. 45 Min.)',
+    blurb: 'Die Red Sox trainieren in einer Kopie des Fenway Park, samt Green Monster. 2027 geht es am 19. Februar los, mit 17 Heimspielen bis Ende März.',
+    tip: 'Wochenendspiele gegen die Yankees und Twins sind zuerst ausverkauft. Die meisten Spiele sind nachmittags, also Hut und Sonnencreme mitnehmen.',
+  },
+  'twins-spring': {
+    name: 'Frühjahrstraining der Minnesota Twins',
+    area: 'Hammond Stadium, Fort Myers (ca. 40 Min.)',
+    blurb: 'Die Twins bestreiten 2027 15 Heimspiele, los geht es am 19. Februar gegen die Rays. Am 18. März empfangen sie die Red Sox zum Chairman\u2019s Cup.',
+    tip: 'Hammond liegt etwas näher an Naples als der JetBlue Park, und Karten sind oft leichter zu bekommen als für die Red Sox.',
+  },
+  'rays-spring': {
+    name: 'Frühjahrstraining der Tampa Bay Rays',
+    area: 'Charlotte Sports Park, Port Charlotte (ca. 1 Std. 15 Min.)',
+    blurb: 'Die Rays sind 2026 nach Hurrikan-Reparaturen nach Port Charlotte zurückgekehrt. Ein entspannter Ballpark mit einem Holzsteg rund ums Outfield.',
+    tip: 'Verbinden Sie es auf dem Heimweg mit einem Halt in Punta Gorda.',
+  },
+  'braves-spring': {
+    name: 'Frühjahrstraining der Atlanta Braves',
+    area: 'CoolToday Park, North Port (ca. 1 Std. 20 Min.)',
+    blurb: 'Seit 2019 das Frühjahrsquartier der Braves, mit Rasen und Bar im Outfield.',
+    tip: 'Die Rasenplätze sind der günstigste Eintritt, und Kinder lieben sie.',
+  },
+  'sarasota-spring': {
+    name: 'Frühjahrstraining der Orioles und Pirates',
+    area: 'Sarasota und Bradenton (ca. 2 Std.)',
+    blurb: 'Die Orioles spielen im Ed Smith Stadium in Sarasota, die Pirates im LECOM Park in Bradenton, dem ältesten Stadion der Grapefruit League.',
+    tip: 'Lohnt sich, wenn Sie ohnehin Sarasotas Strände oder das Ringling Museum besuchen.',
   },
 };
 

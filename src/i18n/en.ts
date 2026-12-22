@@ -47,6 +47,7 @@ export const EN_UI: typeof DE_UI = {
   directions: 'Directions',
   lovedByLocals: 'Local favorite',
   pickedBy: (n: number) => (n === 1 ? 'Picked by 1 neighbor' : `Picked by ${n} neighbors`),
+  stapleSince: (y: number) => `Local staple since ${y}`,
   localStory: 'Local story',
   sources: 'Sources',
   localFish: 'Local fish',

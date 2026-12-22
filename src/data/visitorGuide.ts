@@ -15,6 +15,9 @@ export type GuideSectionId =
   | 'lunch'
   | 'desserts'
   | 'locals'
+  | 'staples'
+  | 'florida-food'
+  | 'sports'
   | 'shopping'
   | 'day-trips'
   | 'nearby'
@@ -46,6 +49,10 @@ export interface GuidePlace {
   website?: string;
   price?: '$' | '$$' | '$$$' | '$$$$';
   badge?: string; // e.g. "Michelin Guide 2026"
+  /** Year it opened. 10+ years old shows a "Local staple since" badge and lists it in Local Staples. */
+  since?: number;
+  /** Other sections the place also shows up in. */
+  also?: GuideSectionId[];
   /** Shows an "On the water" badge */
   waterfront?: boolean;
   /** Subheading inside a section, e.g. "Jewelry & watches" (see GUIDE_GROUPS) */
@@ -66,8 +73,11 @@ export const GUIDE_SECTIONS: GuideSection[] = [
   { id: 'lunch', title: 'Breakfast & Lunch', subtitle: 'Easy daytime spots between the beach and the shops', icon: 'cafe-outline' },
   { id: 'desserts', title: 'Desserts & Ice Cream', subtitle: 'Gelato, ice cream and chocolate', icon: 'ice-cream-outline' },
   { id: 'locals', title: 'Loved by Locals', subtitle: 'Long-running Naples favorites', icon: 'heart-outline' },
+  { id: 'staples', title: 'Local Staples', subtitle: 'Bars and restaurants that have lasted 10 years or more', icon: 'ribbon-outline' },
+  { id: 'florida-food', title: 'Gator & Florida Flavors', subtitle: 'Gator, stone crab, frog legs, grouper and key lime pie', icon: 'fish-outline' },
   { id: 'shopping', title: 'High-End Shopping', subtitle: 'Luxury brands, boutiques and waterfront strolls', icon: 'bag-handle-outline' },
   { id: 'golf', title: 'Golf & Pickleball', subtitle: 'Courses you can play, with green fees', icon: 'golf-outline' },
+  { id: 'sports', title: 'Game Day', subtitle: 'Spring training baseball, pro soccer and hockey', icon: 'baseball-outline' },
   { id: 'nightlife', title: 'Nightlife & Live Music', subtitle: 'Rooftops, jazz, wine bars and late nights', icon: 'musical-notes-outline' },
   { id: 'kids', title: 'Kids & Families', subtitle: 'Water slides, animals and nature for kids', icon: 'happy-outline' },
   { id: 'spas', title: 'Spas', subtitle: 'Resort spas and day spas', icon: 'flower-outline' },
@@ -261,6 +271,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   // Loved by Locals (starter picks until the group vote comes in)
   {
     id: 'the-dock',
+    since: 1976,
     section: 'locals',
     name: 'The Dock at Crayton Cove',
     area: 'Old Naples',
@@ -272,6 +283,8 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'kellys',
+    also: ['florida-food'],
+    since: 1953,
     section: 'locals',
     name: 'Kelly\u2019s Fish House Dining Room',
     area: 'Downtown',
@@ -283,6 +296,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'pastrami-dans',
+    since: 1975,
     section: 'locals',
     name: 'Pastrami Dan\u2019s',
     area: 'Central Naples',
@@ -303,6 +317,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'riverwalk',
+    since: 1974,
     section: 'locals',
     name: 'Riverwalk at Tin City',
     area: 'Downtown',
@@ -1188,11 +1203,12 @@ export const GUIDE_PLACES: GuidePlace[] = [
   {
     id: 'seventh-south',
     section: 'nightlife',
-    name: 'Seventh South',
-    area: 'Naples',
-    blurb: 'Live music, eclectic decor and one of the few spots in Naples open until 1 am, Tuesday to Saturday.',
-    tip: 'The place to go when everything else is closing.',
-    mapQuery: 'Seventh South Naples',
+    name: 'Seventh South Waterfront',
+    area: 'Bayshore Drive, East Naples',
+    blurb: 'Live music and late food on Haldeman Creek, across from Celebration Park. The bar stays open until 1 am, Tuesday to Sunday.',
+    tip: 'It moved here from Old Naples in 2025. Still the place to go when everything else is closing.',
+    mapQuery: 'Seventh South Waterfront Bayshore Drive Naples',
+    waterfront: true,
   },
   {
     id: 'limon-rooftop',
@@ -1250,6 +1266,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'little-bar',
+    also: ['staples'],
     section: 'nightlife',
     name: 'Little Bar Restaurant',
     area: 'Goodland, near Marco Island',
@@ -1470,6 +1487,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'snook-inn',
+    since: 1985,
     section: 'nearby',
     name: 'Snook Inn',
     area: 'Marco Island',
@@ -1552,6 +1570,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'stans-idle-hour',
+    also: ['staples', 'nightlife'],
     section: 'nearby',
     name: 'Stan’s Idle Hour',
     area: 'Goodland',
@@ -1729,6 +1748,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'rod-gun-club',
+    also: ['staples', 'florida-food'],
     section: 'nearby',
     name: 'Everglades Rod and Gun Club',
     area: 'Everglades City',
@@ -1740,6 +1760,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'camellia-street',
+    also: ['florida-food'],
     section: 'nearby',
     name: 'Camellia Street Grill',
     area: 'Everglades City',
@@ -1752,6 +1773,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'city-seafood',
+    also: ['florida-food'],
     section: 'nearby',
     name: 'City Seafood',
     area: 'Everglades City',
@@ -1775,6 +1797,7 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'island-cafe-ec',
+    also: ['florida-food'],
     section: 'nearby',
     name: 'Island Cafe',
     area: 'Everglades City',
@@ -2085,12 +2108,14 @@ export const GUIDE_PLACES: GuidePlace[] = [
   },
   {
     id: 'everblades',
-    section: 'events',
+    section: 'sports',
+    also: ['events'],
     name: "Florida Everblades hockey",
     area: "Hertz Arena, Estero",
     blurb: "Pro minor-league hockey from October to April, about 25 minutes north of Naples.",
     tip: "A fun, loud night out that most visitors never think of. Great for a rainy evening.",
     mapQuery: "Hertz Arena Estero",
+    website: 'https://www.floridaeverblades.com/',
   },
   {
     id: 'collier-seminole',
@@ -2324,6 +2349,133 @@ export const GUIDE_PLACES: GuidePlace[] = [
     mapQuery: "Pinchers Tin City Naples",
     price: "$$",
     waterfront: true,
+  },
+  // Local Staples (10+ years)
+  {
+    id: 'pewter-mug',
+    section: 'staples',
+    since: 1970,
+    name: 'The Pewter Mug',
+    area: 'North Naples, on US-41',
+    blurb: 'A Naples steakhouse since 1970, known for prime rib and a soup and salad bar that comes with every entr\u00e9e.',
+    tip: 'It is moving a short way north on US-41 into the old Fish Crazy space, so check the address before you go.',
+    mapQuery: 'The Pewter Mug Naples',
+    price: '$$$',
+  },
+  {
+    id: 'spankys',
+    section: 'staples',
+    since: 1984,
+    name: 'Spanky\u2019s Speakeasy',
+    area: 'East Naples, Airport-Pulling Road',
+    blurb: 'A family favorite since 1984, packed with vintage decor. The salad bar is a 1924 Ford Model T.',
+    tip: 'Fun for kids. Locals go for the burgers, chicken tenders and prime rib.',
+    mapQuery: 'Spankys Speakeasy 1550 Airport Pulling Rd N Naples',
+    price: '$$',
+  },
+  {
+    id: 'ridgway',
+    section: 'staples',
+    since: 2001,
+    name: 'Ridgway Bar & Grill',
+    area: 'Third Street South',
+    blurb: 'A Third Street fixture since 2001 from Naples restaurant veteran Tony Ridgway: American food with French technique.',
+    tip: 'Good for a relaxed lunch after shopping Third Street.',
+    mapQuery: 'Ridgway Bar and Grill Naples',
+    price: '$$$',
+  },
+  {
+    id: 'jacks-bait-shack',
+    section: 'staples',
+    also: ['locals'],
+    name: 'Jack\u2019s Bait Shack (Jack\u2019s Seafood Bar & Grill)',
+    area: 'North Naples, Imperial Golf Course Blvd',
+    blurb: 'A no-frills neighborhood seafood bar with a full bar, a patio and TVs for the game, at prices locals like.',
+    tip: 'A good place to watch a game with the regulars.',
+    mapQuery: 'Jacks Bait Shack 975 Imperial Golf Course Blvd Naples',
+    price: '$$',
+  },
+  // Gator & Florida Flavors
+  {
+    id: 'cracklin-jacks',
+    section: 'florida-food',
+    name: 'Cracklin\u2019 Jack\u2019s',
+    area: 'Golden Gate, east of Naples',
+    blurb: 'Cracker-style Old Florida cooking: gator, frog legs and catfish. Featured on Diners, Drive-Ins and Dives in 2025.',
+    tip: 'Never had gator? Start with the fried bites. It is mild, a bit like chicken.',
+    mapQuery: 'Cracklin Jacks Naples FL',
+    price: '$$',
+  },
+  {
+    id: 'triad-seafood',
+    section: 'florida-food',
+    group: 'Everglades City',
+    name: 'Triad Seafood Market & Cafe',
+    area: 'Everglades City',
+    blurb: 'A working fish house on the Barron River, with all-you-can-eat stone crab in season and fried gator tail.',
+    tip: 'Stone crab season runs October 15 to May 1. Eat on the dock and watch the boats unload.',
+    mapQuery: 'Triad Seafood Everglades City',
+    price: '$$',
+    waterfront: true,
+  },
+  // Game Day
+  {
+    id: 'fc-naples',
+    section: 'sports',
+    name: 'FC Naples soccer',
+    area: 'Paradise Coast Sports Complex, North Naples',
+    blurb: 'Naples\u2019 own pro soccer team plays in USL League One, with home games from spring into the fall in a 5,000-capacity stadium off I-75.',
+    tip: 'Lawn seats on the grassy berm start around $8, so bring a blanket. Kickoff is usually 7 or 7:30 pm, and the Blue Lot north of the stadium is free.',
+    mapQuery: 'Paradise Coast Sports Complex Naples',
+  },
+  {
+    id: 'red-sox-spring',
+    section: 'sports',
+    name: 'Boston Red Sox spring training',
+    area: 'JetBlue Park, Fort Myers (about 45 min)',
+    blurb: 'The Red Sox train at a copy of Fenway Park, Green Monster included. In 2027 they open on February 19 and play 17 home games into late March.',
+    tip: 'Weekend games against the Yankees and Twins sell out first. Most spring games are in the afternoon, so bring a hat and sunscreen.',
+    mapQuery: 'JetBlue Park Fort Myers',
+    website: 'https://www.mlb.com/redsox/spring-training',
+  },
+  {
+    id: 'twins-spring',
+    section: 'sports',
+    name: 'Minnesota Twins spring training',
+    area: 'Hammond Stadium, Fort Myers (about 40 min)',
+    blurb: 'The Twins play 15 home games in 2027, starting February 19 against the Rays. They host the Red Sox for the Chairman\u2019s Cup on March 18.',
+    tip: 'Hammond is a little closer to Naples than JetBlue Park, and tickets are often easier to get than for the Red Sox.',
+    mapQuery: 'Hammond Stadium Fort Myers',
+    website: 'https://www.mlb.com/twins/spring-training',
+  },
+  {
+    id: 'rays-spring',
+    section: 'sports',
+    name: 'Tampa Bay Rays spring training',
+    area: 'Charlotte Sports Park, Port Charlotte (about 1 hr 15 min)',
+    blurb: 'The Rays came back to Port Charlotte in 2026 after hurricane repairs. A relaxed ballpark with a boardwalk around the outfield.',
+    tip: 'Make a day of it with a stop in Punta Gorda on the drive home.',
+    mapQuery: 'Charlotte Sports Park Port Charlotte',
+    website: 'https://www.mlb.com/rays/spring-training',
+  },
+  {
+    id: 'braves-spring',
+    section: 'sports',
+    name: 'Atlanta Braves spring training',
+    area: 'CoolToday Park, North Port (about 1 hr 20 min)',
+    blurb: 'The Braves\u2019 spring home since 2019, with an outfield lawn and bar.',
+    tip: 'Lawn seats are the cheapest way in, and kids love them.',
+    mapQuery: 'CoolToday Park North Port',
+    website: 'https://www.mlb.com/braves/spring-training',
+  },
+  {
+    id: 'sarasota-spring',
+    section: 'sports',
+    name: 'Orioles and Pirates spring training',
+    area: 'Sarasota and Bradenton (about 2 hrs)',
+    blurb: 'The Orioles play at Ed Smith Stadium in Sarasota and the Pirates at LECOM Park in Bradenton, the oldest ballpark in the Grapefruit League.',
+    tip: 'Worth it if you are also visiting Sarasota\u2019s beaches or the Ringling Museum.',
+    mapQuery: 'Ed Smith Stadium Sarasota',
   },
 ];
 
