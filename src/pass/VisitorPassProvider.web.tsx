@@ -15,6 +15,7 @@ export function VisitorPassProvider({ children }: { children: ReactNode }) {
         buying: false,
         error: null,
         buy: () => {},
+        redeemReviewCode: async () => false,
         preview: PREVIEW_UNLOCK,
       }}
     >

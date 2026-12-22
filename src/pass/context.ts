@@ -11,6 +11,8 @@ export interface VisitorPass {
   buying: boolean;
   error: string | null;
   buy: () => void;
+  /** Unlock with the app reviewers' code. Resolves false if the code is wrong. */
+  redeemReviewCode: (code: string) => Promise<boolean>;
   /** Preview builds unlock the guide for testing without paying */
   preview: boolean;
 }
