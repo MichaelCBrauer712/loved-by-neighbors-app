@@ -13,6 +13,7 @@ import { PrivacyLink } from '../../components/PrivacyLink';
 import { ReviewAccess } from '../../components/ReviewAccess';
 import { QuickLinks } from '../../components/QuickLinks';
 import { EmailSignup } from '../../components/EmailSignup';
+import { WelcomeVideo } from '../../components/WelcomeVideo';
 
 // Visiting Naples: a paid tourist guide. Locked until the visitor buys
 // the 30-day Naples Visitor Pass, except the free sample (src/data/sample.ts).
@@ -44,6 +45,7 @@ export default function Visit() {
         </View>
       </View>
 
+      {!pass.active || pass.preview ? <WelcomeVideo /> : null}
       <BeachToday />
       <QuickLinks />
 
