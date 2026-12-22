@@ -1,12 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLang } from '../i18n/LanguageContext';
 import { colors, radius, space } from '../theme';
 import { stopNarration } from './StopNarration';
 
-// A short welcome from a local fisherman (made by Michael in HeyGen), shown
+// A short welcome from a fisherman presenter (an AI avatar Michael made in HeyGen), shown
 // at the top of the guide to visitors who haven't bought the pass yet.
 // The file ships inside the app, so playing it sends nothing over the network.
 const VIDEO = require('../../assets/video/welcome.mp4');
@@ -42,6 +43,13 @@ export function WelcomeVideo() {
     p.loop = false;
   });
 
+  // Tabs stay mounted, so stop talking when the visitor leaves the Guide tab.
+  useFocusEffect(
+    useCallback(() => {
+      return () => player.pause();
+    }, [player]),
+  );
+
   // Don't talk over a tour story that's already playing.
   useEffect(() => {
     const sub = player.addListener('playingChange', ({ isPlaying }) => {
@@ -52,10 +60,10 @@ export function WelcomeVideo() {
 
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>{de ? 'Ein Gruß von einem Einheimischen' : 'A welcome from a local'}</Text>
+      <Text style={styles.title}>{de ? 'Willkommen in Naples' : 'Welcome to Naples'}</Text>
       <Text style={styles.sub}>
         {de
-          ? '48 Sekunden, auf Englisch. Den Text auf Deutsch finden Sie darunter.'
+          ? '48 Sekunden, auf Englisch: wo Sie anfangen und was Sie kostenlos ausprobieren können. Den Text auf Deutsch finden Sie darunter.'
           : '48 seconds on where to start, and what you can try for free.'}
       </Text>
       <VideoView
@@ -66,6 +74,7 @@ export function WelcomeVideo() {
         fullscreenOptions={{ enable: true }}
         accessibilityLabel={de ? 'Begrüßungsvideo' : 'Welcome video'}
       />
+      <Text style={styles.ai}>{de ? 'Sprecher mit KI erstellt' : 'Presenter made with AI'}</Text>
       <Pressable
         onPress={() => setShowText((s) => !s)}
         style={styles.toggle}
@@ -98,5 +107,6 @@ const styles = StyleSheet.create({
   video: { width: '100%', height: 300, backgroundColor: '#000', borderRadius: radius },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: space(1) },
   toggleText: { color: colors.primary, fontWeight: '700' },
+  ai: { color: colors.muted, fontSize: 12 },
   script: { color: colors.text, fontSize: 15, lineHeight: 22 },
 });
