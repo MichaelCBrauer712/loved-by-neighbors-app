@@ -9,6 +9,7 @@ import { PASS_DAYS } from '../../pass/passStore';
 import { colors, radius, space } from '../../theme';
 import { BeachToday } from '../../components/BeachToday';
 import { ModeSwitch } from '../../components/ModeSwitch';
+import { PrivacyLink } from '../../components/PrivacyLink';
 import { QuickLinks } from '../../components/QuickLinks';
 import { EmailSignup } from '../../components/EmailSignup';
 
@@ -234,6 +235,7 @@ export default function Visit() {
       ) : null}
       <EmailSignup source="app-visitor" />
       <ModeSwitch />
+      <PrivacyLink />
     </ScrollView>
   );
 }

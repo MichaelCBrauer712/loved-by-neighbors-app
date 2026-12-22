@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { FlatList, Linking, StyleSheet, Text, View } from 'react-native';
 import { AreaPicker } from '../components/AreaPicker';
 import { BusinessCard } from '../components/BusinessCard';
-import { UPGRADE_URL } from '../config';
+import { LIST_YOUR_BUSINESS_URL } from '../config';
 import { sortBusinesses } from '../data/api';
 import { useDirectory } from '../data/DirectoryContext';
 import { ui } from '../i18n/guide';
@@ -40,7 +40,7 @@ export default function Stays() {
           </View>
         )}
         ListEmptyComponent={
-          <Text style={styles.empty} onPress={() => Linking.openURL(UPGRADE_URL)}>
+          <Text style={styles.empty} onPress={() => Linking.openURL(LIST_YOUR_BUSINESS_URL)}>
             {t.staysEmpty}
           </Text>
         }

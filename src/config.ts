@@ -8,6 +8,7 @@ export const SUPABASE_ANON_KEY =
 
 export const WEBSITE = 'https://lovedbyneighbors.com';
 export const LIST_YOUR_BUSINESS_URL = `${WEBSITE}/list-your-business/`;
-export const UPGRADE_URL = `${WEBSITE}/upgrade-your-listing/`;
+export const CONTACT_URL = `${WEBSITE}/contact/`;
+export const PRIVACY_URL = `${WEBSITE}/privacy/`;
 export const RECOMMEND_URL = `${WEBSITE}/recommend-a-business/`;
 export const businessPageUrl = (slug: string) => `${WEBSITE}/${slug}/`;

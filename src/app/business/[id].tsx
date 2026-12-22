@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Linking, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { PlacementBadge } from '../../components/BusinessCard';
-import { businessPageUrl, RECOMMEND_URL, UPGRADE_URL } from '../../config';
+import { businessPageUrl, CONTACT_URL, RECOMMEND_URL } from '../../config';
 import { useDirectory } from '../../data/DirectoryContext';
 import { groupHref } from '../../data/groups';
 import { colors, radius, space } from '../../theme';
@@ -101,7 +101,7 @@ export default function BusinessDetail() {
         ) : null}
         <Row icon="open-outline" text="See full listing and reviews" url={pageUrl} />
         <Row icon="thumbs-up-outline" text="Recommend another business" url={RECOMMEND_URL} />
-        <Row icon="storefront-outline" text="Is this your business? Claim or upgrade it" url={UPGRADE_URL} />
+        <Row icon="storefront-outline" text="Is this your business? Contact us to claim it" url={CONTACT_URL} />
       </View>
     </ScrollView>
   );
