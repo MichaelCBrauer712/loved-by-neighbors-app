@@ -8,8 +8,13 @@ import { PREVIEW_UNLOCK } from '../pass/context';
 export type TapAction = 'call' | 'website' | 'directions' | 'booking' | 'deal';
 export type Listing = `business:${string}` | `place:${string}`;
 
+// Off until the listing_taps migration is applied to the live database, the
+// privacy policy and the Data safety form mention tap counts, and Michael says
+// go. While this is false, nothing is sent.
+const TAP_COUNTS_LIVE: boolean = false;
+
 // Our own test builds would inflate the numbers.
-const COUNTING = !__DEV__ && !PREVIEW_UNLOCK;
+const COUNTING = TAP_COUNTS_LIVE && !__DEV__ && !PREVIEW_UNLOCK;
 
 /** Counts one tap. Never waits and never fails: a lost count must not hold up the visitor. */
 export function countTap(listing: Listing, action: TapAction) {
