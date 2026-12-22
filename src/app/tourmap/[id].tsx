@@ -261,6 +261,8 @@ export default function TourMap() {
         accuracy: Location.Accuracy.High,
         distanceInterval: tour?.kind === 'walk' ? 5 : 25,
         timeInterval: 3000,
+        // Skip Google's Location Accuracy dialog: it would pause the app and stop tracking.
+        mayShowUserSettingsDialog: false,
       },
       onPosition,
     ).catch(() => null);
