@@ -110,6 +110,38 @@ function cleanPin(f: Field, v: unknown): { lat: number | null; lng: number | nul
   return { lat, lng };
 }
 
+/** An uploaded picture, as action upload returned it. */
+function cleanPhoto(f: Field, v: unknown): { path: string | null; width: number | null; height: number | null } {
+  if (v == null) return { path: null, width: null, height: null };
+  const { path, width, height } = v as Row;
+  const size = (n: unknown) => Number.isInteger(n) && (n as number) > 0 && (n as number) <= PHOTO.side;
+  if (typeof path !== 'string' || !/^photos\/[a-z0-9-]{1,80}\.jpg$/.test(path) || !size(width) || !size(height)) throw new InputError(`${f.label}: please choose the picture again.`, f.name);
+  return { path, width: width as number, height: height as number };
+}
+
+export const PHOTO = { side: 1600, bytes: 600 * 1024 };
+
+/** Width and height of a JPEG that is safe to publish. The page shrinks and re-encodes pictures first, so anything else is refused. */
+export function readJpeg(b: Uint8Array): { width: number; height: number } {
+  const no = () => new InputError('This picture couldn\'t be used. Please choose it again, or try another one.', 'photo');
+  if (b.length > PHOTO.bytes) throw new InputError('This picture is too big.', 'photo');
+  if (b[0] !== 0xff || b[1] !== 0xd8 || b[b.length - 2] !== 0xff || b[b.length - 1] !== 0xd9) throw no();
+  let size: { width: number; height: number } | null = null;
+  for (let i = 2; i + 9 < b.length;) {
+    if (b[i] !== 0xff) throw no();
+    const kind = b[i + 1];
+    if (kind === 0xda) break; // the picture itself starts here
+    // APP1 holds EXIF and XMP: camera details and where the photo was taken.
+    if (kind === 0xe1) throw new InputError('This picture still has hidden details in it, such as where it was taken. Please choose it again.', 'photo');
+    if (kind >= 0xc0 && kind <= 0xcf && kind !== 0xc4 && kind !== 0xc8 && kind !== 0xcc) size = { height: b[i + 5] * 256 + b[i + 6], width: b[i + 7] * 256 + b[i + 8] };
+    i += 2 + b[i + 2] * 256 + b[i + 3];
+  }
+  if (!size || !size.width || !size.height || Math.max(size.width, size.height) > PHOTO.side) throw no();
+  const shape = size.width / size.height;
+  if (shape < 1.32 || shape > 1.79) throw new InputError('The picture has to be wide: between 4:3 and 16:9.', 'photo');
+  return size;
+}
+
 /** Turns the form's values into columns. Throws InputError on the first problem. */
 export function clean(type: ContentType, input: Row, allowed: (list: string) => Set<string>, before: Row | null = null): Row {
   const out: Row = {};
@@ -118,11 +150,17 @@ export function clean(type: ContentType, input: Row, allowed: (list: string) => 
       Object.assign(out, cleanPin(f, input[f.name]));
       continue;
     }
+    if (f.type === 'photo') {
+      Object.assign(out, cleanPhoto(f, input[f.name]));
+      if (f.required && !out.path) throw new InputError(`${f.label} is missing.`, f.name);
+      continue;
+    }
     // A choice that is no longer on the list may stay as it is.
     const same = f.type === 'select' && before?.[f.name] != null && String(before[f.name]) === String(input[f.name]);
     const v = same ? before![f.name] : cleanOne(f, input[f.name], allowed);
     if (f.required && (v == null || (Array.isArray(v) && !v.length))) throw new InputError(`${f.label} is missing.`, f.name);
-    out[f.name] = v ?? (f.emptyText ? '' : v);
+    if (f.requiredIf && v == null && input[f.requiredIf.field] === f.requiredIf.value) throw new InputError(`${f.label} is missing.`, f.name);
+    out[f.name] = v ?? (f.emptyText ? '' : f.emptyNow ? new Date().toISOString() : v);
     if (f.de) out[f.de] = cleanText(input[f.de], f, `${f.label} (German)`, f.de, f.deMax ?? f.max);
   }
   if (type.oneOf && type.oneOf.fields.every((c) => out[c] == null || (Array.isArray(out[c]) && !(out[c] as unknown[]).length))) {

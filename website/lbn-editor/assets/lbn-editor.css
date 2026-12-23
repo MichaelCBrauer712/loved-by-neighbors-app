@@ -78,6 +78,13 @@ fieldset.lbne-box legend + * { clear: both; }
 .lbne-dialog h3 { margin-top: 0; }
 .lbne-dialog::backdrop { background: rgba(42, 27, 16, .5); }
 
+.lbne-arrows { display: flex; gap: 6px; }
+.lbne .lbne-arrow { width: 44px; padding: 0; font-size: 20px; }
+.lbne-photo { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 0 12px; border-radius: 10px; }
+.lbne input[type=file] { max-width: 100%; min-height: 44px; font-size: 16px; }
+.lbne-crop { margin: 12px 0; }
+.lbne-crop input[type=range] { display: block; width: 100%; max-width: 480px; min-height: 44px; }
+
 @media (max-width: 600px) {
   .lbne-wrap { margin-right: 10px; }
   .lbne-actions .lbne-btn, .lbne-more .lbne-btn { width: 100%; }

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Loved by Neighbors App Editor
- * Description: Your private page for changing what the Loved by Neighbors app shows: events, deals, places to stay, prices, guide places, tips, local lingo and Famous Neighbors. Open "App content" in the menu, or go to lovedbyneighbors.com/app-editor/.
- * Version: 1.0.0
+ * Description: Your private page for changing what the Loved by Neighbors app shows: events, deals, places to stay, prices, notices, guide places, photos, itineraries, fishing, tips, local lingo and Famous Neighbors. Open "App content" in the menu, or go to lovedbyneighbors.com/app-editor/.
+ * Version: 1.1.0
  * Author: Loved by Neighbors
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('LBNE_VERSION', '1.0.0');
+define('LBNE_VERSION', '1.1.0');
 if (!defined('LBNE_API')) define('LBNE_API', 'https://awhleaorofugfuawykxp.supabase.co/functions/v1/app-content-admin');
 
 /**
@@ -62,8 +62,8 @@ add_action('rest_api_init', function () {
 
 function lbne_call(WP_REST_Request $request) {
     $body = $request->get_body();
-    if (strlen($body) > 100000 || !is_array(json_decode($body, true))) {
-        return new WP_REST_Response(['error' => 'That was too much text at once.'], 422);
+    if (strlen($body) > 900000 || !is_array(json_decode($body, true))) {
+        return new WP_REST_Response(['error' => 'That was too much at once.'], 422);
     }
     $time = (string) time();
     $signature = sodium_crypto_sign_detached("lbn-editor.$time.$body", sodium_crypto_sign_secretkey(lbne_keypair()));

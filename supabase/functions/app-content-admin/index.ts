@@ -4,7 +4,7 @@
 // app_admin_keys holds the matching public key.
 import postgres from 'npm:postgres@3.4.7';
 import { type ContentType, TYPES } from './schema.ts';
-import { clean, germanLeftBehind, InputError, type Row, toNaples } from './values.ts';
+import { clean, germanLeftBehind, InputError, readJpeg, type Row, toNaples } from './values.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 2, prepare: false, idle_timeout: 20 });
 
@@ -31,7 +31,7 @@ const q = (name: string) => '"' + name.replace(/"/g, '') + '"';
 const tbl = (t: ContentType) => 'public.' + q(t.table);
 
 function columns(t: ContentType): string[] {
-  const c = t.fields.flatMap((f) => (f.type === 'pin' ? ['lat', 'lng'] : f.de ? [f.name, f.de] : [f.name]));
+  const c = t.fields.flatMap((f) => (f.type === 'pin' ? ['lat', 'lng'] : f.type === 'photo' ? ['path', 'width', 'height'] : f.de ? [f.name, f.de] : [f.name]));
   c.push('published');
   if (t.outdatedCol) c.push(t.outdatedCol);
   if (t.removedCol) c.push(t.removedCol);
@@ -76,12 +76,15 @@ async function log(db: Db, type: string, id: string, action: string, before: Row
 type Choice = { value: string; label: string };
 
 async function lists(): Promise<Record<string, Choice[]>> {
-  const [areas, areaSlugs, businesses] = await Promise.all([
+  const [areas, areaSlugs, businesses, itineraries, places, fish] = await Promise.all([
     sql<Choice[]>`select id::text as value, name as label from public.areas order by name`,
     sql<Choice[]>`select slug as value, name as label from public.areas order by name`,
     sql<Choice[]>`select id::text as value, name || case when published then '' else ' (not published)' end as label from public.businesses order by name`,
+    sql<Choice[]>`select id as value, title || case when published then '' else ' (hidden)' end as label from public.guide_itineraries where removed_at is null order by sort, title`,
+    sql<Choice[]>`select id as value, name || case when published then '' else ' (hidden)' end as label from public.guide_places where removed_at is null order by name`,
+    sql<Choice[]>`select 'fish-' || id as value, name || ' (fish)' as label from public.guide_fish where removed_at is null order by name`,
   ]);
-  return { areas: [...areas], areaSlugs: [...areaSlugs], businesses: [...businesses] };
+  return { areas: [...areas], areaSlugs: [...areaSlugs], businesses: [...businesses], itineraries: [...itineraries], places: [...places], photoFor: [...places, ...fish] };
 }
 
 /** Row as the form shows it: only the listed columns, times on a Naples clock. */
@@ -90,6 +93,10 @@ function forPage(t: ContentType, row: Row, rev: string, today: string) {
   for (const f of t.fields) {
     if (f.type === 'pin') {
       values[f.name] = row.lat == null || row.lng == null ? null : `${row.lat}, ${row.lng}`;
+      continue;
+    }
+    if (f.type === 'photo') {
+      values[f.name] = row.path == null ? null : { path: row.path, width: row.width, height: row.height };
       continue;
     }
     values[f.name] = f.type === 'datetime' ? toNaples(row[f.name]) : row[f.name];
@@ -114,6 +121,47 @@ async function keepOne(db: Db, t: ContentType, id: string) {
   if (!t.keepOne) return;
   const r = await db.unsafe(`select 1 from ${tbl(t)} where published and removed_at is null and id::text <> $1 limit 1`, [id]);
   if (!r.length) throw new InputError('This is the last one showing in this list, so it can\'t be hidden. Add or show another one first.');
+}
+
+/** Puts the items under one heading (or all of them) in the given order. */
+async function setOrder(db: Db, t: ContentType, group: string | null, ids: string[]): Promise<string[]> {
+  const rows = await db.unsafe(
+    `select id::text as id, sort from ${tbl(t)} where removed_at is null${group == null ? '' : ` and ${q(t.groupField!)}::text = $1`} order by ${t.order} for update`,
+    group == null ? [] : [group],
+  );
+  const now = rows.map((r) => r.id as string);
+  if (ids.length !== now.length || new Set(ids).size !== ids.length || ids.some((x) => !now.includes(x))) throw new InputError('This list was changed in the meantime. Go back to the list and try again.');
+  // Keep the numbers the group already has, unless two items share one.
+  const used = rows.map((r) => r.sort as number);
+  const numbers = used.every((n, i) => !i || n > used[i - 1]) ? used : used.map((_, i) => i + 1);
+  for (let i = 0; i < ids.length; i++) await db.unsafe(`update ${tbl(t)} set sort = $1 where id::text = $2 and sort <> $1`, [numbers[i], ids[i]]);
+  return now;
+}
+
+const PHOTO_BUCKET = 'app-content';
+
+/** Stores a picture under a new name, so phones never show an old copy. It is only used once an item with it is saved. */
+async function upload(data: unknown) {
+  let b: Uint8Array;
+  try {
+    b = bytes(String(data));
+  } catch {
+    throw new InputError('This picture couldn\'t be read. Please choose it again.', 'photo');
+  }
+  const size = readJpeg(b);
+  const path = `photos/${crypto.randomUUID()}.jpg`;
+  const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  const res = await fetch(`${Deno.env.get('SUPABASE_URL')}/storage/v1/object/${PHOTO_BUCKET}/${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'max-age=31536000', Authorization: `Bearer ${key}`, apikey: key },
+    body: b as BodyInit,
+    signal: AbortSignal.timeout(25_000),
+  });
+  if (!res.ok) {
+    console.error('photo upload', res.status, (await res.text()).slice(0, 500));
+    throw new InputError('The picture couldn\'t be stored. Please try again.', 'photo');
+  }
+  return { photo: { path, ...size } };
 }
 
 const GUIDE_FILE = { bucket: 'app-content', name: 'guide/v1/current.bin' };
@@ -167,13 +215,17 @@ async function handle(body: Row): Promise<unknown> {
   const today = toNaples(new Date().toISOString())!.slice(0, 10);
 
   if (body.action === 'start') {
+    // Older plugin versions don't know every kind of field.
+    const types = Object.fromEntries(Object.entries(TYPES).filter(([, t]) => (t.page ?? 1) <= Number(body.page ?? 1)));
     const counts: Row = {};
-    await Promise.all(Object.entries(TYPES).map(async ([k, t]) => {
+    await Promise.all(Object.entries(types).map(async ([k, t]) => {
       const r = await sql.unsafe(`select count(*) filter (where published)::int as live, count(*) filter (where not published)::int as hidden from ${tbl(t)}${t.removedCol ? ` where ${q(t.removedCol)} is null` : ''}`);
       counts[k] = r[0];
     }));
-    return { types: TYPES, lists: await lists(), counts, today, guideWaiting: await guideWaiting() };
+    return { types, lists: await lists(), counts, today, photoBase: `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/public/${PHOTO_BUCKET}/`, guideWaiting: await guideWaiting() };
   }
+
+  if (body.action === 'upload') return await upload(body.data);
 
   if (body.action === 'publishGuide') return { guide: await publishGuide() };
 
@@ -195,6 +247,11 @@ async function handle(body: Row): Promise<unknown> {
       if (!t) throw new InputError('That change was not found.');
       const [newer] = await db.unsafe('select 1 from public.app_content_history where type = $1 and row_id = $2 and undone_at is null and id > $3 limit 1', [h.type, h.row_id, h.id]);
       if (h.undone_at || newer) throw new InputError('This item was changed again after that. Undo the newest change first.');
+      if (h.action === 'reordered') {
+        await setOrder(db, t, h.before.group, h.before.order);
+        await db.unsafe('update public.app_content_history set undone_at = now() where id = $1', [h.id]);
+        return !!t.paid;
+      }
       const now = await getRow(db, t, h.row_id, true);
       if (!h.before) {
         if (now?.row.published) await keepOne(db, t, h.row_id);
@@ -222,6 +279,23 @@ async function handle(body: Row): Promise<unknown> {
     return { items: rows.map((r) => forPage(t, r.row, r.rev, today)) };
   }
 
+  if (body.action === 'order' && t.reorder) {
+    const group = t.groupField ? String(body.group) : null;
+    const ids = Array.isArray(body.ids) ? body.ids.map(String) : [];
+    const heading = t.groupField ? t.fields.find((f) => f.name === t.groupField)! : undefined;
+    const choices = typeof heading?.options === 'string' ? (await lists())[heading.options] : heading?.options;
+    const label = choices?.find((o) => o.value === group)?.label;
+    await sql.begin(async (db) => {
+      const was = await setOrder(db, t, group, ids);
+      // published: true, so that guideWaiting() counts this change.
+      await db.unsafe(
+        "insert into public.app_content_history (type, row_id, title, action, before, after) values ($1, $2, $3, 'reordered', $4::text::jsonb, $5::text::jsonb)",
+        [key, `order:${group ?? ''}`, label ?? t.label, JSON.stringify({ published: true, group, order: was }), JSON.stringify({ published: true, group, order: ids })],
+      );
+    });
+    return { ok: true, guide: t.paid ? await publishGuide() : undefined };
+  }
+
   const id = body.id == null ? null : String(body.id);
 
   if (body.action === 'save') {
@@ -230,17 +304,31 @@ async function handle(body: Row): Promise<unknown> {
       const old = id == null ? null : await getRow(db, t, id, true);
       const values = clean(t, (body.values ?? {}) as Row, (l) => new Set((all[l] ?? []).map((o) => o.value)), old?.row);
       values.published = body.publish === true;
+      if (values.path && values.path !== old?.row.path) {
+        const [file] = await db.unsafe('select 1 from storage.objects where bucket_id = $1 and name = $2', [PHOTO_BUCKET, String(values.path)]);
+        if (!file) throw new InputError('Please choose the picture again.', 'photo');
+      }
       let savedId: string;
       let before: Row | null = null;
       if (id == null) {
         if (t.sortCol) values[t.sortCol] = (await db.unsafe(`select coalesce(max(${q(t.sortCol)}), 0) + 1 as n from ${tbl(t)}`))[0].n;
         if (t.outdatedCol) values[t.outdatedCol] = false;
-        if (t.idType === 'text') values.id = await newId(db, t, String(values[t.titleField]));
-        savedId = await insertRow(db, t, values);
+        const taken = t.ownId ? await getRow(db, t, String(values.id), true) : null;
+        if (taken && !taken.row.removed_at) throw new InputError('There is already one for this. Open it in the list and change it there.', 'id');
+        if (taken) {
+          // It was removed earlier. Its row still has the id, so fill that one again.
+          before = taken.row;
+          savedId = String(values.id);
+          await updateRow(db, t, savedId, { ...values, removed_at: null });
+        } else {
+          if (t.idType === 'text' && !t.ownId) values.id = await newId(db, t, String(values[t.titleField]));
+          savedId = await insertRow(db, t, values);
+        }
       } else {
         if (!old || (t.removedCol && old.row[t.removedCol])) throw new InputError('This item is no longer there.');
         if (old.rev !== body.rev) throw conflict();
         before = old.row;
+        if (t.ownId) values.id = id;
         if (before.published && !values.published) await keepOne(db, t, id);
         if (t.outdatedCol) {
           const hasGerman = t.fields.some((f) => f.de && values[f.de] != null);
@@ -252,10 +340,11 @@ async function handle(body: Row): Promise<unknown> {
         savedId = id;
       }
       const saved = (await getRow(db, t, savedId))!;
-      await log(db, key, savedId, before ? 'changed' : 'added', before, saved.row);
+      await log(db, key, savedId, id == null ? 'added' : 'changed', before, saved.row);
       return { item: forPage(t, saved.row, saved.rev, today), live: before?.published === true || values.published };
     });
-    return { item: done.item, guide: t.paid && done.live ? await publishGuide() : undefined };
+    // The names in other forms' lists come from these tables.
+    return { item: done.item, lists: await lists(), guide: t.paid && done.live ? await publishGuide() : undefined };
   }
 
   if (body.action === 'state' && id != null) {
@@ -286,7 +375,7 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Not allowed.' }, 405);
   const text = await req.text();
   try {
-    if (text.length > 100_000 || !(await signed(req, text))) return json({ error: 'not_connected' }, 401);
+    if (text.length > 900_000 || !(await signed(req, text))) return json({ error: 'not_connected' }, 401);
     return json(await handle(JSON.parse(text)));
   } catch (e) {
     if (e instanceof InputError) return json({ error: e.message, field: e.field }, 422);

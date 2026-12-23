@@ -79,8 +79,15 @@
     if (f.type === 'yesno' || f.type === 'unsure') return v ? 'Yes' : 'No';
     if (f.type === 'multi') return v.map(function (x) { return optionLabel(f, x); }).join(', ');
     if (f.type === 'select') return optionLabel(f, v);
+    if (f.type === 'photo') return '';
     if (f.type === 'date' || f.type === 'datetime') return niceDate(v, values && values.all_day);
     return String(v);
+  }
+  /** What an item is called in lists and messages. */
+  function nameOf(t, values) {
+    var f = field(t, t.titleField);
+    var s = f.type === 'select' ? show(f, values[f.name]) : String(values[f.name] || '');
+    return s.length > 90 ? s.slice(0, 80).replace(/\s+\S*$/, '') + '…' : s;
   }
   function field(t, name) { return t.fields.filter(function (f) { return f.name === name; })[0]; }
 
@@ -138,7 +145,7 @@
 
   function home() {
     loading();
-    call({ action: 'start' }).then(function (d) {
+    call({ action: 'start', page: 2 }).then(function (d) {
       S = d;
       var groups = [['Free for everyone', false], ['In the paid guide', true]];
       screen(null, 'App content', [
@@ -153,7 +160,7 @@
           }))];
         }),
         h('p', { cls: 'lbne-after' }, h('a', { cls: 'lbne-btn', href: '#/recent', text: 'Recent changes and undo' })),
-        h('p', { cls: 'lbne-help', text: 'Photos, tours and their recordings, history, fishing and itineraries still need an app update.' }),
+        h('p', { cls: 'lbne-help', text: 'Tours and their recordings, history, the map picture and the welcome video still need an app update.' }),
       ]);
     }).catch(fail);
   }
@@ -161,7 +168,7 @@
   function ready(then) {
     if (S) return then();
     loading();
-    call({ action: 'start' }).then(function (d) { S = d; then(); }).catch(fail);
+    call({ action: 'start', page: 2 }).then(function (d) { S = d; then(); }).catch(fail);
   }
 
   function pills(t, it) {
@@ -187,18 +194,21 @@
         draw();
       } });
       function row(it) {
-        var b = h('button', { cls: 'lbne-btn lbne-small', type: 'button', text: it.published ? 'Hide' : 'Show', 'aria-label': (it.published ? 'Hide ' : 'Show ') + it.values[t.titleField], onclick: function () {
+        var b = h('button', { cls: 'lbne-btn lbne-small', type: 'button', text: it.published ? 'Hide' : 'Show', 'aria-label': (it.published ? 'Hide ' : 'Show ') + nameOf(t, it.values), onclick: function () {
           if (it.published) setState(key, it, 'hidden');
-          else ask('Show “' + it.values[t.titleField] + '” in the app?', 'Everyone will be able to see it.', 'Show it', function () { setState(key, it, 'published'); });
+          else ask('Show “' + nameOf(t, it.values) + '” in the app?', t.soon ? 'The app can show it after its next update.' : 'Everyone will be able to see it.', 'Show it', function () { setState(key, it, 'published'); });
         } });
         var sub = subline(t, it);
         return h('li', { cls: 'lbne-item' }, h('a', { cls: 'lbne-row', href: '#/t/' + key + '/' + it.id },
-          h('span', { cls: 'lbne-main' }, h('strong', { text: it.values[t.titleField] }), sub && h('span', { text: sub }), h('span', { cls: 'lbne-pills' }, pills(t, it)))), b);
+          h('span', { cls: 'lbne-main' }, h('strong', { text: nameOf(t, it.values) }), sub && h('span', { text: sub }), h('span', { cls: 'lbne-pills' }, pills(t, it)))), b);
+      }
+      function orderLink(group, value) {
+        return t.reorder && group.length > 1 && h('p', { cls: 'lbne-after' }, h('a', { cls: 'lbne-btn lbne-small', href: '#/order/' + key + (value ? '/' + encodeURIComponent(value) : ''), text: 'Change the order' }));
       }
       function draw() {
         var q = (filter[key] || '').trim().toLowerCase();
         var hit = d.items.filter(function (it) {
-          return !q || (it.values[t.titleField] + ' ' + subline(t, it)).toLowerCase().indexOf(q) >= 0;
+          return !q || (nameOf(t, it.values) + ' ' + subline(t, it)).toLowerCase().indexOf(q) >= 0;
         });
         var now = hit.filter(function (it) { return !it.past; });
         var past = hit.filter(function (it) { return it.past; });
@@ -209,9 +219,9 @@
           options(gf).forEach(function (o) {
             var g = now.filter(function (it) { return it.values[gf.name] === o.value; });
             if (g.length) body.appendChild(h('details', { cls: 'lbne-group', open: !!q || d.items.length <= 40 },
-              h('summary', { text: o.label + ' (' + g.length + ')' }), h('ul', { cls: 'lbne-list' }, g.map(row))));
+              h('summary', { text: o.label + ' (' + g.length + ')' }), h('ul', { cls: 'lbne-list' }, g.map(row)), !q && orderLink(g, o.value)));
           });
-        } else if (now.length) body.appendChild(h('ul', { cls: 'lbne-list' }, now.map(row)));
+        } else if (now.length) add(body, [h('ul', { cls: 'lbne-list' }, now.map(row)), !q && orderLink(d.items)]);
         if (past.length) body.appendChild(h('details', { cls: 'lbne-group', open: !!q }, h('summary', { text: 'Past (' + past.length + ')' }), h('ul', { cls: 'lbne-list' }, past.reverse().map(row))));
       }
       draw();
@@ -224,14 +234,63 @@
     }).catch(fail);
   }
 
+  function order(key, group) {
+    var t = S.types[key];
+    loading();
+    call({ action: 'list', type: key }).then(function (d) {
+      items[key] = d.items;
+      var gf = t.groupField && field(t, t.groupField);
+      var rows = d.items.filter(function (it) { return !gf || it.values[gf.name] === group; });
+      var ul = h('ol', { cls: 'lbne-list' });
+      var save = h('button', { cls: 'lbne-btn lbne-primary', type: 'button', text: 'Save this order', disabled: true, onclick: function () {
+        save.disabled = true;
+        save.textContent = 'Saving…';
+        call({ action: 'order', type: key, group: group, ids: rows.map(function (it) { return it.id; }) }).then(function (r) {
+          afterGuide(r.guide);
+          notice = box('good', 'The new order is saved.', undoLink());
+          go('#/t/' + key);
+        }).catch(function (e) {
+          notice = box('bad', e.message || 'Something went wrong.');
+          order(key, group);
+        });
+      } });
+      function move(i, by) {
+        rows.splice(i + by, 0, rows.splice(i, 1)[0]);
+        save.disabled = false;
+        draw();
+        // Keep the same button under the finger or the keyboard.
+        var b = ul.children[i + by].querySelectorAll('button');
+        (b[by < 0 ? 0 : 1].disabled ? b[by < 0 ? 1 : 0] : b[by < 0 ? 0 : 1]).focus();
+      }
+      function draw() {
+        ul.textContent = '';
+        rows.forEach(function (it, i) {
+          var name = nameOf(t, it.values);
+          function arrow(by, sign, word) {
+            return h('button', { cls: 'lbne-btn lbne-small lbne-arrow', type: 'button', disabled: !rows[i + by], text: sign, 'aria-label': 'Move ' + word + ': ' + name, onclick: function () { move(i, by); } });
+          }
+          var sub = subline(t, it);
+          ul.appendChild(h('li', { cls: 'lbne-item' }, h('div', { cls: 'lbne-row' }, h('span', { cls: 'lbne-main' }, h('strong', { text: name }), sub && h('span', { text: sub }), h('span', { cls: 'lbne-pills' }, pills(t, it)))),
+            h('span', { cls: 'lbne-arrows' }, arrow(-1, '↑', 'up'), arrow(1, '↓', 'down'))));
+        });
+      }
+      draw();
+      screen(['#/t/' + key, t.label], 'Change the order', [
+        h('p', { cls: 'lbne-lead', text: (gf ? optionLabel(gf, group) + '. ' : '') + 'Move items with the arrows, then save.' }),
+        ul,
+        h('div', { cls: 'lbne-bar' }, save),
+      ]);
+    }).catch(fail);
+  }
+
   function setState(key, it, to) {
     var t = S.types[key];
-    var name = it.values[t.titleField];
+    var name = nameOf(t, it.values);
     loading();
     call({ action: 'state', type: key, id: it.id, rev: it.rev, to: to }).then(function (d) {
       delete drafts[key + '/' + it.id];
       afterGuide(d.guide);
-      notice = box('good', '“' + name + '” is ' + { published: 'now in the app.', hidden: 'hidden. Nobody sees it in the app.', removed: 'removed.' }[to], undoLink());
+      notice = box('good', '“' + name + '” is ' + { published: t.soon ? 'published. The app can show it after its next update.' : 'now in the app.', hidden: 'hidden. Nobody sees it in the app.', removed: 'removed.' }[to], undoLink());
       go('#/t/' + key);
     }).catch(function (e) {
       notice = box('bad', e.message || 'Something went wrong.');
@@ -282,17 +341,17 @@
       var v = drafts[dk] = drafts[dk] || copy(before);
       var form = h('form', { cls: 'lbne-form', novalidate: true, onsubmit: function (e) {
         e.preventDefault();
-        var miss = t.fields.filter(function (f) { return f.required && empty(v[f.name]); })[0];
-        if (miss) return mark(form, miss.name, miss.label + ' is missing.');
+        var miss = t.fields.filter(function (f) { return empty(v[f.name]) && (f.required || (f.requiredIf && v[f.requiredIf.field] === f.requiredIf.value)); })[0];
+        if (miss) return mark(form, miss.name, miss.type === 'photo' && form.querySelector('.lbne-crop') ? 'Press “Use this picture” first.' : miss.label + ' is missing.');
         go('#/t/' + key + '/' + id + '/preview');
       } });
       function draw() {
         form.textContent = '';
-        t.fields.forEach(function (f) { form.appendChild(input(t, f, v, draw)); });
+        t.fields.forEach(function (f) { form.appendChild(input(t, f, v, draw, !it)); });
         add(form, h('div', { cls: 'lbne-bar' }, h('button', { cls: 'lbne-btn lbne-primary', type: 'submit', text: 'Preview' })));
       }
       draw();
-      screen(['#/t/' + key, t.label], it ? it.values[t.titleField] : 'Add ' + an(t.one), [
+      screen(['#/t/' + key, t.label], it ? nameOf(t, it.values) : 'Add ' + an(t.one), [
         kept && !error && box('warn', 'These are changes you haven\'t saved yet.', h('button', { cls: 'lbne-btn lbne-small', type: 'button', text: 'Throw them away', onclick: function () { delete drafts[dk]; form_(key, id); } })),
         it && !it.published && box('info', 'This is hidden. Nobody sees it in the app.'),
         it && it.outdated && box('warn', 'The German is out of date, so German readers see the English.'),
@@ -304,7 +363,7 @@
             ? h('button', { cls: 'lbne-btn', type: 'button', text: 'Hide from the app', onclick: function () { setState(key, it, 'hidden'); } })
             : null,
           h('button', { cls: 'lbne-btn lbne-danger', type: 'button', text: 'Remove', onclick: function () {
-            ask('Remove “' + it.values[t.titleField] + '”?', 'It disappears from the app and from this list. You can bring it back under Recent changes.', 'Remove', function () { setState(key, it, 'removed'); }, true);
+            ask('Remove “' + nameOf(t, it.values) + '”?', 'It disappears from the app and from this list. You can bring it back under Recent changes.', 'Remove', function () { setState(key, it, 'removed'); }, true);
           } })),
       ]);
       if (error) mark(form, error.field, error.message);
@@ -328,12 +387,14 @@
   }
 
   var n = 0;
-  function input(t, f, v, redraw) {
+  function input(t, f, v, redraw, isNew) {
     var id = 'lbne-f' + ++n;
     var help = f.help && h('p', { cls: 'lbne-help', id: id + 'h', text: f.help });
     var props = { id: id, 'aria-describedby': f.help ? id + 'h' : null };
     var label = h('label', { for: id, text: f.label + (f.required ? '' : f.type === 'yesno' ? '' : ' (optional)') });
 
+    if (f.type === 'photo') return photoInput(f, v, id, help);
+    if (f.fixed && !isNew) return h('div', { cls: 'lbne-field', 'data-field': f.name }, h('strong', { text: f.label + ': ' }), show(f, v[f.name]));
     if (f.type === 'yesno') {
       return h('div', { cls: 'lbne-field', 'data-field': f.name }, h('label', { cls: 'lbne-check' },
         h('input', { type: 'checkbox', checked: v[f.name] === true, onchange: function (e) {
@@ -404,6 +465,100 @@
     return out;
   }
 
+  // ---------- pictures ----------
+  var SIDE = 1600;
+  var MAX_BYTES = 500 * 1024;
+
+  function photoInput(f, v, id, help) {
+    var now = h('div');
+    var crop = h('div');
+    var wrap = h('div', { cls: 'lbne-field', 'data-field': f.name });
+    function problem(text) {
+      var old = wrap.querySelector('.lbne-error');
+      if (old) old.remove();
+      if (text) wrap.appendChild(h('p', { cls: 'lbne-error', role: 'alert', text: text }));
+    }
+    function current() {
+      now.textContent = '';
+      if (v[f.name]) now.appendChild(h('img', { cls: 'lbne-photo', src: S.photoBase + v[f.name].path, alt: 'The picture you chose' }));
+    }
+    var file = h('input', { type: 'file', id: id, accept: 'image/*', 'aria-describedby': id + 'h', onchange: function () {
+      var chosen = file.files[0];
+      crop.textContent = '';
+      problem('');
+      if (!chosen) return;
+      var url = URL.createObjectURL(chosen);
+      var img = new Image();
+      img.onerror = function () { URL.revokeObjectURL(url); problem('This file can\'t be opened as a picture. Please use a JPG or PNG.'); };
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        if (Math.min(img.naturalWidth, img.naturalHeight) < 400) return problem('This picture is too small and would look blurry. Please choose a larger one.');
+        cropper(img);
+      };
+      img.src = url;
+    } });
+    function cropper(img) {
+      var W = img.naturalWidth;
+      var H = img.naturalHeight;
+      // The app shows wide cards: keep 4:3 to 16:9 and cut the rest off.
+      var shape = Math.min(16 / 9, Math.max(4 / 3, W / H));
+      var w = Math.min(W, H * shape);
+      var hh = w / shape;
+      var scale = Math.min(1, SIDE / w);
+      var canvas = h('canvas', { cls: 'lbne-photo', role: 'img', 'aria-label': 'How the picture will be cut' });
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(hh * scale);
+      var at = 0.5;
+      function draw() {
+        var c = canvas.getContext('2d');
+        c.fillStyle = '#fff';
+        c.fillRect(0, 0, canvas.width, canvas.height);
+        c.drawImage(img, (W - w) * at, (H - hh) * at, w, hh, 0, 0, canvas.width, canvas.height);
+      }
+      draw();
+      var cut = W - w > 1 || H - hh > 1;
+      var use = h('button', { cls: 'lbne-btn lbne-primary', type: 'button', text: 'Use this picture', onclick: function () {
+        use.disabled = true;
+        use.textContent = 'Uploading…';
+        problem('');
+        shrink(canvas, 0.86).then(function (data) {
+          return call({ action: 'upload', type: 'photos', data: data });
+        }).then(function (d) {
+          v[f.name] = d.photo;
+          crop.textContent = '';
+          file.value = '';
+          current();
+        }).catch(function (e) {
+          use.disabled = false;
+          use.textContent = 'Use this picture';
+          problem(e && !(e instanceof Error) && e.message || 'The picture couldn\'t be prepared. Please try another one.');
+        });
+      } });
+      now.textContent = '';
+      add(crop, h('div', { cls: 'lbne-crop' }, canvas,
+        cut && h('label', null, 'Move the part you see', h('input', { type: 'range', min: 0, max: 100, value: 50, oninput: function (e) { at = e.target.value / 100; draw(); } })),
+        use));
+    }
+    current();
+    add(wrap, [h('label', { for: id, text: f.label }), now, file, crop, help]);
+    return wrap;
+  }
+
+  /** Drawing the picture new drops everything hidden in the file, such as the location. */
+  function shrink(canvas, quality) {
+    return new Promise(function (done, stop) {
+      canvas.toBlob(function (b) {
+        if (!b) return stop(new Error('no picture'));
+        if (b.size > MAX_BYTES && quality > 0.4) return shrink(canvas, quality - 0.08).then(done, stop);
+        if (b.size > MAX_BYTES) return stop({ message: 'This picture is too detailed to make small enough. Please try another one.' });
+        var r = new FileReader();
+        r.onerror = stop;
+        r.onload = function () { done(String(r.result).split(',')[1]); };
+        r.readAsDataURL(b);
+      }, 'image/jpeg', quality);
+    });
+  }
+
   // ---------- preview and publish ----------
   function preview(key, id) {
     var t = S.types[key];
@@ -427,11 +582,14 @@
         card.textContent = '';
         card.setAttribute('lang', lang);
         var title = field(t, t.titleField);
-        card.appendChild(h('h3', { text: String(pick(title) || '') }));
+        t.fields.forEach(function (f) {
+          if (f.type === 'photo' && v[f.name]) card.appendChild(h('img', { cls: 'lbne-photo', src: S.photoBase + v[f.name].path, alt: '' }));
+        });
+        card.appendChild(h('h3', { text: title.type === 'select' ? show(title, v[title.name]) : String(pick(title) || '') }));
         var facts = h('dl');
         t.fields.forEach(function (f) {
           var x = pick(f);
-          if (f === title || empty(x) || x === false) return;
+          if (f === title || f.type === 'photo' || f.internal || empty(x) || x === false) return;
           if (f.type === 'long') {
             add(card, [f.name === 'tip' && h('p', { cls: 'lbne-tiplabel', text: f.label })].concat(String(x).split('\n').filter(Boolean).map(function (p) { return h('p', { text: p }); })));
           } else add(facts, [h('dt', { text: f.label }), h('dd', { text: show(f, x, v) })]);
@@ -454,9 +612,10 @@
         call({ action: 'save', type: key, id: it ? it.id : null, rev: it ? it.rev : null, values: v, publish: publish, germanOk: germanOk }).then(function (d) {
           delete drafts[dk];
           items[key] = null;
+          if (d.lists) S.lists = d.lists;
           afterGuide(d.guide);
-          var name = '“' + d.item.values[t.titleField] + '”';
-          notice = box('good', publish ? name + ' is published. People see it the next time their app loads.' : name + ' is saved and hidden. Nobody sees it in the app.', undoLink());
+          var name = '“' + nameOf(t, d.item.values) + '”';
+          notice = box('good', publish ? name + ' is published. ' + (t.soon ? 'The app can show it after its next update.' : 'People see it the next time their app loads.') : name + ' is saved and hidden. Nobody sees it in the app.', undoLink());
           go('#/t/' + key);
         }).catch(function (e) {
           if (e.field) {
@@ -475,7 +634,7 @@
       } }));
 
       screen(['#/t/' + key + '/' + id, 'Keep editing'], 'Check it before it goes out', [
-        h('p', { cls: 'lbne-help', text: 'These are the words people will read. The app adds its own colors and photos.' }),
+        h('p', { cls: 'lbne-help', text: (t.soon ? 'The app can\'t show this until its next update. ' : '') + 'These are the words people will read. The app adds its own colors and photos.' }),
         pairs.length > 0 && h('div', { cls: 'lbne-tabs' }, tab('en', 'English readers'), tab('de', 'German readers')),
         card,
         pairs.length > 0 && !hasGerman && box('info', 'There is no German yet, so German readers see the English.'),
@@ -492,7 +651,11 @@
   function recent() {
     loading();
     call({ action: 'recent' }).then(function (d) {
-      var words = { added: 'Added', changed: 'Changed', published: 'Shown', hidden: 'Hidden', removed: 'Removed' };
+      d.changes.forEach(function (c) {
+        var f = c.action !== 'reordered' && field(S.types[c.type], S.types[c.type].titleField);
+        if (f && f.type === 'select') c.title = optionLabel(f, c.title);
+      });
+      var words = { added: 'Added', changed: 'Changed', published: 'Shown', hidden: 'Hidden', removed: 'Removed', reordered: 'New order' };
       screen(['#/', 'Start'], 'Recent changes', [
         h('p', { cls: 'lbne-lead', text: 'Undo puts an item back the way it was before that change.' }),
         d.changes.length ? null : h('p', { cls: 'lbne-help', text: 'No changes yet.' }),
@@ -526,6 +689,12 @@
     var error = pending && pending.hash === location.hash ? pending.error : null;
     pending = null;
     if (p[0] === 'recent') return ready(recent);
+    if (p[0] === 'order') {
+      return ready(function () {
+        if (!Object.prototype.hasOwnProperty.call(S.types, p[1]) || !S.types[p[1]].reorder) return go('#/');
+        order(p[1], p[2] ? decodeURIComponent(p[2]) : null);
+      });
+    }
     if (p[0] === 't') {
       return ready(function () {
         if (!Object.prototype.hasOwnProperty.call(S.types, p[1])) return go('#/');

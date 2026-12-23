@@ -9,14 +9,23 @@ export interface Field {
   /**
    * unsure: yes, no or "not sure" (null). pin: a spot on the map, stored in the
    * columns lat and lng and typed as "26.1419, -81.7914" or a Google Maps link.
+   * photo: an uploaded picture, stored in the columns path, width and height.
    */
-  type: 'text' | 'long' | 'select' | 'multi' | 'yesno' | 'unsure' | 'url' | 'date' | 'datetime' | 'number' | 'pin';
+  type: 'text' | 'long' | 'select' | 'multi' | 'yesno' | 'unsure' | 'url' | 'date' | 'datetime' | 'number' | 'pin' | 'photo';
   /** Column with the German text. Adds a German box under the English one. */
   de?: string;
   help?: string;
   required?: boolean;
   /** The column can't be null: an empty box is stored as '' */
   emptyText?: boolean;
+  /** The column can't be null: an empty box means right now (for datetime) */
+  emptyNow?: boolean;
+  /** Must be filled in when another field has this value */
+  requiredIf?: { field: string; value: string };
+  /** Only for the record, so the preview leaves it out */
+  internal?: boolean;
+  /** Chosen once, when the item is added */
+  fixed?: boolean;
   /** Longest text, or largest number */
   max?: number;
   /** Shortest text, or smallest number */
@@ -26,7 +35,7 @@ export interface Field {
   /** Whole numbers only */
   whole?: boolean;
   /** Fixed choices, or the name of a list read from the database */
-  options?: { value: string; label: string }[] | 'areas' | 'areaSlugs' | 'businesses';
+  options?: { value: string; label: string }[] | 'areas' | 'areaSlugs' | 'businesses' | 'itineraries' | 'places' | 'photoFor';
   /** The column holds a number, not text (for select) */
   numeric?: boolean;
   /** Value for a new item. 'today' becomes today's date. */
@@ -60,6 +69,14 @@ export interface ContentType {
   paid?: boolean;
   /** The app falls back to its built-in copy when a list is empty, so the last live item can't be hidden */
   keepOne?: boolean;
+  /** The person can change the order, inside each heading if there are any */
+  reorder?: boolean;
+  /** The id is picked in the form (field id) instead of made from the title */
+  ownId?: boolean;
+  /** The app version people have can't show this yet */
+  soon?: boolean;
+  /** Left out for plugin versions older than this */
+  page?: number;
   /** At least one of these fields must be filled in */
   oneOf?: { fields: string[]; message: string };
   fields: Field[];
@@ -112,6 +129,9 @@ const ICONS = opts({
 
 /** Columns shared by the app's own content tables (supabase/app_content.sql). */
 const APP = { idType: 'text', removedCol: 'removed_at', outdatedCol: 'de_outdated', sortCol: 'sort', keepOne: true } as const;
+
+/** For content that needs the first app update after launch. Take it out once that update is live. */
+const SOON = 'The app can\'t show this yet. It appears after the next app update.';
 
 const mapQuery: Field = { name: 'map_query', label: 'What to search in Google Maps', type: 'text', required: true, min: 3, max: 150, help: 'The name and address. The Directions button uses this.' };
 
@@ -208,6 +228,31 @@ export const TYPES: Record<string, ContentType> = {
       { name: 'checked_on', label: 'Day you checked the price', type: 'date', required: true, initial: 'today', help: 'The app shows the newest of these dates as "Prices checked".' },
     ],
   },
+  notices: {
+    ...APP,
+    keepOne: false,
+    table: 'app_notices',
+    label: 'Notice at the top',
+    one: 'notice',
+    about: 'A short message at the top of the app, like a beach closure or red tide. ' + SOON,
+    soon: true,
+    page: 2,
+    reorder: true,
+    titleField: 'title',
+    subFields: ['level', 'ends_at'],
+    order: 'sort, starts_at',
+    past: ['ends_at'],
+    languageNote: SOON + ' It shows one notice at a time: the first one on the list that is running.',
+    fields: [
+      { name: 'title', label: 'Headline', type: 'text', required: true, min: 2, max: 60, de: 'title_de', deMax: 70, help: 'For example: Naples Pier is closed.' },
+      { name: 'text', label: 'Message', type: 'long', required: true, min: 10, max: 300, de: 'text_de', deMax: 360 },
+      { name: 'level', label: 'Kind', type: 'select', required: true, initial: 'info', options: opts({ info: 'Good to know', warning: 'Warning (alert color)' }) },
+      { name: 'audience', label: 'Who sees it', type: 'select', required: true, initial: 'all', options: opts({ all: 'Everyone', visitors: 'Visitors', locals: 'Locals' }) },
+      { name: 'link', label: 'Web page with more', type: 'url', max: 300 },
+      { name: 'starts_at', label: 'Starts', type: 'datetime', emptyNow: true, help: 'Naples time. Leave empty to start right away.' },
+      { name: 'ends_at', label: 'Ends', type: 'datetime', help: 'It disappears by itself at this time. Leave empty to keep it until you hide it.' },
+    ],
+  },
   places: {
     ...APP,
     table: 'guide_places',
@@ -235,6 +280,7 @@ export const TYPES: Record<string, ContentType> = {
       { name: 'waterfront', label: 'On the water', type: 'yesno', initial: false },
       { name: 'group_name', label: 'Heading inside the section', type: 'select', options: opts(Object.fromEntries(['The big three', 'More places to shop', 'Clothing', 'Jewelry & watches', 'Shoes', 'Boat rentals', 'Marco Island', 'Sanibel & Captiva', 'Everglades City'].map((x) => [x, x]))), help: 'Only used in Shopping, On the Water and the nearby towns.' },
       { name: 'also', label: 'Also show in', type: 'multi', options: SECTIONS },
+      { name: 'neighbor_votes', label: 'Neighbor votes', type: 'number', whole: true, min: 1, max: 100000, help: 'Shown as "Picked by 84 neighbors". Only real counts, please. ' + SOON },
     ],
   },
   tips: {
@@ -292,6 +338,114 @@ export const TYPES: Record<string, ContentType> = {
       { name: 'sources', label: 'Source', type: 'multi', options: opts({ pc: 'Paradise Coast tourism office', ndn: 'Naples Daily News' }) },
       { name: 'source_name', label: 'Another source: name', type: 'text', max: 100 },
       { name: 'source_url', label: 'Another source: web page', type: 'url', max: 300 },
+    ],
+  },
+  itineraries: {
+    ...APP,
+    table: 'guide_itineraries',
+    label: 'Itineraries',
+    one: 'itinerary',
+    about: 'Ready-made days. Add the itinerary here, then its stops below. ' + SOON,
+    paid: true,
+    soon: true,
+    page: 2,
+    reorder: true,
+    titleField: 'title',
+    subFields: ['length'],
+    order: 'sort, title',
+    languageNote: SOON,
+    fields: [
+      { name: 'title', label: 'Title', type: 'text', required: true, min: 2, max: 60, de: 'title_de', deMax: 70 },
+      { name: 'length', label: 'How long it takes', type: 'text', required: true, min: 2, max: 40, de: 'length_de', deMax: 50, help: 'For example: One day.' },
+      { name: 'intro', label: 'Introduction', type: 'long', required: true, min: 10, max: 300, de: 'intro_de', deMax: 360 },
+      { name: 'icon', label: 'Small picture', type: 'select', required: true, initial: 'map-outline', options: ICONS },
+    ],
+  },
+  stops: {
+    ...APP,
+    table: 'guide_itinerary_stops',
+    label: 'Itinerary stops',
+    one: 'stop',
+    about: 'What to do on each itinerary, stop by stop. ' + SOON,
+    paid: true,
+    soon: true,
+    page: 2,
+    reorder: true,
+    titleField: 'text',
+    subFields: ['time', 'place_id'],
+    groupField: 'itinerary_id',
+    order: 'sort, id',
+    languageNote: SOON + ' A new stop goes last. You can move it with Change the order.',
+    fields: [
+      { name: 'itinerary_id', label: 'Itinerary', type: 'select', required: true, options: 'itineraries' },
+      { name: 'time', label: 'When', type: 'text', required: true, max: 30, de: 'time_de', deMax: 40, help: 'For example: 8:00, Sunset, or Day 2, morning.' },
+      { name: 'text', label: 'What to do', type: 'long', required: true, min: 5, max: 300, de: 'text_de', deMax: 360 },
+      { name: 'place_id', label: 'Guide place', type: 'select', options: 'places', help: 'Adds its map link and card. If you hide that place later, the stop still shows, without them.' },
+    ],
+  },
+  fishing: {
+    ...APP,
+    table: 'guide_fishing_points',
+    label: 'Fishing rules and license',
+    one: 'point',
+    about: 'Rules and license prices. Wrong ones can get a visitor fined, so check the official page. ' + SOON,
+    paid: true,
+    soon: true,
+    page: 2,
+    reorder: true,
+    titleField: 'text',
+    subFields: ['checked_on'],
+    groupField: 'box',
+    order: 'sort, id',
+    languageNote: SOON,
+    fields: [
+      { name: 'box', label: 'Show under', type: 'select', required: true, options: opts({ rules: 'Before you fish', license: 'How to get a fishing license' }) },
+      { name: 'text', label: 'Text', type: 'long', required: true, min: 10, max: 400, de: 'text_de', deMax: 480 },
+      { name: 'source_url', label: 'Official page that says so', type: 'url', required: true, help: 'For example a page on myfwc.com.' },
+      { name: 'checked_on', label: 'Day you checked it', type: 'date', required: true, initial: 'today', help: 'The app shows the newest of these dates under each box.' },
+    ],
+  },
+  fish: {
+    ...APP,
+    table: 'guide_fish',
+    label: 'Local fish',
+    one: 'fish',
+    about: 'The fish you can catch around Naples. ' + SOON,
+    paid: true,
+    soon: true,
+    page: 2,
+    reorder: true,
+    titleField: 'name',
+    subFields: ['season'],
+    order: 'sort, name',
+    languageNote: SOON,
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true, min: 2, max: 40, de: 'name_de', deMax: 50 },
+      { name: 'season', label: 'Season', type: 'text', required: true, min: 2, max: 60, de: 'season_de', deMax: 70 },
+      { name: 'text', label: 'Description', type: 'long', required: true, min: 10, max: 400, de: 'text_de', deMax: 480 },
+    ],
+  },
+  photos: {
+    ...APP,
+    keepOne: false,
+    table: 'guide_photos',
+    label: 'Photos',
+    one: 'photo',
+    about: 'Pictures for guide places and fish. ' + SOON,
+    paid: true,
+    soon: true,
+    page: 2,
+    ownId: true,
+    titleField: 'id',
+    subFields: ['credit'],
+    order: 'sort, id',
+    languageNote: SOON + ' If the app already has a picture for the place, yours takes over.',
+    fields: [
+      { name: 'id', label: 'Photo of', type: 'select', required: true, fixed: true, options: 'photoFor' },
+      { name: 'photo', label: 'Picture', type: 'photo', required: true, help: 'A wide picture works best. Hidden details such as where it was taken are removed. The picture itself can be opened by anyone who has its link.' },
+      { name: 'rights', label: 'Who took this photo?', type: 'select', required: true, internal: true, options: opts({ own: 'I took it myself', permission: 'Someone else, and they said I may use it', license: 'It has a free license, like Creative Commons' }) },
+      { name: 'rights_note', label: 'Who said yes, and when', type: 'text', max: 200, internal: true, requiredIf: { field: 'rights', value: 'permission' }, help: 'Only needed if someone gave you permission. Never shown in the app.' },
+      { name: 'credit', label: 'Credit under the photo', type: 'text', required: true, min: 2, max: 120, de: 'credit_de', deMax: 140, help: 'For example: Photo: The Turtle Club. For a free license, name the photographer and the license.' },
     ],
   },
 };
