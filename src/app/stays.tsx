@@ -8,6 +8,7 @@ import { openMap } from '../components/PlaceCard';
 import { LIST_YOUR_BUSINESS_URL } from '../config';
 import { sortBusinesses } from '../data/api';
 import { useDirectory } from '../data/DirectoryContext';
+import { liveStays } from '../data/liveContent';
 import { STAY_GROUPS, STAY_PICKS } from '../data/stays';
 import { ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
@@ -28,7 +29,8 @@ export default function Stays() {
     );
   }, [directory, areaId]);
   const slug = areaId ? directory.areas.find((a) => a.id === areaId)?.slug : null;
-  const picks = STAY_PICKS.filter((p) => !slug || p.areaSlug === slug);
+  const stays = liveStays.use() ?? STAY_PICKS;
+  const picks = stays.filter((p) => !slug || p.areaSlug === slug);
 
   const footer = (
     <View style={{ paddingHorizontal: space(4) }}>

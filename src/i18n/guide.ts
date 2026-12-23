@@ -4,7 +4,8 @@ import { FISH, FISHING_LICENSE, FISHING_RULES } from '../data/fishing';
 import { HISTORY, HISTORY_INTRO } from '../data/history';
 import { ITINERARIES } from '../data/itineraries';
 import { LINGO } from '../data/lingo';
-import { PARKING } from '../data/parking';
+import { liveParking } from '../data/liveContent';
+import { PARKING, PARKING_CHECKED, type ParkingSpot } from '../data/parking';
 import { LOT_OF, NOTE_OF, PARKING_NOTES } from '../data/placeParking';
 import { TIPS } from '../data/tips';
 import { TOURS } from '../data/tours';
@@ -61,8 +62,18 @@ export const fish = (lang: Lang) => FISH.map((f) => (lang === 'de' && DE_FISH[f.
 export const fishingRules = (lang: Lang) =>
   lang === 'de' ? { ...FISHING_RULES, ...DE_FISHING_RULES } : FISHING_RULES;
 
-export const parking = (lang: Lang) =>
-  PARKING.map((p) => (lang === 'de' && DE_PARKING[p.id] ? { ...p, ...DE_PARKING[p.id] } : p));
+/** Parking spots: the live list from the database when there is one, else the bundled list. */
+export const parking = (lang: Lang): ParkingSpot[] => {
+  const live = liveParking.get();
+  if (live) return live.map(({ de, checkedOn, ...p }) => (lang === 'de' && de ? { ...p, ...de } : p));
+  return PARKING.map((p) => (lang === 'de' && DE_PARKING[p.id] ? { ...p, ...DE_PARKING[p.id] } : p));
+};
+
+/** The date parking prices were last checked (the newest row in the live list). */
+export const parkingChecked = () => {
+  const dates = (liveParking.get() ?? []).map((p) => p.checkedOn).filter((d): d is string => !!d);
+  return dates.length ? dates.sort().at(-1)! : PARKING_CHECKED;
+};
 
 /** What we checked about parking at a guide place, or null when we have nothing solid. */
 export function placeParking(lang: Lang, place: { id: string; mapQuery: string }) {
