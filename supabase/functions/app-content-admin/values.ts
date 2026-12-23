@@ -52,10 +52,11 @@ function cleanText(v: unknown, f: Field, label: string, field: string, max = f.m
   return s;
 }
 
-/** Payment services, and our own website except for the pages without plans, prices or checkout. */
+/** Payment services, link shorteners (they hide where a link goes), and our own website except for the pages without plans, prices or checkout. */
 function paysSomewhere(u: URL): boolean {
   const host = u.hostname.replace(/\.$/, '');
   if (/(^|\.)(stripe\.com|paypal\.(com|me)|venmo\.com|cash\.app|square\.link|squareup\.com|gumroad\.com|patreon\.com|buymeacoffee\.com|ko-fi\.com)$/.test(host)) return true;
+  if (/(^|\.)(bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd|buff\.ly|rebrand\.ly|cutt\.ly|shorturl\.at|t\.ly|rb\.gy|linktr\.ee|lnkd\.in)$/.test(host)) return true;
   return /(^|\.)lovedbyneighbors\.com$/.test(host) && !/^\/(naples-events|naples-deals|places-to-stay|privacy)\/?$/.test(u.pathname);
 }
 
@@ -88,7 +89,7 @@ function cleanOne(f: Field, v: unknown, allowed: (list: string) => Set<string>):
       }
       if (u.protocol !== 'https:') throw bad('the address must start with https://');
       if (u.username || u.password || !/^[^.]+(\.[^.]+)+$/.test(u.hostname) || u.href.length > (f.max ?? 500)) throw bad('this doesn\'t look like a web address.');
-      if (f.noPay && paysSomewhere(u)) throw bad('the app may not send people to a page where they can pay, or to your plans and prices. On your own website, only the events, deals, places to stay and privacy pages work here.');
+      if (f.noPay && paysSomewhere(u)) throw bad('please use the full address of an official page. The app may not send people to a page where they can pay, or to your plans and prices. On your own website, only the events, deals, places to stay and privacy pages work here.');
       return u.href;
     }
     case 'date':
@@ -139,8 +140,9 @@ export function readJpeg(b: Uint8Array): { width: number; height: number } {
     if (b[i] !== 0xff) throw no();
     const kind = b[i + 1];
     if (kind === 0xda) break; // the picture itself starts here
-    // APP1 holds EXIF and XMP: camera details and where the photo was taken.
-    if (kind === 0xe1) throw new InputError('This picture still has hidden details in it, such as where it was taken. Please choose it again.', 'photo');
+    // EXIF, XMP, IPTC and comments can say where a photo was taken and by whom.
+    // A browser canvas only writes E0 (JFIF), E2 (color) and EE (Adobe).
+    if (kind === 0xfe || (kind >= 0xe0 && kind <= 0xef && kind !== 0xe0 && kind !== 0xe2 && kind !== 0xee)) throw new InputError('This picture still has hidden details in it, such as where it was taken. Please choose it again.', 'photo');
     if (kind >= 0xc0 && kind <= 0xcf && kind !== 0xc4 && kind !== 0xc8 && kind !== 0xcc) size = { height: b[i + 5] * 256 + b[i + 6], width: b[i + 7] * 256 + b[i + 8] };
     i += 2 + b[i + 2] * 256 + b[i + 3];
   }
