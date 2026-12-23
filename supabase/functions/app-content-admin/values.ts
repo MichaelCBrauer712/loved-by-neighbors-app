@@ -52,6 +52,13 @@ function cleanText(v: unknown, f: Field, label: string, field: string, max = f.m
   return s;
 }
 
+/** Payment services, and our own website except for the pages without plans, prices or checkout. */
+function paysSomewhere(u: URL): boolean {
+  const host = u.hostname.replace(/\.$/, '');
+  if (/(^|\.)(stripe\.com|paypal\.(com|me)|venmo\.com|cash\.app|square\.link|squareup\.com|gumroad\.com|patreon\.com|buymeacoffee\.com|ko-fi\.com)$/.test(host)) return true;
+  return /(^|\.)lovedbyneighbors\.com$/.test(host) && !/^\/(naples-events|naples-deals|places-to-stay|privacy)\/?$/.test(u.pathname);
+}
+
 function cleanOne(f: Field, v: unknown, allowed: (list: string) => Set<string>): unknown {
   const bad = (m: string) => new InputError(`${f.label}: ${m}`, f.name);
   if (f.type === 'yesno') return v === true;
@@ -81,6 +88,7 @@ function cleanOne(f: Field, v: unknown, allowed: (list: string) => Set<string>):
       }
       if (u.protocol !== 'https:') throw bad('the address must start with https://');
       if (u.username || u.password || !/^[^.]+(\.[^.]+)+$/.test(u.hostname) || u.href.length > (f.max ?? 500)) throw bad('this doesn\'t look like a web address.');
+      if (f.noPay && paysSomewhere(u)) throw bad('the app may not send people to a page where they can pay, or to your plans and prices. On your own website, only the events, deals, places to stay and privacy pages work here.');
       return u.href;
     }
     case 'date':

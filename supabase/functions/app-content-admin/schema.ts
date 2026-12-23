@@ -22,6 +22,8 @@ export interface Field {
   emptyNow?: boolean;
   /** Must be filled in when another field has this value */
   requiredIf?: { field: string; value: string };
+  /** Refuse pages where people can pay. Google Play doesn't allow the app to send people to those. */
+  noPay?: boolean;
   /** Only for the record, so the preview leaves it out */
   internal?: boolean;
   /** Chosen once, when the item is added */
@@ -236,7 +238,7 @@ export const TYPES: Record<string, ContentType> = {
     table: 'app_notices',
     label: 'Notice at the top',
     one: 'notice',
-    about: 'A short message at the top of the app, like a beach closure or red tide. ' + SOON,
+    about: 'A short message at the top of the app, like a beach closure or red tide. No ads or paid messages here: Google has been told the app has none. ' + SOON,
     soon: true,
     page: 2,
     reorder: true,
@@ -250,7 +252,7 @@ export const TYPES: Record<string, ContentType> = {
       { name: 'text', label: 'Message', type: 'long', required: true, min: 10, max: 300, de: 'text_de', deMax: 360 },
       { name: 'level', label: 'Kind', type: 'select', required: true, initial: 'info', options: opts({ info: 'Good to know', warning: 'Warning (alert color)' }) },
       { name: 'audience', label: 'Who sees it', type: 'select', required: true, initial: 'all', options: opts({ all: 'Everyone', visitors: 'Visitors', locals: 'Locals' }) },
-      { name: 'link', label: 'Web page with more', type: 'url', max: 300 },
+      { name: 'link', label: 'Web page with more', type: 'url', max: 300, noPay: true, help: 'For example the city or county page. Never a page where people can pay: Google doesn\'t allow that.' },
       { name: 'starts_at', label: 'Starts', type: 'datetime', emptyNow: true, help: 'Naples time. Leave empty to start right away.' },
       { name: 'ends_at', label: 'Ends', type: 'datetime', help: 'It disappears by itself at this time. Leave empty to keep it until you hide it.' },
     ],
