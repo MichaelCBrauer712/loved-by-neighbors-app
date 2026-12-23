@@ -25,6 +25,72 @@ const PRICES = ['$', '$$', '$$$', '$$$$'];
 const ID = /^[a-z0-9-]{2,60}$/;
 const HTML = /<\s*[a-z!\/?]/i;
 
+// The app's own checks (copied from src/data/liveGuide.ts checkGuide). The app
+// drops the whole file if any item fails these, so publish-guide runs them on
+// the finished file before it goes live. Keep the two in step.
+const FORMAT_APP = 1;
+class Bad extends Error {}
+const must = (ok: unknown, what: string) => {
+  if (!ok) throw new Bad(what);
+};
+const str = (v: unknown, min: number, max: number) =>
+  typeof v === 'string' && v.trim().length >= min && v.length <= max;
+const optStr = (v: unknown, max: number) => v === undefined || str(v, 1, max);
+const optHttps = (v: unknown) => v === undefined || (typeof v === 'string' && /^https:\/\/[^\s<>"]+$/i.test(v));
+const obj = (v: unknown): v is Record<string, any> => !!v && typeof v === 'object' && !Array.isArray(v);
+const list = (v: unknown) => (Array.isArray(v) ? v : []);
+
+/** Checks the whole file. Throws on the first problem, so a bad file is never used. */
+function appCheck(g: any) {
+  must(obj(g) && g.v === FORMAT_APP && typeof g.version === 'number', 'format');
+  for (const k of ['places', 'tips', 'lingo', 'famous']) must(Array.isArray(g[k]) && g[k].length > 0, k);
+  for (const p of g.places) {
+    must(obj(p) && ID.test(p.id) && SECTIONS.includes(p.section), 'place id/section');
+    must(str(p.name, 2, 80) && str(p.area, 2, 60) && str(p.blurb, 10, 500) && str(p.mapQuery, 3, 150), 'place text');
+    must(typeof p.tip === 'string' && p.tip.length <= 500, 'place tip');
+    must(
+      optHttps(p.website) && (p.price === undefined || PRICES.includes(p.price)) && optStr(p.badge, 40),
+      'place extras',
+    );
+    must(p.since === undefined || Number.isInteger(p.since), 'place since');
+    must(
+      list(p.also).every((s) => SECTIONS.includes(s)),
+      'place also',
+    );
+    must(p.zone === undefined || ZONES.includes(p.zone), 'place zone');
+    must(
+      p.at === undefined ||
+        (Array.isArray(p.at) && p.at.length === 2 && p.at.every((n: unknown) => typeof n === 'number' && isFinite(n))),
+      'place at',
+    );
+    must(obj(p.de) && optStr(p.de.name, 80) && optStr(p.de.area, 60) && optStr(p.de.blurb, 600), 'place de');
+    must(optStr(p.de.tip, 600) && optStr(p.de.badge, 50), 'place de');
+  }
+  for (const t of g.tips) {
+    must(obj(t) && ID.test(t.id) && /^[a-z0-9-]{2,40}$/.test(t.icon), 'tip id');
+    must(str(t.title, 2, 60) && str(t.text, 10, 900) && obj(t.de), 'tip text');
+    must(optStr(t.de.title, 70) && optStr(t.de.text, 1000), 'tip de');
+  }
+  for (const l of g.lingo) {
+    must(obj(l) && ID.test(l.id) && LINGO_GROUPS.includes(l.group), 'lingo id');
+    must(str(l.term, 1, 40) && optStr(l.say, 40) && str(l.text, 5, 400) && optStr(l.textDe, 500), 'lingo text');
+  }
+  for (const f of g.famous) {
+    must(obj(f) && ID.test(f.id) && str(f.name, 2, 60) && str(f.who, 2, 60) && str(f.whoDe, 2, 70), 'famous');
+    must(str(f.bio, 10, 400) && str(f.bioDe, 10, 500) && ['Naples', 'Marco Island'].includes(f.town), 'famous text');
+    must(
+      list(f.sources).every((s) => s === 'pc' || s === 'ndn'),
+      'famous sources',
+    );
+    must(
+      f.source === undefined || (obj(f.source) && str(f.source.name, 2, 100) && optHttps(f.source.url)),
+      'famous src',
+    );
+    must(list(f.sources).length > 0 || f.source, 'famous needs a source');
+  }
+  return g;
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -65,6 +131,13 @@ function checker(kind: string, row: Row, errors: string[]) {
 const deOk = (r: Row) => !r.de_outdated;
 const deText = (r: Row, field: string) =>
   deOk(r) && typeof r[field] === 'string' && r[field].trim() ? r[field].trim() : undefined;
+const hostOf = (u: string) => {
+  try {
+    return new URL(u).hostname || 'Source';
+  } catch {
+    return 'Source';
+  }
+};
 const clean = <T extends Row>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
 
 async function build(db: ReturnType<typeof createClient>) {
@@ -175,9 +248,9 @@ async function build(db: ReturnType<typeof createClient>) {
     c.id();
     c.text('name', 2, 60);
     c.text('who', 2, 60);
-    c.text('who_de', 1, 70, true);
+    c.text('who_de', 2, 70, true);
     c.text('bio', 10, 400);
-    c.text('bio_de', 1, 500, true);
+    c.text('bio_de', 10, 500, true);
     c.oneOf('town', ['Naples', 'Marco Island']);
     c.text('source_name', 2, 100, true);
     c.https('source_url');
@@ -194,7 +267,7 @@ async function build(db: ReturnType<typeof createClient>) {
       past: r.past ? true : undefined,
       partTime: r.part_time ? true : undefined,
       sources,
-      source: r.source_url ? { name: r.source_name || r.source_url, url: r.source_url } : undefined,
+      source: r.source_url ? { name: (r.source_name || hostOf(r.source_url)).slice(0, 100), url: r.source_url } : undefined,
     });
   });
 
@@ -300,6 +373,11 @@ Deno.serve(async (req) => {
 
     const { errors, guide } = await build(db);
     if (errors.length) return json({ ok: false, errors });
+    try {
+      appCheck(JSON.parse(JSON.stringify(guide)));
+    } catch (e) {
+      return json({ ok: false, errors: [`The app would not accept this guide (${e instanceof Error ? e.message : 'check failed'}). Nothing was published.`] });
+    }
     const sealed = await seal(key, JSON.stringify(guide));
     // Check the new file opens before it goes live.
     const check = await open(key, sealed);
