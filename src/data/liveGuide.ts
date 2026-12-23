@@ -24,12 +24,46 @@ const CACHE_KEY = 'lbn.content.guide.v1';
 const FORMAT = 1;
 
 export type LivePlace = GuidePlace & {
+  /** Neighbors who named it in the vote post. Missing means not tallied. */
+  votes?: number;
   zone?: ZoneId;
   at?: [number, number];
   de: Partial<Pick<GuidePlace, 'name' | 'area' | 'blurb' | 'tip' | 'badge'>>;
 };
 export type LiveTip = Tip & { de: Partial<Pick<Tip, 'title' | 'text'>> };
 export type LiveLingo = LingoTerm & { textDe?: string };
+
+export interface LiveFish {
+  id: string;
+  name: string;
+  season: string;
+  text: string;
+  de: { name?: string; season?: string; text?: string };
+}
+export interface LiveFishingPoint {
+  id: string;
+  box: 'rules' | 'license';
+  text: string;
+  textDe?: string;
+  source: string;
+  checkedOn: string;
+}
+export interface LiveItinerary {
+  id: string;
+  title: string;
+  icon: string;
+  length: string;
+  intro: string;
+  de: { title?: string; length?: string; intro?: string };
+  steps: { time: string; text: string; placeId?: string; de: { time?: string; text?: string } }[];
+}
+export interface LivePhoto {
+  url: string;
+  credit: string;
+  creditDe?: string;
+  w: number;
+  h: number;
+}
 
 export interface LiveGuide {
   version: number;
@@ -38,6 +72,12 @@ export interface LiveGuide {
   tips: LiveTip[];
   lingo: LiveLingo[];
   famous: FamousNeighbor[];
+  // Added after launch. Optional: version 9 files have none, and a bad one is
+  // dropped on its own (the bundled copy is used for that part).
+  fish?: LiveFish[];
+  fishingPoints?: LiveFishingPoint[];
+  itineraries?: LiveItinerary[];
+  photos?: Record<string, LivePhoto>;
 }
 
 const SECTIONS: GuideSectionId[] = [
@@ -129,8 +169,72 @@ export function checkGuide(g: any): LiveGuide {
     );
     must(list(f.sources).length > 0 || f.source, 'famous needs a source');
   }
+  must(p0votes(g.places), 'place votes');
+  for (const k of ['fish', 'fishingPoints', 'itineraries', 'photos'] as const) {
+    if (g[k] === undefined) continue;
+    try {
+      OPTIONAL[k](g[k]);
+    } catch {
+      delete g[k];
+    }
+  }
   return g as LiveGuide;
 }
+
+const p0votes = (places: any[]) =>
+  places.every((p) => p.votes === undefined || (Number.isInteger(p.votes) && p.votes >= 1 && p.votes <= 100000));
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const PHOTO_BASE = `${SUPABASE_URL}/storage/v1/object/public/app-content/photos/`;
+/** Photos may only come from our own bucket. */
+const photoUrlOk = (u: unknown) =>
+  typeof u === 'string' && u.startsWith(PHOTO_BASE) && /^[a-z0-9-]{2,80}\.jpg$/.test(u.slice(PHOTO_BASE.length));
+
+const OPTIONAL = {
+  fish(v: any) {
+    must(Array.isArray(v) && v.length > 0, 'fish');
+    for (const f of v) {
+      must(obj(f) && ID.test(f.id) && str(f.name, 2, 40) && str(f.season, 2, 60) && str(f.text, 10, 400), 'fish');
+      must(obj(f.de) && optStr(f.de.name, 50) && optStr(f.de.season, 70) && optStr(f.de.text, 480), 'fish de');
+    }
+  },
+  fishingPoints(v: any) {
+    must(Array.isArray(v), 'points');
+    for (const box of ['rules', 'license'])
+      must(
+        v.some((p: any) => p?.box === box),
+        'points box',
+      );
+    for (const p of v) {
+      must(obj(p) && ID.test(p.id) && (p.box === 'rules' || p.box === 'license'), 'point');
+      must(
+        str(p.text, 10, 400) && optStr(p.textDe, 480) && optHttps(p.source) && p.source && DATE.test(p.checkedOn),
+        'point',
+      );
+    }
+  },
+  itineraries(v: any) {
+    must(Array.isArray(v) && v.length > 0, 'itineraries');
+    for (const it of v) {
+      must(obj(it) && ID.test(it.id) && /^[a-z0-9-]{2,40}$/.test(it.icon), 'itinerary');
+      must(str(it.title, 2, 60) && str(it.length, 2, 40) && str(it.intro, 10, 300) && obj(it.de), 'itinerary');
+      must(optStr(it.de.title, 70) && optStr(it.de.length, 50) && optStr(it.de.intro, 360), 'itinerary de');
+      must(Array.isArray(it.steps) && it.steps.length > 0, 'itinerary steps');
+      for (const st of it.steps) {
+        must(obj(st) && str(st.time, 1, 30) && str(st.text, 5, 300), 'step');
+        must(st.placeId === undefined || ID.test(st.placeId), 'step place');
+        must(obj(st.de) && optStr(st.de.time, 40) && optStr(st.de.text, 360), 'step de');
+      }
+    }
+  },
+  photos(v: any) {
+    must(obj(v), 'photos');
+    for (const [k, ph] of Object.entries(v) as [string, any][]) {
+      must(/^[a-z0-9-]{2,70}$/.test(k) && obj(ph) && photoUrlOk(ph.url), 'photo');
+      must(str(ph.credit, 2, 120) && optStr(ph.creditDe, 140), 'photo credit');
+      must(Number.isInteger(ph.w) && Number.isInteger(ph.h) && ph.w >= 200 && ph.h >= 150, 'photo size');
+    }
+  },
+};
 
 function utf8(bytes: Uint8Array) {
   if (typeof TextDecoder !== 'undefined') return new TextDecoder().decode(bytes);

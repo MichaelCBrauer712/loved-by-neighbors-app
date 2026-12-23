@@ -25,7 +25,7 @@ const PRICES = ['$', '$$', '$$$', '$$$$'];
 const ID = /^[a-z0-9-]{2,60}$/;
 const HTML = /<\s*[a-z!\/?]/i;
 
-// The app's own checks (copied from src/data/liveGuide.ts checkGuide). The app
+// Version 9's checks (copied from src/data/liveGuide.ts checkGuide at 6f38608). It
 // drops the whole file if any item fails these, so publish-guide runs them on
 // the finished file before it goes live. Keep the two in step.
 const FORMAT_APP = 1;
@@ -152,12 +152,18 @@ async function build(db: ReturnType<typeof createClient>) {
     if (error) throw new Error(`Couldn't read ${table}: ${error.message}`);
     return (data ?? []) as Row[];
   };
-  const [placeRows, tipRows, lingoRows, famousRows] = await Promise.all([
-    load('guide_places'),
-    load('guide_tips'),
-    load('guide_lingo'),
-    load('guide_famous'),
-  ]);
+  const [placeRows, tipRows, lingoRows, famousRows, fishRows, pointRows, itinRows, stopRows, photoRows] =
+    await Promise.all([
+      load('guide_places'),
+      load('guide_tips'),
+      load('guide_lingo'),
+      load('guide_famous'),
+      load('guide_fish'),
+      load('guide_fishing_points'),
+      load('guide_itineraries'),
+      load('guide_itinerary_stops'),
+      load('guide_photos'),
+    ]);
   const errors: string[] = [];
 
   const places = placeRows.map((r) => {
@@ -197,6 +203,7 @@ async function build(db: ReturnType<typeof createClient>) {
       waterfront: r.waterfront ? true : undefined,
       group: r.group_name ?? undefined,
       zone: r.zone ?? undefined,
+      votes: Number.isInteger(r.neighbor_votes) && r.neighbor_votes > 0 ? r.neighbor_votes : undefined,
       at,
       de: clean({
         name: deText(r, 'name_de'),
@@ -271,6 +278,105 @@ async function build(db: ReturnType<typeof createClient>) {
     });
   });
 
+  // ---------- added after launch; version 9 ignores these keys ----------
+  const fish = fishRows.map((r) => {
+    const c = checker('Fish', r, errors);
+    c.id();
+    c.text('name', 2, 40);
+    c.text('name_de', 1, 50, true);
+    c.text('season', 2, 60);
+    c.text('season_de', 1, 70, true);
+    c.text('text', 10, 400);
+    c.text('text_de', 1, 480, true);
+    return {
+      id: r.id,
+      name: r.name,
+      season: r.season,
+      text: r.text,
+      de: clean({ name: deText(r, 'name_de'), season: deText(r, 'season_de'), text: deText(r, 'text_de') }),
+    };
+  });
+
+  const fishingPoints = pointRows.map((r) => {
+    const c = checker('Fishing note', { ...r, name: String(r.text ?? '').slice(0, 40) + '…' }, errors);
+    c.id();
+    c.oneOf('box', ['rules', 'license']);
+    c.text('text', 10, 400);
+    c.text('text_de', 1, 480, true);
+    c.https('source_url');
+    if (!r.source_url) errors.push(`Fishing note '${String(r.text ?? '').slice(0, 40)}…': needs an official source link`);
+    return clean({
+      id: r.id,
+      box: r.box,
+      text: r.text,
+      textDe: deText(r, 'text_de'),
+      source: r.source_url,
+      checkedOn: String(r.checked_on),
+    });
+  });
+  if (fishingPoints.length) {
+    for (const box of ['rules', 'license'])
+      if (!fishingPoints.some((p) => p.box === box))
+        errors.push(`The fishing ${box === 'rules' ? '"Before you fish"' : 'license'} box needs at least one live note.`);
+  }
+
+  const placeIds = new Set(places.map((p) => p.id));
+  const itineraries = itinRows
+    .map((r) => {
+      const c = checker('Itinerary', r, errors);
+      c.id();
+      if (typeof r.icon !== 'string' || !/^[a-z0-9-]{2,40}$/.test(r.icon)) errors.push(`Itinerary '${r.title}': the icon name isn't valid`);
+      c.text('title', 2, 60);
+      c.text('title_de', 1, 70, true);
+      c.text('length', 2, 40);
+      c.text('length_de', 1, 50, true);
+      c.text('intro', 10, 300);
+      c.text('intro_de', 1, 360, true);
+      const steps = stopRows
+        .filter((st) => st.itinerary_id === r.id)
+        .map((st) => {
+          const sc = checker(`Stop in '${r.title}'`, { ...st, name: st.time }, errors);
+          sc.text('time', 1, 30);
+          sc.text('time_de', 1, 40, true);
+          sc.text('text', 5, 300);
+          sc.text('text_de', 1, 360, true);
+          // A stop whose place is hidden or removed still shows, without its map link.
+          return clean({
+            time: st.time,
+            text: st.text,
+            placeId: st.place_id && placeIds.has(st.place_id) ? st.place_id : undefined,
+            de: clean({ time: deText(st, 'time_de'), text: deText(st, 'text_de') }),
+          });
+        });
+      return {
+        id: r.id,
+        title: r.title,
+        icon: r.icon,
+        length: r.length,
+        intro: r.intro,
+        de: clean({ title: deText(r, 'title_de'), length: deText(r, 'length_de'), intro: deText(r, 'intro_de') }),
+        steps,
+      };
+    })
+    .filter((it) => it.steps.length > 0);
+
+  const photoBase = `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/public/${BUCKET}/`;
+  const photos: Record<string, unknown> = {};
+  for (const r of photoRows) {
+    const c = checker('Photo', { ...r, name: r.id }, errors);
+    c.text('credit', 2, 120);
+    c.text('credit_de', 1, 140, true);
+    if (!/^photos\/[a-z0-9-]{2,80}\.jpg$/.test(r.path ?? '')) errors.push(`Photo '${r.id}': the file path isn't valid`);
+    if (!['own', 'permission', 'license'].includes(r.rights)) errors.push(`Photo '${r.id}': say who took it`);
+    photos[r.id] = clean({
+      url: photoBase + r.path,
+      credit: r.credit,
+      creditDe: deText(r, 'credit_de'),
+      w: r.width,
+      h: r.height,
+    });
+  }
+
   if (!places.length) errors.push('The guide needs at least one live place.');
   if (!tips.length) errors.push('The guide needs at least one live tip.');
   if (!lingo.length) errors.push('The guide needs at least one live lingo term.');
@@ -278,7 +384,20 @@ async function build(db: ReturnType<typeof createClient>) {
   const version = Date.now();
   return {
     errors,
-    guide: { v: FORMAT, version, publishedAt: new Date(version).toISOString(), places, tips, lingo, famous },
+    guide: clean({
+      v: FORMAT,
+      version,
+      publishedAt: new Date(version).toISOString(),
+      places,
+      tips,
+      lingo,
+      famous,
+      // Left out when empty, so the app keeps its bundled copy of that part.
+      fish: fish.length ? fish : undefined,
+      fishingPoints: fishingPoints.length ? fishingPoints : undefined,
+      itineraries: itineraries.length ? itineraries : undefined,
+      photos: Object.keys(photos).length ? photos : undefined,
+    }),
   };
 }
 
@@ -328,6 +447,10 @@ const countsOf = (g: any) => ({
   tips: g.tips?.length ?? 0,
   lingo: g.lingo?.length ?? 0,
   famous: g.famous?.length ?? 0,
+  fish: g.fish?.length ?? 0,
+  fishingPoints: g.fishingPoints?.length ?? 0,
+  itineraries: g.itineraries?.length ?? 0,
+  photos: g.photos ? Object.keys(g.photos).length : 0,
 });
 
 Deno.serve(async (req) => {

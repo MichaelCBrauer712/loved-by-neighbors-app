@@ -1,8 +1,8 @@
 // Picks the visitor guide's text in the chosen language, falling back to English.
 import { BOATING } from '../data/boating';
-import { FISH, FISHING_LICENSE, FISHING_RULES } from '../data/fishing';
+import { FISH, FISHING_LICENSE, FISHING_RULES, type Fish } from '../data/fishing';
 import { HISTORY, HISTORY_INTRO } from '../data/history';
-import { ITINERARIES } from '../data/itineraries';
+import { ITINERARIES, type Itinerary } from '../data/itineraries';
 import { COORDS } from '../data/coords';
 import { FAMOUS, type FamousNeighbor } from '../data/famous';
 import { LINGO, type LingoTerm } from '../data/lingo';
@@ -80,10 +80,29 @@ export const history = (lang: Lang) => ({
   entries: HISTORY.map((h) => (lang === 'de' && DE_HISTORY[h.id] ? { ...h, ...DE_HISTORY[h.id] } : h)),
 });
 
-export const fish = (lang: Lang) => FISH.map((f) => (lang === 'de' && DE_FISH[f.id] ? { ...f, ...DE_FISH[f.id] } : f));
+export const fish = (lang: Lang): Fish[] => {
+  const live = liveGuide.get()?.fish;
+  if (live) return live.map(({ de, ...f }) => (lang === 'de' ? { ...f, ...de } : f));
+  return FISH.map((f) => (lang === 'de' && DE_FISH[f.id] ? { ...f, ...DE_FISH[f.id] } : f));
+};
 
-export const fishingRules = (lang: Lang) =>
-  lang === 'de' ? { ...FISHING_RULES, ...DE_FISHING_RULES } : FISHING_RULES;
+type InfoBoxText = { title: string; points: string[]; link: string; checked?: string };
+
+/** A fishing box from the published file: same title and link, the live bullets, the newest check date. */
+function liveBox(box: 'rules' | 'license', lang: Lang, base: InfoBoxText): InfoBoxText | null {
+  const pts = liveGuide.get()?.fishingPoints?.filter((p) => p.box === box);
+  if (!pts?.length) return null;
+  return {
+    ...base,
+    points: pts.map((p) => (lang === 'de' && p.textDe ? p.textDe : p.text)),
+    checked: pts.map((p) => p.checkedOn).sort().at(-1),
+  };
+}
+
+export const fishingRules = (lang: Lang): InfoBoxText => {
+  const base = lang === 'de' ? { ...FISHING_RULES, ...DE_FISHING_RULES } : FISHING_RULES;
+  return liveBox('rules', lang, base) ?? base;
+};
 
 /** Parking spots: the live list from the database when there is one, else the bundled list. */
 export const parking = (lang: Lang): ParkingSpot[] => {
@@ -116,7 +135,10 @@ export const lingo = (lang: Lang): LingoTerm[] => {
 
 export const boating = (lang: Lang) => (lang === 'de' ? { ...BOATING, ...DE_BOATING } : BOATING);
 
-export const fishingLicense = (lang: Lang) => (lang === 'de' ? { ...FISHING_LICENSE, ...DE_FISHING_LICENSE } : FISHING_LICENSE);
+export const fishingLicense = (lang: Lang): InfoBoxText => {
+  const base = lang === 'de' ? { ...FISHING_LICENSE, ...DE_FISHING_LICENSE } : FISHING_LICENSE;
+  return liveBox('license', lang, base) ?? base;
+};
 
 export const tips = (lang: Lang): Tip[] => {
   const live = liveGuide.get();
@@ -124,7 +146,18 @@ export const tips = (lang: Lang): Tip[] => {
   return TIPS.map((t) => (lang === 'de' && DE_TIPS[t.id] ? { ...t, ...DE_TIPS[t.id] } : t));
 };
 
-export const itineraries = (lang: Lang) =>
+export const itineraries = (lang: Lang): Itinerary[] => {
+  const live = liveGuide.get()?.itineraries;
+  if (live)
+    return live.map(({ de, steps, ...it }) => ({
+      ...it,
+      ...(lang === 'de' ? de : {}),
+      steps: steps.map(({ de: sde, ...st }) => (lang === 'de' ? { ...st, ...sde } : st)),
+    }));
+  return bundledItineraries(lang);
+};
+
+const bundledItineraries = (lang: Lang) =>
   ITINERARIES.map((it) => {
     const de = lang === 'de' ? DE_ITINERARIES[it.id] : undefined;
     if (!de) return it;

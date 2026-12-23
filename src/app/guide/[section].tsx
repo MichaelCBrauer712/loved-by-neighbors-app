@@ -73,7 +73,7 @@ export default function GuideSection() {
             <Text style={styles.h2}>{groupLabel(item.group)}</Text>
           ) : null}
           {item.group === 'Boat rentals' && list[index - 1]?.group !== item.group ? (
-            <InfoBox info={boating(lang)} linkLabel={t.boatingLink} />
+            <InfoBox info={boating(lang)} linkLabel={t.boatingLink} lang={lang} />
           ) : null}
           <PlaceCard place={item} />
         </>
@@ -97,7 +97,15 @@ export default function GuideSection() {
   );
 }
 
-function InfoBox({ info, linkLabel }: { info: { title: string; points: string[]; link: string }; linkLabel: string }) {
+function InfoBox({
+  info,
+  linkLabel,
+  lang,
+}: {
+  info: { title: string; points: string[]; link: string; checked?: string };
+  linkLabel: string;
+  lang: 'en' | 'de';
+}) {
   return (
     <View style={styles.rules}>
       <Text style={styles.rulesTitle}>{info.title}</Text>
@@ -107,6 +115,16 @@ function InfoBox({ info, linkLabel }: { info: { title: string; points: string[];
           <Text style={styles.tipText}>{p}</Text>
         </View>
       ))}
+      {info.checked ? (
+        <Text style={styles.checked}>
+          {(lang === 'de' ? 'Geprüft am ' : 'Checked ') +
+            new Date(`${info.checked}T12:00:00`).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
+              month: 'long',
+              day: 'numeric',
+              year: 'numeric',
+            })}
+        </Text>
+      ) : null}
       <Pressable onPress={() => Linking.openURL(info.link)} accessibilityRole="link">
         <Text style={styles.actionText}>{linkLabel}</Text>
       </Pressable>
@@ -118,8 +136,8 @@ function FishingIntro({ lang }: { lang: 'en' | 'de' }) {
   const t = ui(lang);
   return (
     <View style={{ marginBottom: space(2) }}>
-      <InfoBox info={fishingLicense(lang)} linkLabel={t.licenseLink} />
-      <InfoBox info={fishingRules(lang)} linkLabel={t.rulesLink} />
+      <InfoBox info={fishingLicense(lang)} linkLabel={t.licenseLink} lang={lang} />
+      <InfoBox info={fishingRules(lang)} linkLabel={t.rulesLink} lang={lang} />
       <Text style={styles.h2}>{t.localFish}</Text>
       {fish(lang).map((f) => (
         <View key={f.id} style={styles.fish}>
@@ -135,6 +153,7 @@ function FishingIntro({ lang }: { lang: 'en' | 'de' }) {
 }
 
 const styles = StyleSheet.create({
+  checked: { fontSize: 12, color: colors.muted, marginTop: 2 },
   sub: { color: colors.muted, marginBottom: space(3) },
   h2: { fontSize: 18, fontWeight: '800', color: colors.text, marginTop: space(2), marginBottom: space(2) },
   rules: { backgroundColor: colors.tint, borderRadius: radius, padding: space(4), gap: space(2), marginBottom: space(2) },

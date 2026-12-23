@@ -26,7 +26,8 @@ interface LiveList<T> {
   start(): void;
 }
 
-function liveList<T>(key: string, path: string, parse: (row: any) => T | null): LiveList<T> {
+/** allowEmpty: an empty list is a real answer (no notice), not a failure. */
+function liveList<T>(key: string, path: string, parse: (row: any) => T | null, allowEmpty = false): LiveList<T> {
   let items: T[] | null = null;
   let started = false;
   const listeners = new Set<() => void>();
@@ -40,7 +41,7 @@ function liveList<T>(key: string, path: string, parse: (row: any) => T | null): 
       }
     });
     const good = out.filter((x): x is T => x != null);
-    return good.length ? good : null;
+    return good.length || allowEmpty ? good : null;
   };
   const set = (next: T[] | null) => {
     if (!next) return;
@@ -175,9 +176,61 @@ export const liveParking = liveList(
   parseParking,
 );
 
+// ---------- notice at the top of the app ----------
+export interface Notice {
+  id: string;
+  title: string;
+  text: string;
+  level: 'info' | 'warning';
+  audience: 'all' | 'visitors' | 'locals';
+  link?: string;
+  startsAt: string;
+  endsAt?: string;
+  de: { title?: string; text?: string };
+}
+
+function parseNotice(r: any): Notice | null {
+  const title = text(r.title, 2, 60);
+  const body = text(r.text, 10, 300);
+  if (!ID.test(r.id ?? '') || !title || !body) return null;
+  if (!['info', 'warning'].includes(r.level) || !['all', 'visitors', 'locals'].includes(r.audience)) return null;
+  if (typeof r.starts_at !== 'string' || isNaN(Date.parse(r.starts_at))) return null;
+  const endsAt = typeof r.ends_at === 'string' && !isNaN(Date.parse(r.ends_at)) ? r.ends_at : undefined;
+  const link = typeof r.link === 'string' && /^https:\/\/[^\s<>"]+$/i.test(r.link) ? r.link : undefined;
+  return {
+    id: r.id,
+    title,
+    text: body,
+    level: r.level,
+    audience: r.audience,
+    link,
+    startsAt: r.starts_at,
+    endsAt,
+    de: r.de_outdated ? {} : { title: optText(r.title_de, 70), text: optText(r.text_de, 360) },
+  };
+}
+
+export const liveNotices = liveList(
+  'lbn.content.notices.v1',
+  'app_notices?select=id,title,title_de,text,text_de,level,audience,link,starts_at,ends_at,de_outdated,sort&order=sort,starts_at.desc',
+  parseNotice,
+  true,
+);
+
+/** The notice to show now for this audience, checked against its times on the phone too. */
+export function currentNotice(list: Notice[] | null, audience: 'visitors' | 'locals', now = Date.now()) {
+  return (list ?? []).find(
+    (n) =>
+      (n.audience === 'all' || n.audience === audience) &&
+      Date.parse(n.startsAt) <= now &&
+      (!n.endsAt || Date.parse(n.endsAt) > now),
+  );
+}
+
 /** Starts the content downloads; called once when the app opens. */
 export function startLiveContent() {
   liveStays.start();
   liveParking.start();
+  liveNotices.start();
   liveGuide.start();
 }

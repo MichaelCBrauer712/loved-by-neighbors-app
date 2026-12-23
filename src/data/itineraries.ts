@@ -109,4 +109,19 @@ export const ITINERARIES: Itinerary[] = [
       { time: 'Sunset', text: 'End at Clam Pass, walking the mangrove boardwalk to the beach.', placeId: 'clam-pass' },
     ],
   },
+  {
+    // License facts: FWC, checked December 2026 (see FISHING_LICENSE in fishing.ts).
+    id: 'fishing-day',
+    title: 'A fishing day',
+    icon: 'fish-outline',
+    length: 'One day, with a car',
+    intro: 'A morning on a charter boat, lunch by the water, an afternoon casting from the beach and a seafood dinner.',
+    steps: [
+      { time: '7:00', text: 'A half-day backwater charter, about four hours among the mangroves. The boat\u2019s license covers everyone on board, and the captain brings the gear.', placeId: 'keewaydin-backwater' },
+      { time: '12:00', text: 'Lunch on the deck over Naples Bay and watch the boats come in.', placeId: 'pinchers-tin-city' },
+      { time: '13:30', text: 'Fishing on your own needs a license for anyone 16 or older. A 3-day visitor license is $17, sold in person at the county tax collector or a store such as Walmart.' },
+      { time: '15:00', text: 'Cast from the beach toward Wiggins Pass on the moving tide. Snook are catch and release from December through February.', placeId: 'wiggins-pass' },
+      { time: '19:00', text: 'Dinner at the oldest seafood house in Naples, by the river.', placeId: 'kellys' },
+    ],
+  },
 ];

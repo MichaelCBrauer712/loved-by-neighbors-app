@@ -1,3 +1,4 @@
+import { NoticeBanner } from '../../components/NoticeBanner';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, router } from 'expo-router';
 import { useEffect, useMemo } from 'react';
@@ -47,6 +48,7 @@ export default function Home() {
       contentContainerStyle={{ paddingBottom: space(6) }}
     >
       <OfflineBanner />
+      <NoticeBanner audience="locals" />
       <View style={styles.hero}>
         <Text style={styles.heroTitle}>Businesses your neighbors trust</Text>
         <Text style={styles.heroSub}>

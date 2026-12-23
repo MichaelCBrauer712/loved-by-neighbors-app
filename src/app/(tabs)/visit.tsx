@@ -1,3 +1,4 @@
+import { NoticeBanner } from '../../components/NoticeBanner';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -26,6 +27,7 @@ export default function Visit() {
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: space(8) }} keyboardShouldPersistTaps="handled">
+      <NoticeBanner audience="visitors" />
       <View style={styles.hero}>
         <Ionicons name="sunny" size={32} color={colors.sponsor} />
         <Text style={styles.title}>{t.guideTitle}</Text>

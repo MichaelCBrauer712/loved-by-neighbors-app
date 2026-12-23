@@ -25,7 +25,7 @@ export const EN_UI: typeof DE_UI = {
     'Golf with green fees, nightlife, spas, kids\' spots and a year of events',
     'Know Before You Go: parking, beach safety, tipping and more',
     'Day trips to Sanibel, Fort Myers, the Everglades and more',
-    hasVotes ? 'Loved by Locals picks, with real vote counts from Naples neighbors' : 'Loved by Locals: long-running Naples favorites',
+    hasVotes() ? 'Loved by Locals picks, with real vote counts from Naples neighbors' : 'Loved by Locals: long-running Naples favorites',
     'One tap for maps, calls and websites',
     'One-time purchase, no subscription. Buy again on your next trip.',
   ],

@@ -29,7 +29,7 @@ export const DE_UI = {
     'Golf mit Greenfees, Nachtleben, Spas, Kinderziele und Veranstaltungen im Jahr',
     'Gut zu wissen: Parken, Sicherheit am Strand, Trinkgeld und mehr',
     'Ausflüge nach Sanibel, Fort Myers, in die Everglades und mehr',
-    hasVotes ? 'Lieblingsorte der Einheimischen, mit echten Stimmenzahlen aus der Nachbarschaft' : 'Lieblingsorte: bewährte Adressen in Naples',
+    hasVotes() ? 'Lieblingsorte der Einheimischen, mit echten Stimmenzahlen aus der Nachbarschaft' : 'Lieblingsorte: bewährte Adressen in Naples',
     'Ein Tipp für Karte, Anruf und Website',
     'Einmalkauf, kein Abo. Beim nächsten Besuch einfach neu kaufen.',
   ],
@@ -1666,6 +1666,18 @@ export const DE_ITINERARIES: Record<
       { time: '13:00', text: 'Mittagessen im Strandpark.' },
       { time: '15:00', text: 'Die Wege und die Elektroboot-Fahrt der Conservancy.' },
       { time: 'Sonnenuntergang', text: 'Zum Schluss nach Clam Pass, über den Mangrovensteg zum Strand.' },
+    ],
+  },
+  'fishing-day': {
+    title: 'Ein Angeltag',
+    length: 'Ein Tag, mit Auto',
+    intro: 'Ein Vormittag auf einem Charterboot, Mittagessen am Wasser, nachmittags vom Strand aus angeln und abends Fisch essen.',
+    steps: [
+      { time: '7:00', text: 'Eine halbtägige Charterfahrt in die Mangroven, etwa vier Stunden. Die Lizenz des Boots gilt für alle an Bord, die Ausrüstung bringt der Kapitän mit.' },
+      { time: '12:00', text: 'Mittagessen auf der Terrasse über der Naples Bay, mit Blick auf die Boote.' },
+      { time: '13:30', text: 'Wer selbst angelt, braucht ab 16 Jahren eine Lizenz. Die 3-Tage-Lizenz für Besucher kostet 17 Dollar und wird persönlich verkauft, beim County Tax Collector oder in Geschäften wie Walmart.' },
+      { time: '15:00', text: 'Bei laufender Tide vom Strand Richtung Wiggins Pass werfen. Snook werden von Dezember bis Februar wieder freigelassen.' },
+      { time: '19:00', text: 'Abendessen im ältesten Fischrestaurant von Naples, am Fluss.' },
     ],
   },
 };
