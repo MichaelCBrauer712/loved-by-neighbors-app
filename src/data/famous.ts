@@ -16,6 +16,8 @@ export const FAMOUS_SOURCES = {
 export type FamousSource = keyof typeof FAMOUS_SOURCES;
 
 export interface FamousNeighbor {
+  /** Set on the published list; the bundled list is keyed by name. */
+  id?: string;
   name: string;
   who: string;
   whoDe: string;
@@ -27,6 +29,8 @@ export interface FamousNeighbor {
   past?: boolean;
   partTime?: boolean;
   sources: FamousSource[];
+  /** Another source, for people added later on the editing page */
+  source?: { name: string; url?: string };
 }
 
 export const FAMOUS: FamousNeighbor[] = [

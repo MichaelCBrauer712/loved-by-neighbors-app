@@ -11,6 +11,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useSyncExternalStore } from 'react';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../config';
+import { liveGuide } from './liveGuide';
 import type { ParkingGroup, ParkingSpot } from './parking';
 import type { StayGroup, StayPick } from './stays';
 
@@ -174,8 +175,9 @@ export const liveParking = liveList(
   parseParking,
 );
 
-/** Starts both downloads; called once when the app opens. */
+/** Starts the content downloads; called once when the app opens. */
 export function startLiveContent() {
   liveStays.start();
   liveParking.start();
+  liveGuide.start();
 }

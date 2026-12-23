@@ -3,13 +3,17 @@ import { BOATING } from '../data/boating';
 import { FISH, FISHING_LICENSE, FISHING_RULES } from '../data/fishing';
 import { HISTORY, HISTORY_INTRO } from '../data/history';
 import { ITINERARIES } from '../data/itineraries';
-import { LINGO } from '../data/lingo';
+import { COORDS } from '../data/coords';
+import { FAMOUS, type FamousNeighbor } from '../data/famous';
+import { LINGO, type LingoTerm } from '../data/lingo';
+import { liveGuide } from '../data/liveGuide';
 import { liveParking } from '../data/liveContent';
 import { PARKING, PARKING_CHECKED, type ParkingSpot } from '../data/parking';
 import { LOT_OF, NOTE_OF, PARKING_NOTES } from '../data/placeParking';
-import { TIPS } from '../data/tips';
+import { TIPS, type Tip } from '../data/tips';
 import { TOURS } from '../data/tours';
-import { GUIDE_PLACES, GUIDE_SECTIONS } from '../data/visitorGuide';
+import { GUIDE_PLACES, GUIDE_SECTIONS, type GuidePlace } from '../data/visitorGuide';
+import { ZONE_OF, type ZoneId } from '../data/zones';
 import {
   DE_BOATING,
   DE_FISH,
@@ -35,8 +39,27 @@ export const ui = (lang: Lang) => (lang === 'de' ? DE_UI : EN_UI);
 export const sections = (lang: Lang) =>
   GUIDE_SECTIONS.map((s) => (lang === 'de' && DE_SECTIONS[s.id] ? { ...s, ...DE_SECTIONS[s.id] } : s));
 
-export const places = (lang: Lang) =>
-  GUIDE_PLACES.map((p) => (lang === 'de' && DE_PLACES[p.id] ? { ...p, ...DE_PLACES[p.id] } : p));
+/** Guide places: the latest published guide file when there is one, else the bundled list. */
+export const places = (lang: Lang): GuidePlace[] => {
+  const live = liveGuide.get();
+  if (live) return live.places.map(({ de, zone, at, ...p }) => (lang === 'de' ? { ...p, ...de } : p));
+  return GUIDE_PLACES.map((p) => (lang === 'de' && DE_PLACES[p.id] ? { ...p, ...DE_PLACES[p.id] } : p));
+};
+
+/** Which map area a place is in. */
+export const zoneOf = (id: string): ZoneId | undefined => {
+  const live = liveGuide.get();
+  return live ? live.places.find((p) => p.id === id)?.zone : ZONE_OF[id];
+};
+
+/** A place's map pin, as [lat, lng]. */
+export const coordsOf = (id: string): [number, number] | undefined => {
+  const live = liveGuide.get();
+  return live ? live.places.find((p) => p.id === id)?.at : COORDS[id];
+};
+
+/** Famous Neighbors, newest published list first, else the bundled one. */
+export const famous = (): FamousNeighbor[] => liveGuide.get()?.famous ?? FAMOUS;
 
 export const tours = (lang: Lang) =>
   TOURS.map((t) => {
@@ -85,13 +108,21 @@ export function placeParking(lang: Lang, place: { id: string; mapQuery: string }
   return { text: lang === 'de' ? DE_PARKING_NOTES[id] : note.text, mapQuery: note.mapQuery ?? place.mapQuery };
 }
 
-export const lingo = (lang: Lang) => LINGO.map((l) => (lang === 'de' && DE_LINGO[l.id] ? { ...l, text: DE_LINGO[l.id] } : l));
+export const lingo = (lang: Lang): LingoTerm[] => {
+  const live = liveGuide.get();
+  if (live) return live.lingo.map(({ textDe, ...l }) => (lang === 'de' && textDe ? { ...l, text: textDe } : l));
+  return LINGO.map((l) => (lang === 'de' && DE_LINGO[l.id] ? { ...l, text: DE_LINGO[l.id] } : l));
+};
 
 export const boating = (lang: Lang) => (lang === 'de' ? { ...BOATING, ...DE_BOATING } : BOATING);
 
 export const fishingLicense = (lang: Lang) => (lang === 'de' ? { ...FISHING_LICENSE, ...DE_FISHING_LICENSE } : FISHING_LICENSE);
 
-export const tips = (lang: Lang) => TIPS.map((t) => (lang === 'de' && DE_TIPS[t.id] ? { ...t, ...DE_TIPS[t.id] } : t));
+export const tips = (lang: Lang): Tip[] => {
+  const live = liveGuide.get();
+  if (live) return live.tips.map(({ de, ...t }) => (lang === 'de' ? { ...t, ...de } : t));
+  return TIPS.map((t) => (lang === 'de' && DE_TIPS[t.id] ? { ...t, ...DE_TIPS[t.id] } : t));
+};
 
 export const itineraries = (lang: Lang) =>
   ITINERARIES.map((it) => {

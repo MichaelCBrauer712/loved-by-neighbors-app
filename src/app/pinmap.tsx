@@ -4,9 +4,8 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 import { WebView as RNWebView } from 'react-native-webview';
 import { PlaceCard } from '../components/PlaceCard';
 import { pinMapHtml, type Pin } from '../components/pinMapHtml';
-import { COORDS } from '../data/coords';
 import { useDirectory } from '../data/DirectoryContext';
-import { places, ui } from '../i18n/guide';
+import { coordsOf, places, ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { useVisitorPass } from '../pass/context';
 import { colors, radius, space } from '../theme';
@@ -55,7 +54,7 @@ export default function PinMap() {
   const pins = useMemo(() => {
     const out: Pin[] = [];
     for (const p of all) {
-      const c = COORDS[p.id];
+      const c = coordsOf(p.id);
       const k = KIND_OF[p.section] ?? 'sights';
       if (c && (!kind || kind === k)) out.push({ id: `place:${p.id}`, lat: c[0], lng: c[1], color: COLOR[k], label: p.name });
     }

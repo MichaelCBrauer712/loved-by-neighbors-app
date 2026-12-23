@@ -155,3 +155,12 @@ revoke all on function public.guide_publish_key() from public, anon, authenticat
 grant execute on function public.guide_publish_key() to service_role;
 
 insert into storage.buckets (id, name, public) values ('app-content', 'app-content', true) on conflict (id) do nothing;
+
+-- Second way to call publish-guide: a random token in private.app_keys
+-- ('publish_token', inserted with gen_random_bytes, not kept here), so a
+-- publish can be started from SQL with pg_net.
+create or replace function public.guide_publish_token() returns text language sql security definer set search_path = '' as $$
+  select value from private.app_keys where name = 'publish_token'
+$$;
+revoke all on function public.guide_publish_token() from public, anon, authenticated;
+grant execute on function public.guide_publish_token() to service_role;

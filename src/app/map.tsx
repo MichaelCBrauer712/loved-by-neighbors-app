@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { G, Polygon, Rect } from 'react-native-svg';
 import { PlaceCard } from '../components/PlaceCard';
-import { ZONE_OF, ZONES, type ZoneId } from '../data/zones';
-import { places, sections, ui } from '../i18n/guide';
+import { ZONES, type ZoneId } from '../data/zones';
+import { places, sections, ui, zoneOf } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { useVisitorPass } from '../pass/context';
 import { colors, radius, space } from '../theme';
@@ -30,7 +30,7 @@ export default function AreaMap() {
   const sectionTitle = (id: string) => sectionList.find((s) => s.id === id)?.title ?? '';
   const order = (id: string) => sectionList.findIndex((s) => s.id === id);
   const list = places(lang)
-    .filter((p) => ZONE_OF[p.id] === zone)
+    .filter((p) => zoneOf(p.id) === zone)
     .sort((a, b) => order(a.section) - order(b.section));
 
   return (
