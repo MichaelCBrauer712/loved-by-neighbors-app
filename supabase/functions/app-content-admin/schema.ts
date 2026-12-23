@@ -401,7 +401,7 @@ export const TYPES: Record<string, ContentType> = {
     fields: [
       { name: 'box', label: 'Show under', type: 'select', required: true, options: opts({ rules: 'Before you fish', license: 'How to get a fishing license' }) },
       { name: 'text', label: 'Text', type: 'long', required: true, min: 10, max: 400, de: 'text_de', deMax: 480 },
-      { name: 'source_url', label: 'Official page that says so', type: 'url', required: true, help: 'For example a page on myfwc.com.' },
+      { name: 'source_url', label: 'Official page that says so', type: 'url', required: true, max: 300, help: 'For example a page on myfwc.com.' },
       { name: 'checked_on', label: 'Day you checked it', type: 'date', required: true, initial: 'today', help: 'The app shows the newest of these dates under each box.' },
     ],
   },
@@ -444,7 +444,7 @@ export const TYPES: Record<string, ContentType> = {
       { name: 'id', label: 'Photo of', type: 'select', required: true, fixed: true, options: 'photoFor' },
       { name: 'photo', label: 'Picture', type: 'photo', required: true, help: 'A wide picture works best. Hidden details such as where it was taken are removed. The picture itself can be opened by anyone who has its link.' },
       { name: 'rights', label: 'Who took this photo?', type: 'select', required: true, internal: true, options: opts({ own: 'I took it myself', permission: 'Someone else, and they said I may use it', license: 'It has a free license, like Creative Commons' }) },
-      { name: 'rights_note', label: 'Who said yes, and when', type: 'text', max: 200, internal: true, requiredIf: { field: 'rights', value: 'permission' }, help: 'Only needed if someone gave you permission. Never shown in the app.' },
+      { name: 'rights_note', label: 'Who said yes, and when', type: 'text', min: 5, max: 200, internal: true, requiredIf: { field: 'rights', value: 'permission' }, help: 'Only needed if someone gave you permission. Never shown in the app.' },
       { name: 'credit', label: 'Credit under the photo', type: 'text', required: true, min: 2, max: 120, de: 'credit_de', deMax: 140, help: 'For example: Photo: The Turtle Club. For a free license, name the photographer and the license.' },
     ],
   },
