@@ -122,7 +122,7 @@ export function clean(type: ContentType, input: Row, allowed: (list: string) => 
     const same = f.type === 'select' && before?.[f.name] != null && String(before[f.name]) === String(input[f.name]);
     const v = same ? before![f.name] : cleanOne(f, input[f.name], allowed);
     if (f.required && (v == null || (Array.isArray(v) && !v.length))) throw new InputError(`${f.label} is missing.`, f.name);
-    out[f.name] = v;
+    out[f.name] = v ?? (f.emptyText ? '' : v);
     if (f.de) out[f.de] = cleanText(input[f.de], f, `${f.label} (German)`, f.de, f.deMax ?? f.max);
   }
   if (type.oneOf && type.oneOf.fields.every((c) => out[c] == null || (Array.isArray(out[c]) && !(out[c] as unknown[]).length))) {

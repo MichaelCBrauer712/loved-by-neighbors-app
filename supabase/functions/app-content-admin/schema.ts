@@ -15,6 +15,8 @@ export interface Field {
   de?: string;
   help?: string;
   required?: boolean;
+  /** The column can't be null: an empty box is stored as '' */
+  emptyText?: boolean;
   /** Longest text, or largest number */
   max?: number;
   /** Shortest text, or smallest number */
@@ -222,7 +224,7 @@ export const TYPES: Record<string, ContentType> = {
       { name: 'section', label: 'Section', type: 'select', required: true, options: SECTIONS },
       { name: 'area', label: 'Where it is', type: 'text', required: true, min: 2, max: 60, de: 'area_de', help: 'For example: Old Naples.' },
       { name: 'blurb', label: 'Description', type: 'long', required: true, min: 10, max: 500, de: 'blurb_de', deMax: 600 },
-      { name: 'tip', label: 'Local tip', type: 'long', required: true, min: 10, max: 500, de: 'tip_de', deMax: 600, help: 'What a neighbor would tell a friend.' },
+      { name: 'tip', label: 'Local tip', type: 'long', emptyText: true, max: 500, de: 'tip_de', deMax: 600, help: 'What a neighbor would tell a friend.' },
       { name: 'price', label: 'Price level', type: 'select', options: opts({ '$': '$', '$$': '$$', '$$$': '$$$', '$$$$': '$$$$' }) },
       { name: 'website', label: 'Website', type: 'url', max: 300 },
       mapQuery,

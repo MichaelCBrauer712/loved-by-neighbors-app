@@ -123,7 +123,7 @@ async function publishGuide(): Promise<{ ok: boolean; problem?: string }> {
   try {
     const res = await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/publish-guide`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-publish-secret': Deno.env.get('PUBLISH_GUIDE_SECRET') ?? '' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''}` },
       body: '{}',
       signal: AbortSignal.timeout(20_000),
     });
