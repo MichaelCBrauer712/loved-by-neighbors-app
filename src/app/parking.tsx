@@ -3,8 +3,9 @@ import { Stack } from 'expo-router';
 import { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { openMap } from '../components/PlaceCard';
-import { PARKING_CHECKED, PARKING_GROUPS } from '../data/parking';
-import { parking, ui } from '../i18n/guide';
+import { liveParking } from '../data/liveContent';
+import { PARKING_GROUPS } from '../data/parking';
+import { parking, parkingChecked, ui } from '../i18n/guide';
 import { useLang } from '../i18n/LanguageContext';
 import { useParkedCar } from '../saved/parkedCar';
 import { colors, radius, space } from '../theme';
@@ -16,6 +17,7 @@ export default function Parking() {
   const locale = lang === 'de' ? 'de-DE' : 'en-US';
   const scroll = useRef<ScrollViewInstance>(null);
   const { car, park, setNote, clear } = useParkedCar();
+  liveParking.use();
   const spots = parking(lang);
   const carSpot = car && spots.find((s) => s.id === car.spotId);
   const carQuery = carSpot ? carSpot.mapQuery : car?.note.trim() ? `${car.note.trim()}, Naples, FL` : null;
@@ -130,7 +132,7 @@ export default function Parking() {
 
       <Text style={styles.foot}>
         {t.parkingChecked(
-          new Date(`${PARKING_CHECKED}T12:00:00`).toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' }),
+          new Date(`${parkingChecked()}T12:00:00`).toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' }),
         )}
       </Text>
     </ScrollView>
