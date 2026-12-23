@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { liveParking, liveStays } from '../data/liveContent';
+import { liveGuide } from '../data/liveGuide';
 
 export type Lang = 'en' | 'de';
 const KEY = 'lbn.lang';
@@ -29,4 +31,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
 }
 
-export const useLang = () => useContext(Ctx);
+/**
+ * The current language. Also re-renders the caller when downloaded content
+ * (stays, parking, the guide file) arrives, since every screen that shows
+ * that content reads the language through this hook.
+ */
+export const useLang = () => {
+  liveStays.use();
+  liveParking.use();
+  liveGuide.use();
+  return useContext(Ctx);
+};
