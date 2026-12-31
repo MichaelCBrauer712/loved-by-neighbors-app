@@ -227,10 +227,35 @@ export function currentNotice(list: Notice[] | null, audience: 'visitors' | 'loc
   );
 }
 
+// ---------- the "one thing not to miss" poll ----------
+export interface PollOption {
+  id: string;
+  label: string;
+  labelDe?: string;
+  percent: number;
+  checkedOn: string;
+}
+
+function parsePoll(r: any): PollOption | null {
+  const label = text(r.label, 2, 60);
+  if (!ID.test(r.id ?? '') || !label) return null;
+  if (!Number.isInteger(r.percent) || r.percent < 0 || r.percent > 100) return null;
+  if (typeof r.checked_on !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.checked_on)) return null;
+  return { id: r.id, label, labelDe: optText(r.label_de, 70), percent: r.percent, checkedOn: r.checked_on };
+}
+
+export const livePoll = liveList(
+  'lbn.content.poll.v1',
+  'app_poll?select=id,label,label_de,percent,checked_on,sort&order=sort,id',
+  parsePoll,
+  true,
+);
+
 /** Starts the content downloads; called once when the app opens. */
 export function startLiveContent() {
   liveStays.start();
   liveParking.start();
   liveNotices.start();
+  livePoll.start();
   liveGuide.start();
 }

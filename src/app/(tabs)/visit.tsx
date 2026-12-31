@@ -1,4 +1,5 @@
 import { NoticeBanner } from '../../components/NoticeBanner';
+import { PollCard } from '../../components/PollCard';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -49,6 +50,7 @@ export default function Visit() {
 
       {!pass.active || pass.preview ? <WelcomeVideo /> : null}
       <BeachToday />
+      <PollCard />
       <QuickLinks />
 
       {pass.active ? (
